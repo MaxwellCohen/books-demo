@@ -69,7 +69,7 @@ Void ([void.cloud](https://void.cloud)) has one Books app per UI adapter. Each d
 
 Every port deploys from GitHub Actions on pushes to `main` and `optimized`: one workflow per host (`vercel-deploy.yml`, `netlify-deploy.yml`, `deploy-cloudflare.yml`). Each starts with a gate (`.github/scripts/deploy-gate.mjs`) that looks at the commits since that host's last successful run and skips the deploy when none of them need it. The Vercel and Netlify gates wait 10 minutes first, so a burst of pushes becomes one deploy. Netlify builds only from build hooks; plain git builds are cancelled by the `ignore` command in `netlify.toml`.
 
-Commit-message markers pick which hosts deploy:
+Commit-message markers pick which hosts deploy. Put them in the subject line or on a line of their own; a marker mentioned inside a sentence is ignored.
 
 | Marker | Effect |
 | --- | --- |
