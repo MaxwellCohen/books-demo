@@ -65,6 +65,21 @@ Void ([void.cloud](https://void.cloud)) has one Books app per UI adapter. Each d
 
 
 
+## Deploys
+
+Every port deploys from GitHub Actions on pushes to `main` and `optimized`: one workflow per host (`vercel-deploy.yml`, `netlify-deploy.yml`, `deploy-cloudflare.yml`). Each starts with a gate (`.github/scripts/deploy-gate.mjs`) that looks at the commits since that host's last successful run and skips the deploy when none of them need it. The Vercel and Netlify gates wait 10 minutes first, so a burst of pushes becomes one deploy. Netlify builds only from build hooks; plain git builds are cancelled by the `ignore` command in `netlify.toml`.
+
+Commit-message markers pick which hosts deploy:
+
+| Marker | Effect |
+| --- | --- |
+| `[skip deploy]` | no host deploys |
+| `[skip vercel]`, `[skip netlify]`, `[skip cf]` | that host does not deploy (lists work: `[skip vercel, netlify]`) |
+| `[only cf]` | only that host deploys (lists work: `[only cf, netlify]`) |
+| `[skip ci]` | GitHub skips every workflow |
+
+`cf` can also be written `cloudflare` or `workers`. Commits that change only docs, tests or feature-test specs never deploy. Running a workflow by hand (`workflow_dispatch`) always deploys. Every site serves a `robots.txt` that blocks crawlers.
+
 ## Lighthouse scores
 
 Mobile Lighthouse scores from Unlighthouse’s [bulk PageSpeed](https://unlighthouse.dev/tools/bulk-pagespeed) tool. Spot-checked locally and against Google [PageSpeed Insights](https://pagespeed.web.dev/); the results match.
