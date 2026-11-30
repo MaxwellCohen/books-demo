@@ -1,6 +1,6 @@
 # Framework capability comparison
 
-> **AI-generated note:** This document was drafted with AI assistance and checked against vendor documentation. It is a check of capability only: nothing here was measured or benchmarked. Capability is described as of the versions in [Versions checked](#versions-checked) for the nine main-table columns, and the **Version** line under each framework in [Additional frameworks](#additional-frameworks) for the fourteen additional columns. Setup links point to vendor documentation and were link-checked on 2026-11-24. Claims flagged as uncertain are listed in [Lower-confidence claims](#lower-confidence-claims).
+> **AI-generated note:** This document was drafted with AI assistance and checked against vendor documentation. It is a check of capability only: nothing here was measured or benchmarked. Capability is described as of the versions in [Versions checked](#versions-checked) for the nine main-table columns, and the **Version** line under each framework in [Additional frameworks](#additional-frameworks) for the fifteen additional columns. Setup links point to vendor documentation and were link-checked on 2026-11-24. Claims flagged as uncertain are listed in [Lower-confidence claims](#lower-confidence-claims).
 
 ## How to use this guide
 
@@ -10,7 +10,7 @@ This guide compares what nine framework columns provide (eight frameworks; TanSt
 
 **Columns.** The TanStack Start column is split into the React and Solid ports. The Solid port runs `@tanstack/solid-start` 2.0.0-rc.12 on Solid 2, while the linked TanStack guides are the `latest` (v1, Solid 1) docs; see [Lower-confidence claims](#lower-confidence-claims). The SolidStart column is not `@solidjs/start`: the port is a Solid 2 app, deliberately pinned to a release candidate (2.0.0-rc.6; Solid 2.0 has since shipped stable on 2026-11-17, npm `latest` 2.0.3), running in `@solidjs/vite-plugin` start mode with Nitro 3 (beta), which the Solid docs say is not SolidStart. Solid 2 and start mode are documented at docs.solidjs.com (`building-apps/*`, `routing/solid-router/*`, `guides/choose-a-rendering-mode`); the SolidStart v1/v2 and Solid Router v1 docs are archived at v1.solidjs.com. Released SolidStart v2 is stable on Solid 1, so the two sets of docs differ in places (for example link preloading and prerendering), and neither may describe this port exactly.
 
-Six more frameworks (Astro, React Router, Qwik City, Angular, Marko, Fresh) are scored from vendor docs in [Additional frameworks](#additional-frameworks); the [completeness ranking](#completeness-score-and-ranking) covers all 23 columns. Analog, Vike, RedwoodSDK, Remix 3 and Void are scored the same way; Void gets one column per UI adapter (React, Vue, Svelte, Solid). Vike, Analog, RedwoodSDK and Remix 3 now have Books ports. Ports of the first six now exist, each with a `main` baseline and an `optimized` branch (repos and deploys are listed in the [README](./README.md)), but their labels still come from vendor docs, not from the ports.
+Six more frameworks (Astro, React Router, Qwik City, Angular, Marko, Fresh) are scored from vendor docs in [Additional frameworks](#additional-frameworks); the [completeness ranking](#completeness-score-and-ranking) covers all 24 columns. Analog, Vike, RedwoodSDK, Remix 3, Void and Vinext are scored the same way; Void gets one column per UI adapter (React, Vue, Svelte, Solid). Vike, Analog, RedwoodSDK, Remix 3 and Vinext now have Books ports. Ports of the first six now exist, each with a `main` baseline and an `optimized` branch (repos and deploys are listed in the [README](./README.md)), but their labels still come from vendor docs, not from the ports.
 
 **How the sections work.** Sections 1 to 16 each follow the same shape: *what it is and why it matters*, then *how to enable it* per framework (with a short code block where one could be sourced), then *gotchas*. Every snippet carries a caption saying whether it comes from this repo's ports or from the linked vendor doc. `<port>-books/<path>` in a caption means that path in the port's own repository (linked in the [README](./README.md)), on the branch the caption names; the ports are separate repos, not tracked here. Where no snippet could be sourced, the entry is prose plus the doc link, and the item is listed under [Lower-confidence claims](#lower-confidence-claims).
 
@@ -1917,39 +1917,39 @@ Read the two tables together, and treat the [completeness score](#completeness-s
 
 ## Additional frameworks
 
-Labels for these fourteen columns come from vendor documentation and the package registry (npm; JSR for Fresh), at the versions listed under each framework, using the same legend and scoring as above. Ports of the first six now exist (`astro-books`, `react-router-books`, `qwik-books`, `angular-books`, `marko-books`, `fresh-books`; see the [README](./README.md) for repos and deploys), each with a `main` baseline and an `optimized` branch (cache + self-hosted fonts) deployed to Vercel, Netlify, and Cloudflare. The labels below were not derived from those ports.
+Labels for these fifteen columns come from vendor documentation and the package registry (npm; JSR for Fresh), at the versions listed under each framework, using the same legend and scoring as above. Ports of the first six now exist (`astro-books`, `react-router-books`, `qwik-books`, `angular-books`, `marko-books`, `fresh-books`; see the [README](./README.md) for repos and deploys), each with a `main` baseline and an `optimized` branch (cache + self-hosted fonts) deployed to Vercel, Netlify, and Cloudflare. The labels below were not derived from those ports.
 
-Vike, Analog, RedwoodSDK and Remix 3 have ports too (`vike-books`, `analog-books`, `redwoodsdk-books`, `remix3-books`, same branches and hosts; see the [README](./README.md)), built after their labels were set. Void has four ports, one per adapter ([`void-react-books`](https://github.com/MaxwellCohen/void-react-books), [`void-vue-books`](https://github.com/MaxwellCohen/void-vue-books), [`void-svelte-books`](https://github.com/MaxwellCohen/void-svelte-books), [`void-solid-books`](https://github.com/MaxwellCohen/void-solid-books)), built after their labels were set. Only their `main` branches are deployed, to Cloudflare Workers with `void deploy`; each also has a `feature-tests` branch.
+Vike, Analog, RedwoodSDK and Remix 3 have ports too (`vike-books`, `analog-books`, `redwoodsdk-books`, `remix3-books`, same branches and hosts; see the [README](./README.md)), built after their labels were set. Void has four ports, one per adapter ([`void-react-books`](https://github.com/MaxwellCohen/void-react-books), [`void-vue-books`](https://github.com/MaxwellCohen/void-vue-books), [`void-svelte-books`](https://github.com/MaxwellCohen/void-svelte-books), [`void-solid-books`](https://github.com/MaxwellCohen/void-solid-books)), built after their labels were set. Only their `main` branches are deployed, to Cloudflare Workers with `void deploy`; each also has a `feature-tests` branch. Vinext has a port too ([`vinext-books`](https://github.com/MaxwellCohen/vinext-books), made from `next-books`), with `main` and `optimized` on Vercel, Netlify and Cloudflare; a few labels were checked in its builds, as the Vinext bullets say.
 
-**Why these frameworks:** widely used alternatives with an SSR/SSG story. Analog is the Angular meta-framework, Vike is a Vite meta-framework with React, Vue and Solid renderers, RedwoodSDK is a React Server Components framework for Cloudflare Workers, and Remix 3 (npm `remix` 3.x) is a new framework with its own component runtime and no React, so it is scored separately from React Router, and Void (npm `void`) is VoidZero's Vite 8 framework and deploy CLI for Cloudflare Workers, with React, Vue, Svelte and Solid page adapters, scored as one column per adapter because the UI library changes how its pages stream, hydrate and react, as TanStack Start is split into React and Solid. Not included: Gatsby, Eleventy, Remix v2 (superseded by React Router), HonoX (0.1.x; its README says it is in alpha and may break without a major release), and SvelteKit-adjacent projects.
+**Why these frameworks:** widely used alternatives with an SSR/SSG story. Analog is the Angular meta-framework, Vike is a Vite meta-framework with React, Vue and Solid renderers, RedwoodSDK is a React Server Components framework for Cloudflare Workers, and Remix 3 (npm `remix` 3.x) is a new framework with its own component runtime and no React, so it is scored separately from React Router, and Void (npm `void`) is VoidZero's Vite 8 framework and deploy CLI for Cloudflare Workers, with React, Vue, Svelte and Solid page adapters, scored as one column per adapter because the UI library changes how its pages stream, hydrate and react, as TanStack Start is split into React and Solid, and Vinext (npm `vinext`) is Cloudflare's reimplementation of the Next.js API on Vite, scored separately from Next because its features come from its own shims and adapters. Not included: Gatsby, Eleventy, Remix v2 (superseded by React Router), HonoX (0.1.x; its README says it is in alpha and may break without a major release), and SvelteKit-adjacent projects.
 
 ## Critical-path levers (additional frameworks)
 
-| Item | Astro | React Router | Qwik City | Angular (SSR) | Marko | Fresh | Analog | Vike | RedwoodSDK | Remix 3 | Void (React) | Void (Vue) | Void (Svelte) | Void (Solid) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Production CSS inlining | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual |
-| Font optimization | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party |
-| Image pipeline | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party |
-| Data/HTML caching | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
-| Route prefetching | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
-| Streaming SSR | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🧪 Experimental | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
-| Early Hints / preload headers | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
-| **Score (max 14)** | **12** | **8** | **11** | **9** | **4** | **2** | **8** | **10** | **6** | **8** | **8** | **8** | **10** | **8** |
+| Item | Astro | React Router | Qwik City | Angular (SSR) | Marko | Fresh | Analog | Vike | RedwoodSDK | Remix 3 | Void (React) | Void (Vue) | Void (Svelte) | Void (Solid) | Vinext |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Production CSS inlining | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🧪 Experimental |
+| Font optimization | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | ✅ 1st-party |
+| Image pipeline | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | ✅ 1st-party |
+| Data/HTML caching | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
+| Route prefetching | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
+| Streaming SSR | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🧪 Experimental | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
+| Early Hints / preload headers | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party |
+| **Score (max 14)** | **12** | **8** | **11** | **9** | **4** | **2** | **8** | **10** | **6** | **8** | **8** | **8** | **10** | **8** | **13** |
 
 ## Other performance features (additional frameworks)
 
-| Item | Astro | React Router | Qwik City | Angular (SSR) | Marko | Fresh | Analog | Vike | RedwoodSDK | Remix 3 | Void (React) | Void (Vue) | Void (Svelte) | Void (Solid) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Islands / partial hydration / lazy slices | ✅ 1st-party | 🧪 Experimental | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
-| Per-route render modes | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
-| Art-directed / modern-format images (`<picture>`) | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
-| Fine-grained client reactivity | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
-| Built-in bundle analysis | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🔧 Manual | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party |
-| Third-party script strategies | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
-| Portable multi-host deployment | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
-| Service worker / offline support | 🧪 Third-party | 🔧 Manual | 🧪 Experimental | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
-| CSS code splitting | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
-| **Score (max 18)** | **16** | **9** | **14** | **11** | **9** | **7** | **11** | **8** | **7** | **4** | **9** | **9** | **9** | **9** |
+| Item | Astro | React Router | Qwik City | Angular (SSR) | Marko | Fresh | Analog | Vike | RedwoodSDK | Remix 3 | Void (React) | Void (Vue) | Void (Svelte) | Void (Solid) | Vinext |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Islands / partial hydration / lazy slices | ✅ 1st-party | 🧪 Experimental | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
+| Per-route render modes | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
+| Art-directed / modern-format images (`<picture>`) | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
+| Fine-grained client reactivity | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
+| Built-in bundle analysis | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🔧 Manual | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party |
+| Third-party script strategies | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party |
+| Portable multi-host deployment | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🧪 Third-party |
+| Service worker / offline support | 🧪 Third-party | 🔧 Manual | 🧪 Experimental | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
+| CSS code splitting | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
+| **Score (max 18)** | **16** | **9** | **14** | **11** | **9** | **7** | **11** | **8** | **7** | **4** | **9** | **9** | **9** | **9** | **12** |
 
 ## Astro
 
@@ -2321,6 +2321,33 @@ Unscored extras:
 - View transitions: `voidSolid({ viewTransitions: true })` cross-fades navigations, with a per-link `viewTransition` prop and CSS customization. ([view-transitions](https://void.cloud/guide/pages-routing/view-transitions))
 - Hashed build files get `Cache-Control: public, max-age=31536000, immutable` and ETag/304 handling at the edge, and an open tab whose build was replaced by a deploy recovers with a document load (`deployRecovery`). ([static-assets](https://void.cloud/guide/edge/static-assets), [overview](https://void.cloud/guide/pages-routing/overview))
 
+## Vinext
+
+**Version:** `vinext` 1.4.7 with `@vinext/cloudflare` 1.5.0 (npm `latest` on 2026-11-30), by Cloudflare. vinext is a Vite plugin that reimplements the public Next.js 16 API (App and Pages Router, `next/*` imports, `next.config`), so a Next.js app runs on Vite without the Next.js compiler. Cloudflare Workers is the native target; Vercel, Netlify and other hosts build through the [Nitro](https://v3.nitro.build/) Vite plugin. Books port: [`vinext-books`](https://github.com/MaxwellCohen/vinext-books), made from `next-books` (see the intro above).
+
+- **Production CSS inlining** — 🧪 Experimental: Next's `experimental.inlineCss` flag is recognized and listed as supported: "App Router production HTML inlines stylesheet links as `<style>` in `<head>`". In 1.4.7 only the Node production server (`vinext start`) loads the inline-CSS manifest; Workers and Nitro builds still link the stylesheet. ([compatibility](https://vinext.dev/compatibility), [differences](https://vinext.dev/docs/reference/differences))
+- **Font optimization** — ✅ 1st-party: `next/font/google` and `next/font/local` are shimmed. Google fonts are downloaded at build time, self-hosted under `/_next/static/_vinext_fonts/` with fallback metrics and preload links, and fall back to the Google Fonts CDN only when the options are not statically analyzable. ([compatibility](https://vinext.dev/compatibility), [module shims](https://github.com/cloudflare/vinext#module-shims))
+- **Image pipeline** — ✅ 1st-party: `next/image` is shimmed. Local images are served through `/_next/image` and resized when an image optimizer is configured; on Workers that is `imagesOptimizer()` from `@vinext/cloudflare` with the Cloudflare Images binding (`vinext init --image-optimization=cloudflare-images`). Remote images with width and height go through `@unpic/react`, which writes a `srcset` for the 28 image CDNs it knows. ([compatibility](https://vinext.dev/compatibility), [cloudflare](https://vinext.dev/docs/deploying/cloudflare))
+- **Data/HTML caching** — ✅ 1st-party: `"use cache"` (file and function level) with `cacheLife()` and `cacheTag()`, `revalidateTag` / `revalidatePath`, `unstable_cache`, ISR with stale-while-revalidate, and route segment `revalidate`. Cache storage is pluggable: in-memory by default, a Workers KV data adapter and CDN adapters (Workers Cache, static assets, response store) from `@vinext/cloudflare`. Full `cacheComponents` / Partial Prerendering is still incomplete. ([caching](https://vinext.dev/docs/guides/caching), [server features](https://github.com/cloudflare/vinext#server-features))
+- **Route prefetching** — ✅ 1st-party: `next/link` with "all props including `prefetch` (IntersectionObserver)", plus `router.prefetch()`. ([module shims](https://github.com/cloudflare/vinext#module-shims))
+- **Streaming SSR** — ✅ 1st-party: Streaming SSR in both routers; React Server Components stream through `@vitejs/plugin-rsc`, and `loading.tsx` / `<Suspense>` boundaries flush a shell first. Nothing to enable. ([server features](https://github.com/cloudflare/vinext#server-features))
+- **Early Hints / preload headers** — ✅ 1st-party: App Router responses carry a `Link` header built from React's preload hints and the `next/font` preloads (`reactMaxHeadersLength` applies). On the deployed port, `/` sends `rel=preload` for the above-the-fold covers and the two Geist fonts. No 103 of its own; Cloudflare can turn the header into Early Hints. ([compatibility](https://vinext.dev/compatibility))
+- **Islands / partial hydration / lazy slices** — ✅ 1st-party: React Server Components are the default in the App Router; only `"use client"` components ship JavaScript and hydrate. `next/dynamic` with `ssr: false` lazy-loads a client slice. ([server features](https://github.com/cloudflare/vinext#server-features), [module shims](https://github.com/cloudflare/vinext#module-shims))
+- **Per-route render modes** — ✅ 1st-party: Route segment config (`dynamic`, `revalidate`, `dynamicParams`), `generateStaticParams`, ISR, and `connection()` to force a dynamic render; the build output marks each route static, ISR or dynamic. `runtime` does not pick where a route runs and `preferredRegion` is ignored. ([server features](https://github.com/cloudflare/vinext#server-features), [differences](https://vinext.dev/docs/reference/differences))
+- **Art-directed / modern-format images (`<picture>`)** — 🔧 Manual: `getImageProps()` is shimmed, so the Next.js art-direction recipe (one `getImageProps()` call per `<source>`, hand-written `<picture>`) applies, as it does for Next. ([compatibility](https://vinext.dev/compatibility))
+- **Fine-grained client reactivity** — ✅ 1st-party: React Compiler through `vinext({ react: { compiler: true } })` (needs `@vitejs/plugin-react` 6.1+ and `oxc-transform-react`); the `next.config` `reactCompiler` key is ignored. ([react compiler](https://github.com/cloudflare/vinext#react-compiler))
+- **Built-in bundle analysis** — 🧪 Third-party: No analyzer and no `next experimental-analyze` equivalent documented. vinext is a Vite plugin, so the third-party route is a community visualizer such as [rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualizer). ([cli reference](https://github.com/cloudflare/vinext#cli-reference))
+- **Third-party script strategies** — ✅ 1st-party: `next/script` with "all 4 strategies (`beforeInteractive`, `afterInteractive`, `lazyOnload`, `worker`)". ([module shims](https://github.com/cloudflare/vinext#module-shims))
+- **Portable multi-host deployment** — 🧪 Third-party: Cloudflare Workers is native (`vinext init --platform=cloudflare`, `vinext-cloudflare deploy`). Vercel, Netlify, AWS, Deno Deploy and others build through the Nitro Vite plugin, which is not a vinext package; `vinext start` runs a Node server. ([other platforms](https://vinext.dev/docs/deploying/other-platforms), [cloudflare](https://vinext.dev/docs/deploying/cloudflare))
+- **Service worker / offline support** — 🔧 Manual: No service worker support documented, and Next's Serwist integration (`@serwist/next`) hooks the Next.js build, which vinext replaces. Hand-write the worker in `public/` and register it from a client component. ([differences](https://vinext.dev/docs/reference/differences))
+- **CSS code splitting** — ✅ 1st-party: Vite splits CSS per client chunk and the App Router links each route's stylesheets; nothing to enable. ([server features](https://github.com/cloudflare/vinext#server-features))
+
+Unscored extras:
+
+- Deploy-time cache warming: `vinext-cloudflare deploy --warm-cache` pre-renders cacheable routes, and `--traffic-aware-warm-cache` picks them from zone analytics. ([traffic-aware pre-warming](https://github.com/cloudflare/vinext#traffic-aware-pre-warming))
+- Cloudflare bindings (D1, R2, KV, AI) from `cloudflare:workers` in server code, and a typed `cloudflare.config.ts` instead of `wrangler.jsonc`. ([cloudflare](https://vinext.dev/docs/deploying/cloudflare))
+- `vinext check` reports which `next.config` options and `next/*` imports of an existing app are supported. ([migrating](https://vinext.dev/docs/getting-started/migrating))
+
 ## Completeness score and ranking
 
 ### How to read the ranking
@@ -2341,23 +2368,24 @@ Completeness % = (critical-path levers + other features) / 32, rounded to a whol
 | 4 | Next | 13 | 14 | 27 | 84% |
 | 4 | SvelteKit | 13 | 14 | 27 | 84% |
 | 6 | Qwik City | 11 | 14 | 25 | 78% |
-| 7 | Angular (SSR) | 9 | 11 | 20 | 63% |
-| 8 | SolidStart | 8 | 11 | 19 | 59% |
-| 8 | TanStack Start (React) | 10 | 9 | 19 | 59% |
-| 8 | TanStack Start (Solid) | 10 | 9 | 19 | 59% |
-| 8 | Waku | 8 | 11 | 19 | 59% |
-| 8 | Analog | 8 | 11 | 19 | 59% |
-| 8 | Void (Svelte) | 10 | 9 | 19 | 59% |
-| 14 | Vike | 10 | 8 | 18 | 56% |
-| 15 | React Router | 8 | 9 | 17 | 53% |
-| 15 | Void (React) | 8 | 9 | 17 | 53% |
-| 15 | Void (Vue) | 8 | 9 | 17 | 53% |
-| 15 | Void (Solid) | 8 | 9 | 17 | 53% |
-| 19 | RedwoodSDK | 6 | 7 | 13 | 41% |
-| 19 | Marko | 4 | 9 | 13 | 41% |
-| 21 | Remix 3 | 8 | 4 | 12 | 38% |
-| 22 | Fresh | 2 | 7 | 9 | 28% |
-| 23 | Ember | 2 | 3 | 5 | 16% |
+| 6 | Vinext | 13 | 12 | 25 | 78% |
+| 8 | Angular (SSR) | 9 | 11 | 20 | 63% |
+| 9 | SolidStart | 8 | 11 | 19 | 59% |
+| 9 | TanStack Start (React) | 10 | 9 | 19 | 59% |
+| 9 | TanStack Start (Solid) | 10 | 9 | 19 | 59% |
+| 9 | Waku | 8 | 11 | 19 | 59% |
+| 9 | Analog | 8 | 11 | 19 | 59% |
+| 9 | Void (Svelte) | 10 | 9 | 19 | 59% |
+| 15 | Vike | 10 | 8 | 18 | 56% |
+| 16 | React Router | 8 | 9 | 17 | 53% |
+| 16 | Void (React) | 8 | 9 | 17 | 53% |
+| 16 | Void (Vue) | 8 | 9 | 17 | 53% |
+| 16 | Void (Solid) | 8 | 9 | 17 | 53% |
+| 20 | RedwoodSDK | 6 | 7 | 13 | 41% |
+| 20 | Marko | 4 | 9 | 13 | 41% |
+| 22 | Remix 3 | 8 | 4 | 12 | 38% |
+| 23 | Fresh | 2 | 7 | 9 | 28% |
+| 24 | Ember | 2 | 3 | 5 | 16% |
 
 Treat this as a rough capability count only, not a performance prediction.
 
@@ -2375,6 +2403,7 @@ Versions below come from each port's `package.json` in the port repositories lin
 | Pracht | `@pracht/core` 1.0.1 (npm latest), `@pracht/image` 0.6.1, Vite ^8.3.2 | `inlineCss`, `@pracht/image`, ISG, streamed SSR on `/`, `loaderCache`, prefetch; `defineFont()` |
 | Waku | `waku` 1.0.0-rc.5 (latest; no stable 1.0 yet), `waku-cache` 0.0.2 | `optimized` branch; `waku-cache`; React `preload()` for Geist; no CSS inline or images |
 | SolidStart | Not `@solidjs/start`: `solid-js` ^2.0.4, `@solidjs/router` ^2.0.0-next.21, Nitro 3.0.260903-beta (npm latest 3.0.261103-rc) via `@solidjs/vite-plugin` ^3.0.0-next.39 (npm latest 3.0.1) | `optimized` branch: `?inline` CSS; Fontsource + woff2 preload; `@solidjs/image` with Nitro host image config; `FastLink` preload helper; Nitro `isr` route rules |
+| Vinext | `vinext` 1.4.7, `@vinext/cloudflare` 1.5.0, Vite 8.3.0, Nitro 3.0.261103-rc on Vercel and Netlify | `optimized` branch: `"use cache"` + `cacheLife('hours')` on the book queries, React Compiler; scored in [Additional frameworks](#vinext) |
 | Ember | `ember-source` ~7.2.0 (latest 7.4.1; the linked /release guides are v7.3), `vite-ember-ssr` ^0.4.1 (latest 0.7.0) | Embroider/Vite + `vite-ember-ssr`, not FastBoot |
 
 ## Lower-confidence claims
@@ -2436,6 +2465,10 @@ Versions below come from each port's `package.json` in the port repositories lin
 - Analog streaming SSR (🧪 experimental): the Analog page calls it experimental and opt-in. Counted as stable it would be ✅ and Analog's total 20 (63%).
 - Vike Early Hints (✅): Vike computes the asset list (`pageContext.httpResponse.earlyHints`), but the app's server writes the 103; Vike documents no preload `Link` response header. TanStack Start's `onEarlyHints` hook works the same way and is 🧪 only because it is marked experimental. If the row required the framework to send the 103 or the header itself, the cell would be 🔧 and Vike's total 16 (50%).
 - Analog service worker (🔧): `@angular/service-worker` is an Angular-team package, but its asset manifest comes from the Angular CLI build, which Analog replaces with Vite, and the Analog docs do not cover it. Credited like Analog's other Angular-team cells, it would be ✅ and Analog's total 21 (66%).
+- Vinext labels come from the vinext README, vinext.dev and the 1.4.7 sources, and several were checked in the `vinext-books` builds. Where the README's API table and `vinext check` disagree, the newer `vinext check` data and the build win: the README table still says `next/font/google` is "runtime CDN loading" and `next/image` has "no build-time optimization/resizing", but the 1.4.7 build self-hosted the Geist fonts with preload links. Read from the README table alone, font optimization would be 🧪 and Vinext's total 24 (75%).
+- Vinext image pipeline (✅): resizing covers local images, and on Workers it needs the Cloudflare Images binding; remote images are optimized only when `@unpic/react` recognizes their CDN (the Books covers on `images.gr-assets.com` pass through unchanged). If only remote-image optimization counted, the cell would be 🧪 and the total 24 (75%).
+- Vinext CSS inlining (🧪) is scored on the flag, as Next's is. In a 1.4.7 Workers build the HTML still linked the stylesheet: only the Node `vinext start` server loads the inline-CSS manifest, and the function that would add it to other builds is never called. Scored on the Workers and Nitro output, the cell would be 🔧 and the total 24 (75%).
+- Vinext multi-host (🧪) follows Next and Vike: Cloudflare is native and the other hosts use Nitro, which vinext documents but does not ship.
 - Several snippets are shortened (marked "omitted" or "abridged" in their captions) and some doc snippets are adapted from short quotes.
 
 ---
