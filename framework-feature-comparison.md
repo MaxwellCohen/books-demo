@@ -6,13 +6,13 @@
 
 This guide compares what nine framework columns provide (eight frameworks; TanStack Start is split into its React and Solid ports), from vendor docs, and then shows how to switch each feature on. Measured Lighthouse results live in [fcp-groupings.md](./fcp-groupings.md) and are not used here.
 
-**What is compared.** The first table covers seven "critical-path levers": production CSS inlining, font optimization, the image pipeline, data/HTML caching, route prefetching, streaming SSR, and Early Hints / preload headers. They remove serialized requests or server wait from the critical path, so in principle they matter for first paint (not measured here). The [second table](#other-performance-features) covers eight other features: islands/lazy slices, per-route render modes, art-directed images, fine-grained reactivity, bundle analysis, third-party script strategies, multi-host deployment, and service worker / offline support.
+**What is compared.** The first table covers seven "critical-path levers": production CSS inlining, font optimization, the image pipeline, data/HTML caching, route prefetching, streaming SSR, and Early Hints / preload headers. They remove serialized requests or server wait from the critical path, so in principle they matter for first paint (not measured here). The [second table](#other-performance-features) covers nine other features: islands/lazy slices, per-route render modes, art-directed images, fine-grained reactivity, bundle analysis, third-party script strategies, multi-host deployment, service worker / offline support, and CSS code splitting.
 
 **Columns.** The TanStack Start column is split into the React and Solid ports. The Solid port runs `@tanstack/solid-start` 2.0.0-rc.12 on Solid 2, while the linked TanStack guides are the `latest` (v1, Solid 1) docs; see [Lower-confidence claims](#lower-confidence-claims). The SolidStart column is not `@solidjs/start`: the port is a Solid 2 app, deliberately pinned to a release candidate (2.0.0-rc.6; Solid 2.0 has since shipped stable on 2026-11-17, npm `latest` 2.0.3), running in `@solidjs/vite-plugin` start mode with Nitro 3 (beta), which the Solid docs say is not SolidStart. Solid 2 and start mode are documented at docs.solidjs.com (`building-apps/*`, `routing/solid-router/*`, `guides/choose-a-rendering-mode`); the SolidStart v1/v2 and Solid Router v1 docs are archived at v1.solidjs.com. Released SolidStart v2 is stable on Solid 1, so the two sets of docs differ in places (for example link preloading and prerendering), and neither may describe this port exactly.
 
 Six more frameworks (Astro, React Router, Qwik City, Angular, Marko, Fresh) are scored from vendor docs in [Additional frameworks](#additional-frameworks); the [completeness ranking](#completeness-score-and-ranking) covers all 23 columns. Analog, Vike, RedwoodSDK, Remix 3 and Void are scored the same way; Void gets one column per UI adapter (React, Vue, Svelte, Solid). Vike, Analog, RedwoodSDK and Remix 3 now have Books ports. Ports of the first six now exist, each with a `main` baseline and an `optimized` branch (repos and deploys are listed in the [README](./README.md)), but their labels still come from vendor docs, not from the ports.
 
-**How the sections work.** Sections 1 to 15 each follow the same shape: *what it is and why it matters*, then *how to enable it* per framework (with a short code block where one could be sourced), then *gotchas*. Every snippet carries a caption saying whether it comes from this repo's ports or from the linked vendor doc. `<port>-books/<path>` in a caption means that path in the port's own repository (linked in the [README](./README.md)), on the branch the caption names; the ports are separate repos, not tracked here. Where no snippet could be sourced, the entry is prose plus the doc link, and the item is listed under [Lower-confidence claims](#lower-confidence-claims).
+**How the sections work.** Sections 1 to 16 each follow the same shape: *what it is and why it matters*, then *how to enable it* per framework (with a short code block where one could be sourced), then *gotchas*. Every snippet carries a caption saying whether it comes from this repo's ports or from the linked vendor doc. `<port>-books/<path>` in a caption means that path in the port's own repository (linked in the [README](./README.md)), on the branch the caption names; the ports are separate repos, not tracked here. Where no snippet could be sourced, the entry is prose plus the doc link, and the item is listed under [Lower-confidence claims](#lower-confidence-claims).
 
 ## Comparison table
 
@@ -56,7 +56,7 @@ The labels describe **framework capability**, not what a particular port chose. 
 | Early Hints / preload headers | ✅ | 2 |
 | **Total** | | **13** |
 
-That matches the **13** in the score row. The second table works the same way over eight rows (max 16), and the [ranking](#completeness-score-and-ranking) adds the two totals.
+That matches the **13** in the score row. The second table works the same way over nine rows (max 18), and the [ranking](#completeness-score-and-ranking) adds the two totals.
 
 ## 1. Production CSS inlining
 
@@ -994,7 +994,7 @@ No first-party preload headers or Early Hints are documented in the [FastBoot us
 
 ## Other performance features
 
-The seven levers are not the whole feature space. This table covers eight capabilities that matter for later interaction, for deployment, or for day-to-day performance work — several of which Next does not have, or only approximates.
+The seven levers are not the whole feature space. This table covers nine capabilities that matter for later interaction, for deployment, or for day-to-day performance work — several of which Next does not have, or only approximates.
 
 > **Scope note:** These labels describe framework capability, drawn from vendor docs (links checked on 2026-11-24). Nothing here was measured, so do not read FCP or INP numbers out of this table.
 
@@ -1008,11 +1008,12 @@ The seven levers are not the whole feature space. This table covers eight capabi
 | Third-party script strategies | ✅ 1st-party | ✅ 1st-party | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual |
 | Portable multi-host deployment | 🧪 Third-party | ✅ 1st-party | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual |
 | Service worker / offline support | 🧪 Third-party | 🧪 Third-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
-| **Score (max 16)** | **12** | **14** | **12** | **9** | **7** | **7** | **12** | **9** | **3** |
+| CSS code splitting | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual |
+| **Score (max 18)** | **14** | **16** | **14** | **11** | **9** | **9** | **14** | **11** | **3** |
 
 > **Scoring note:** Islands, partial hydration, and server islands/lazy slices are one row. Each framework gets its best label across those capabilities.
 
-**Summary:** Nuxt has the widest set (14 of 16); Next, SvelteKit, and Pracht follow with 12. Nuxt has per-route rules, documented lazy hydration and experimental islands (🧪), modern-format images, first-party reactivity, a first-party analyzer, an official script module, Nitro presets, and a community PWA module. Pracht is the only framework where islands are a per-route hydration mode, and it also has server islands, ISG, an analyzer, a script component with loading strategies, and first-party adapters. TanStack Start has per-route SSR control, experimental deferred hydration (🧪), and (React only) experimental Server Components. SvelteKit has strong routing and deploy primitives and the only first-party service worker build in this table, but no islands and no built-in script or analysis tooling. SolidStart has the same gaps in script and analysis tooling, but gets modern-format `<picture>` output from the Solid team's `@solidjs/image` and experimental server components in Solid 2 (🧪); its deploy targets rely on Nitro and host-maintained plugins (🧪). Waku gets per-route rendering, adapters, lazy slices, and the React Compiler. Ember has autotracking and only a community analyzer beyond that.
+**Summary:** Nuxt has the widest set (16 of 18); Next, SvelteKit, and Pracht follow with 14. Nuxt has per-route rules, documented lazy hydration and experimental islands (🧪), modern-format images, first-party reactivity, a first-party analyzer, an official script module, Nitro presets, and a community PWA module. Pracht is the only framework where islands are a per-route hydration mode, and it also has server islands, ISG, an analyzer, a script component with loading strategies, and first-party adapters. TanStack Start has per-route SSR control, experimental deferred hydration (🧪), and (React only) experimental Server Components. SvelteKit has strong routing and deploy primitives and the only first-party service worker build in this table, but no islands and no built-in script or analysis tooling. SolidStart has the same gaps in script and analysis tooling, but gets modern-format `<picture>` output from the Solid team's `@solidjs/image` and experimental server components in Solid 2 (🧪); its deploy targets rely on Nitro and host-maintained plugins (🧪). Waku gets per-route rendering, adapters, lazy slices, and the React Compiler. Ember has autotracking and only a community analyzer beyond that. Every framework here except Ember splits CSS by route or component without setup.
 
 The honest reading is that **Next's strength is server rendering, not breadth**. It has React Server Components, Cache Components/PPR, and cache tags, which these tables do not try to score. It scores 🔧 on art-direction ergonomics and 🧪 on deploy adapters.
 
@@ -1777,13 +1778,136 @@ No first-party service worker is documented in the [Ember guides](https://guides
 - The generic `vite-plugin-pwa` works in any Vite build but is built around a static `index.html`. An SSR app still has to wire the navigation fallback by hand, so it is credited only where a framework-specific package exists (`@vite-pwa/nuxt`, `@vite-pwa/astro`).
 - Service workers need HTTPS (or `localhost`), and most integrations disable them in dev.
 
+## 16. CSS code splitting
+
+### What it is and why it matters
+
+CSS code splitting means a page loads the styles for the routes and components it renders, not one stylesheet for the whole app. A stylesheet in `<head>` blocks rendering, so rules for other pages add download and parse time before first paint. The row is ✅ when the framework splits CSS by route or by component and the server HTML links or inlines only the styles the matched page uses. Styles that ship with a lazily loaded component count as well. It is 🔧 when the build produces one stylesheet for every page. The label says what the framework does with CSS you import from a route or component. An app that keeps all its CSS in one global file, as most Tailwind apps do, loads one stylesheet under any label.
+
+### How to enable it
+
+#### ✅ Next — 1st-party
+
+Nothing to enable. CSS Modules and CSS files imported from a layout or page are bundled per route ([CSS guide](https://nextjs.org/docs/app/getting-started/css)). The [`cssChunking`](https://nextjs.org/docs/app/api-reference/config/next-config-js/cssChunking) option controls how those files are merged into chunks, and "lets a route load close to only the CSS it needs". The option sits under `experimental`, but `true` is the default; it only tunes merging.
+
+```ts
+import type { NextConfig } from 'next'
+
+const nextConfig = {
+  experimental: {
+    cssChunking: true, // default
+  },
+} satisfies NextConfig
+
+export default nextConfig
+```
+
+*From [the `cssChunking` reference](https://nextjs.org/docs/app/api-reference/config/next-config-js/cssChunking).*
+
+#### ✅ Nuxt — 1st-party
+
+Nothing to enable. A component's `<style>` block, and any CSS file the component imports, is built with that component's chunk, and the renderer adds only the styles of the components the page renders ([styling](https://nuxt.com/docs/4.x/getting-started/styling)). [`features.inlineStyles`](https://nuxt.com/docs/4.x/api/nuxt-config#inlinestyles) puts those styles in the HTML instead of linking them. Stylesheets in the `css` array of `nuxt.config` go on every page.
+
+```vue
+<template>
+  <div class="example">hello world</div>
+</template>
+
+<style scoped>
+.example {
+  color: red;
+}
+</style>
+```
+
+*Adapted from [the Nuxt styling docs](https://nuxt.com/docs/4.x/getting-started/styling).*
+
+#### ✅ SvelteKit — 1st-party
+
+Nothing to enable. [`output.bundleStrategy`](https://svelte.dev/docs/kit/configuration#output) defaults to `'split'`, which builds several `.js` and `.css` files that load as the user navigates. `'single'` builds one of each for the whole app, and `'inline'` puts them in the HTML. The option exists since SvelteKit 2.13.
+
+```js
+// svelte.config.js
+export default {
+  kit: {
+    output: {
+      bundleStrategy: 'split' // default
+    }
+  }
+};
+```
+
+*Adapted from [the SvelteKit configuration reference](https://svelte.dev/docs/kit/configuration#output).*
+
+#### ✅ SolidStart — 1st-party
+
+Nothing to enable. Import a CSS file or CSS module from a route component; the build emits a stylesheet per lazy route chunk, and the server HTML links only the matched routes' stylesheets. The [styling and assets](https://docs.solidjs.com/building-apps/styling-and-assets) page shows the imports but does not describe the split, so this cell rests on a scratch build (see [Lower-confidence claims](#lower-confidence-claims)). No inline example (unsourced).
+
+#### ✅ TanStack Start (React) — 1st-party
+
+Nothing to enable. Import the CSS from the route that needs it. Start records the CSS each route chunk emits, and [`HeadContent`](https://tanstack.com/start/latest/docs/framework/react/guide/css-styling) renders stylesheet links for the matched routes only. Import in a leaf route "to load it only when that route is matched". A stylesheet imported with `?url` in the root route's `head()` is on every page.
+
+```tsx
+// src/routes/index.tsx
+import { createFileRoute } from '@tanstack/react-router'
+import '../styles/global.css'
+
+export const Route = createFileRoute('/')({
+  component: Home,
+})
+
+function Home() {
+  return <div className="global-container">Global CSS</div>
+}
+```
+
+*From [the TanStack Start CSS styling guide](https://tanstack.com/start/latest/docs/framework/react/guide/css-styling).*
+
+#### ✅ TanStack Start (Solid) — 1st-party
+
+The same. The [Solid guide](https://tanstack.com/start/latest/docs/framework/solid/guide/css-styling) is the React page with the package name changed to `@tanstack/solid-start`, so its example is the React one above.
+
+#### ✅ Pracht — 1st-party
+
+Nothing to enable. "Each page links the CSS imported by its route, its shell, and the islands it rendered" ([styling](https://pracht.resynapse.dev/docs/styling)). Setting Vite's `build.cssCodeSplit: false` fails the build, and `pracht inspect build` lists the stylesheets each route links.
+
+```tsx
+// src/routes/home.tsx
+import styles from "./home.module.css";
+
+export default function Home() {
+  return (
+    <section class={styles.hero}>
+      <h1 class={styles.title}>Welcome</h1>
+    </section>
+  );
+}
+```
+
+*From [the Pracht styling docs](https://pracht.resynapse.dev/docs/styling).*
+
+#### ✅ Waku — 1st-party
+
+Nothing to enable. Import a CSS file or CSS module from a page or component; the build emits a stylesheet per page, and the HTML links only the stylesheets of the page it renders, including the CSS of its client components. The [styling docs](https://waku.gg/#styling) do not describe the split, so this cell rests on a scratch build (see [Lower-confidence claims](#lower-confidence-claims)). No inline example (unsourced).
+
+#### 🔧 Ember — Manual
+
+No CSS splitting is documented. The app has one stylesheet, `app/styles/app.css`, linked from `index.html` on every page. Embroider's `splitAtRoutes` splits JavaScript by route, not CSS, and the [Vite guide](https://guides.emberjs.com/release/build-tools/vite) covers build setup only. To split by hand, import a route's stylesheet from that route's lazy module and add the `<link>` yourself. No inline example (unsourced).
+
+### Gotchas
+
+- Splitting only helps CSS that is imported from a route or component. One global stylesheet, including a Tailwind build, stays one file.
+- More, smaller stylesheets mean more requests. Next merges CSS chunks by default and Astro inlines chunks under 4 kB for this reason.
+- A stylesheet imported in a root layout, or listed in a global config array (Nuxt `css`, Angular `styles`), loads on every page whatever the framework splits.
+- CSS imported only from a lazily loaded component arrives with that component's JavaScript, so it is not in the server HTML and the component can paint unstyled first. TanStack Start's guide says this for `import()` and `React.lazy`.
+- Split files can load in a different order from one page to the next, so rules of equal specificity may win differently. Scoped styles and CSS Modules avoid this; Next has `cssChunking: 'strict'` (webpack only) for it.
+
 ## Other performance features not scored
 
 No scores; capabilities not in either table.
 
 - **Next** — [`next/dynamic`](https://nextjs.org/docs/app/guides/lazy-loading) lazy loading; [`optimizePackageImports`](https://nextjs.org/docs/app/guides/package-bundling).
 - **Nuxt** — `crossOriginPrefetch`, `payloadExtraction` ([experimental features](https://nuxt.com/docs/4.x/guide/going-further/experimental-features)).
-- **SvelteKit** — `bundleStrategy` ([`output` config](https://svelte.dev/docs/kit/@sveltejs-kit-vite#output)).
 - **SolidStart** — `deferStream`, which holds the stream until a given async value resolves ([performance guide](https://docs.solidjs.com/guides/performance#server-rendering-and-streaming); option listed in the [`createMemo` reference](https://docs.solidjs.com/reference/solid-js/reactivity/create-memo)).
 - **TanStack Start** — experimental [`transformAssets`](https://tanstack.com/start/latest/docs/framework/react/guide/cdn-asset-urls) for CDN asset URLs.
 - **Pracht** — see the [performance guide](https://pracht.resynapse.dev/docs/performance).
@@ -1824,7 +1948,8 @@ Vike, Analog, RedwoodSDK and Remix 3 have ports too (`vike-books`, `analog-books
 | Third-party script strategies | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
 | Portable multi-host deployment | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
 | Service worker / offline support | 🧪 Third-party | 🔧 Manual | 🧪 Experimental | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
-| **Score (max 16)** | **14** | **7** | **12** | **9** | **7** | **5** | **9** | **6** | **7** | **2** | **7** | **7** | **7** | **7** |
+| CSS code splitting | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
+| **Score (max 18)** | **16** | **9** | **14** | **11** | **9** | **7** | **11** | **8** | **7** | **4** | **9** | **9** | **9** | **9** |
 
 ## Astro
 
@@ -1845,6 +1970,7 @@ Vike, Analog, RedwoodSDK and Remix 3 have ports too (`vike-books`, `analog-books
 - **Third-party script strategies** — ✅ 1st-party: Official `@astrojs/partytown` integration: `astro add partytown`, then `type="text/partytown"` on scripts. ([partytown](https://docs.astro.build/en/guides/integrations-guide/partytown/))
 - **Portable multi-host deployment** — ✅ 1st-party: Official adapters for Node (standalone/middleware), Vercel, Netlify, and Cloudflare; the on-demand rendering page names all four as official, and `astro add <adapter>` installs them. ([on-demand-rendering](https://docs.astro.build/en/guides/on-demand-rendering/), [deploy](https://docs.astro.build/en/guides/deploy/), [node](https://docs.astro.build/en/guides/integrations-guide/node/), [vercel](https://docs.astro.build/en/guides/integrations-guide/vercel/), [netlify](https://docs.astro.build/en/guides/integrations-guide/netlify/), [cloudflare](https://docs.astro.build/en/guides/integrations-guide/cloudflare/))
 - **Service worker / offline support** — 🧪 Third-party: No first-party service worker documented. The community `@vite-pwa/astro` integration (2.0.4) generates the worker and precache manifest with Workbox and registers it; the Astro docs do not mention it. ([vite-pwa astro](https://vite-pwa-org.netlify.app/frameworks/astro))
+- **CSS code splitting** — ✅ 1st-party: Nothing to enable. "Each page on your site gets its own chunk, and additionally, CSS that is shared between multiple pages is further split off into their own chunks for reuse." Chunks under 4 kB are inlined by default; `build.inlineStylesheets` (`'auto'`, `'always'`, `'never'`) changes that. ([styling](https://docs.astro.build/en/guides/styling/#bundle-control))
 
 Unscored extras:
 
@@ -1872,6 +1998,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party strategy documented; `<Scripts>` renders the app runtime and only spreads attributes (`crossOrigin`, `nonce`), with no `async`/`defer` strategy documented. ([Scripts](https://reactrouter.com/api/components/Scripts))
 - **Portable multi-host deployment** — 🧪 Third-party: React Router-maintained adapters: `@react-router/serve` and `@react-router/express` (Node), `@react-router/cloudflare`, and `@react-router/architect` (AWS); v8 removed the Cloudflare dev proxy in favor of `@cloudflare/vite-plugin`. Vercel (`@vercel/react-router` preset) and Netlify (`@netlify/vite-plugin-react-router`) are host-maintained, not React Router-owned, so two of the four hosts this repo targets rely on host packages. ([adapter](https://reactrouter.com/api/other-api/adapter), [deploying](https://reactrouter.com/start/framework/deploying), [react-router](https://vercel.com/docs/frameworks/frontend/react-router), [react-router](https://docs.netlify.com/build/frameworks/framework-setup-guides/react-router/), [react-router](https://developers.cloudflare.com/workers/framework-guides/web-apps/react-router/))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. The community `@vite-pwa/remix` package (0.2.0, published 2025-03-30) targets Remix and does not state React Router v8 support, so it is not credited. Hand-write the worker in `public/` and register it. ([vite-pwa remix](https://vite-pwa-org.netlify.app/frameworks/remix))
+- **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a route module is built with that route's chunk, and `<Links />` renders the stylesheet links for the matched routes from the build manifest. The styling page does not describe the split; seen in a scratch build. ([styling](https://reactrouter.com/explanation/styling))
 
 Unscored extras:
 
@@ -1898,6 +2025,7 @@ Unscored extras:
 - **Third-party script strategies** — ✅ 1st-party: `qwik add partytown` (CLI integration shipped in `@builder.io/qwik`; it installs `@qwik.dev/partytown`, published from the QwikDev/partytown repo): render `QwikPartytown` with `forward=[...]`, mark scripts `type="text/partytown"`. The docs page itself names no npm package. ([partytown](https://qwik.dev/docs/integrations/partytown/))
 - **Portable multi-host deployment** — ✅ 1st-party: `qwik add` adapters: Node (`express`, `fastify`), `vercel-edge`, `netlify-edge`, `cloudflare-pages`, `cloudflare-workers`. Vercel and Netlify are Edge-runtime adapters only; the docs do not label adapters "first-party" (source is the QwikDev/qwik repo). ([deployments](https://qwik.dev/docs/deployments/), [node](https://qwik.dev/docs/deployments/node/), [vercel-edge](https://qwik.dev/docs/deployments/vercel-edge/), [netlify-edge](https://qwik.dev/docs/deployments/netlify-edge/), [cloudflare-pages](https://qwik.dev/docs/deployments/cloudflare-pages/), [cloudflare-workers](https://qwik.dev/docs/deployments/cloudflare-workers/))
 - **Service worker / offline support** — 🧪 Experimental: `@qwikdev/pwa` (0.0.4, published 2024-02-26 from the QwikDev org) adds a `qwikPwa()` Vite plugin and a `setupPwa()` call in `src/routes/service-worker.ts` that precaches built assets; its README says it is in its early stages, and qwik.dev does not document it. Qwik's own service worker only prefetched bundles and the preloader has replaced it. ([QwikDev/pwa](https://github.com/QwikDev/pwa), [bundle](https://qwik.dev/docs/guides/bundle/))
+- **CSS code splitting** — ✅ 1st-party: `useStyles$()` and `useStylesScoped$()` load a component's styles only when the component renders: in the server HTML when it renders there, and on demand when it first renders in the browser. A plain `import './x.css'` does not split; the build merges those imports into one stylesheet. ([styles](https://qwik.dev/docs/core/styles/))
 
 Unscored extras:
 
@@ -1923,6 +2051,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party script-loading primitive documented (the runtime-performance page lists none). Rests on absence. ([runtime-performance](https://angular.dev/best-practices/runtime-performance))
 - **Portable multi-host deployment** — 🔧 Manual: Web-standard `AngularAppEngine` / `createRequestHandler` is portable, with `AngularNodeAppEngine` for Node and `outputMode: "static"`. SSR is documented for Node (first-party), Netlify (host-maintained `@netlify/angular-runtime`, Edge Function) and Cloudflare Workers: the Cloudflare guide scaffolds an SSR Worker through `create-cloudflare --framework=angular` (`AngularAppEngine`, `ssr.platform: "neutral"`), maintained by Cloudflare rather than the Angular team, though the guide page itself does not mention SSR and its automatic-configuration example is assets-only. Vercel lists Angular only as a zero-config frontend framework and no Vercel Angular SSR page was found, so the four hosts this repo targets are not all covered. The deployment page also lists third-party `ng deploy` builders. This portability judgment is lower confidence. ([ssr](https://angular.dev/guide/ssr), [angular](https://docs.netlify.com/build/frameworks/framework-setup-guides/angular/), [angular](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/angular/), [frontend](https://vercel.com/docs/frameworks/frontend), [deployment](https://angular.dev/tools/cli/deployment))
 - **Service worker / offline support** — ✅ 1st-party: `ng add @angular/pwa` adds `@angular/service-worker`, registers it, and creates `ngsw-config.json`; the build writes the hashed asset manifest, and the worker caches the app shell and configured data groups. ([getting-started](https://angular.dev/ecosystem/service-workers/getting-started), [service-workers](https://angular.dev/ecosystem/service-workers))
+- **CSS code splitting** — ✅ 1st-party: Component styles (`styles`, `styleUrl`) are compiled into the component, so the styles of a lazy route or a `@defer` block arrive with its JavaScript chunk, and the server HTML carries the styles of the components it rendered. The global `styles` array in `angular.json` is one stylesheet for every page. ([styling](https://angular.dev/guide/components/styling), [workspace-config](https://angular.dev/reference/configs/workspace-config))
 
 Unscored extras:
 
@@ -1948,6 +2077,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: `<script>` is effect-like, not a loader; `<html-script>` emits a raw tag. No loading strategies documented. ([core-tag](https://markojs.com/docs/reference/core-tag))
 - **Portable multi-host deployment** — ✅ 1st-party: Official adapters for Node, Static and Netlify (Functions or Edge, needs `netlify.toml`) are on the adapters page. Cloudflare Workers (`@marko/run-adapter-cloudflare`) is announced as an official adapter in the markojs.com [October 2026 newsletter](https://markojs.com/docs/newsletter/october-2026) but is not yet on the adapters page. `@marko/run-adapter-vercel` (npm 0.1.1) is published from the `marko-js/run` repository by the same maintainers as `@marko/run` and is documented only in its repo README, not on markojs.com. None is labeled experimental. The `marko-books` port deploys with all three. ([adapters](https://markojs.com/docs/marko-run/adapters))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented in the Marko or Marko Run docs. Hand-write the worker, serve it as a static file, and register it from a `<script>`. ([file-based-routing](https://markojs.com/docs/marko-run/file-based-routing))
+- **CSS code splitting** — ✅ 1st-party: Nothing to enable. Styles in a component's `<style>` block or in a CSS file it imports are bundled per route, and each page's HTML links only its own route's stylesheets. The styling page does not describe the split; seen in a scratch build. ([styling](https://markojs.com/docs/guide/styling))
 
 Unscored extras:
 
@@ -1972,6 +2102,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party script primitive documented; the head page lists `<script>` with no loading-strategy guidance. ([head](https://usefresh.dev/docs/advanced/head))
 - **Portable multi-host deployment** — 🔧 Manual: Documented: Deno Deploy, `deno compile`, Docker, and Cloudflare Workers (via `@cloudflare/vite-plugin` and a hand-written `server.js`; stability not stated). Node, Vercel, and Netlify are not documented; no official guide was found. ([deployment](https://usefresh.dev/docs/deployment), [cloudflare-workers](https://usefresh.dev/docs/deployment/cloudflare-workers), [docker](https://usefresh.dev/docs/deployment/docker), [deno-deploy](https://usefresh.dev/docs/deployment/deno-deploy))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. Put a hand-written worker in `static/` and register it from an island. ([static-files](https://usefresh.dev/docs/concepts/static-files))
+- **CSS code splitting** — ✅ 1st-party: Nothing to enable with the Vite build. CSS imported from a route or island is emitted per route, and the server HTML links only the matched route's stylesheets. The docs do not describe the split; seen in a scratch build. ([vite](https://usefresh.dev/docs/advanced/vite))
 
 Unscored extras:
 
@@ -1999,6 +2130,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party script-loading primitive documented in the Analog docs. ([server-side-rendering](https://analogjs.org/docs/features/server/server-side-rendering))
 - **Portable multi-host deployment** — ✅ 1st-party: Nitro presets ship inside Analog's own `@analogjs/vite-plugin-nitro`. Node is the default output, Vercel and Netlify deploy "with no additional configuration", and Cloudflare Pages needs `BUILD_PRESET=cloudflare-pages`. ([deployment](https://analogjs.org/docs/features/deployment/overview), [providers](https://analogjs.org/docs/features/deployment/providers), [vite-plugin-nitro](https://analogjs.org/docs/packages/vite-plugin-nitro/overview))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented in the Analog docs. Angular's `ng add @angular/pwa` "enables service worker build support in the CLI", and Analog replaces the Angular CLI build with Vite, so the `ngsw.json` asset manifest is not generated for you. Hand-write the worker and register it. ([angular service workers](https://angular.dev/ecosystem/service-workers/getting-started), [migrating](https://analogjs.org/docs/guides/migrating))
+- **CSS code splitting** — ✅ 1st-party: Angular component styles (`styles`, `styleUrl`) ship with the component, so a lazy route's styles arrive with its chunk and the server HTML carries the styles of the rendered components. A plain `import './x.css'` in a page file also splits, but that CSS arrives only with the client chunk and is not in the server HTML, so use component styles. Not covered in the Analog docs; seen in a scratch build. ([style-pipeline](https://analogjs.org/docs/guides/style-pipeline), [Angular styling](https://angular.dev/guide/components/styling))
 
 Unscored extras:
 
@@ -2024,6 +2156,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party script-loading strategy documented; `+Head` and `+client.js` are where scripts are added by hand. ([head-tags](https://vike.dev/head-tags))
 - **Portable multi-host deployment** — 🧪 Third-party: `+server` gives a built-in server for Node, Bun and Deno self-hosting. Cloudflare uses Cloudflare's `@cloudflare/vite-plugin`, Netlify uses Netlify's `@netlify/vite-plugin`, and Vercel uses `vite-plugin-vercel`; none of the three is a `vike` package. ([self-host](https://vike.dev/self-host), [cloudflare](https://vike.dev/cloudflare), [vercel](https://vike.dev/vercel), [netlify](https://vike.dev/netlify))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented in the Vike docs or its extension list. Hand-write the worker, serve it from `public/`, and register it from `+client.js`. ([static-directory](https://vike.dev/static-directory), [extensions](https://vike.dev/extensions))
+- **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a `+Page` or `+Layout` file is built with that page's chunk, and the server HTML links only the matched page's stylesheets. Vike has no page on CSS splitting; seen in a scratch build. ([preloading](https://vike.dev/preloading))
 
 Unscored extras:
 
@@ -2049,6 +2182,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party script-loading strategy documented; scripts go in the Document by hand, and the security page covers only the CSP nonce they need. ([documents](https://docs.rwsdk.com/guides/frontend/documents), [security](https://docs.rwsdk.com/core/security))
 - **Portable multi-host deployment** — 🔧 Manual: Cloudflare Workers is the only documented host; no Node, Vercel or Netlify target is documented. ([hosting](https://docs.rwsdk.com/core/hosting))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented; the public assets guide shows only a `<link rel="manifest">` tag. Hand-write the worker in `public/` and register it from a client component. ([public-assets](https://docs.rwsdk.com/guides/frontend/public-assets))
+- **CSS code splitting** — 🔧 Manual: No CSS splitting documented; the docs link one stylesheet from the Document with `?url`. In a scratch build, CSS imported from a client component was linked on every page, and a CSS import in a server component was dropped from the output. To split by hand, give each route group its own Document that links its own stylesheet. ([tailwind](https://docs.rwsdk.com/guides/frontend/tailwind), [documents](https://docs.rwsdk.com/guides/frontend/documents))
 
 Unscored extras:
 
@@ -2075,6 +2209,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party script-loading strategy documented; add `<script>` tags to the document by hand. ([rendering-ui](https://docs.remix.run/rendering-ui/))
 - **Portable multi-host deployment** — 🔧 Manual: The router is a Fetch handler. Node runs it through `remix/node-fetch-server`, and the docs show Bun, Deno and Cloudflare Worker entries; the static-file and compression middleware are Node-only. No Vercel or Netlify setup is documented, and the Production chapter covers the Node server. ([request-handling](https://docs.remix.run/request-handling/#alternate-runtimes-bun-deno-workers), [production](https://docs.remix.run/production/), [node-fetch-server](https://docs.remix.run/api/node-fetch-server/))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented in the Remix 3 guides or API reference. Hand-write the worker, serve it through the asset server or a static route, and register it from a client entry. ([files-and-assets](https://docs.remix.run/files-and-assets/))
+- **CSS code splitting** — ✅ 1st-party: Styles written with the `css(...)` mixin are collected for the components a request renders and emitted as `<style data-rmx-style>` tags, so a page carries only the styles it uses. Nothing is bundled, so a global stylesheet added with `<link rel="stylesheet">` is one file on every page that links it. ([rendering-ui](https://docs.remix.run/rendering-ui/#styling-with-css), [component](https://docs.remix.run/api/component/))
 
 Unscored extras:
 
@@ -2101,6 +2236,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party script-loading strategy documented. `head()` and middleware `headDefaults` accept `script` entries, which add tags by hand, and Markdown pages take a `<script>` block. ([head](https://void.cloud/guide/pages-routing/head), [markdown](https://void.cloud/guide/pages-routing/markdown))
 - **Portable multi-host deployment** — 🔧 Manual: `target` is `"cloudflare"` (default, deployed with `void deploy`), `"node"`, `"bun"` or `"deno"`. Non-Cloudflare targets build a Hono server in `dist/ssr` for you to host, and they drop D1, KV, R2, auth, ISR and edge prerendering. `output: "static"` builds files any static host can serve (the docs name GitHub Pages). No Vercel or Netlify adapter is documented, so this is scored like Remix 3 (Node, Bun, Deno, Cloudflare). ([config](https://void.cloud/reference/config), [nodejs-bun-deno](https://void.cloud/integrations/nodejs-bun-deno), [deployment](https://void.cloud/guide/deployment), [ssg](https://void.cloud/guide/ssg))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. Hand-write the worker, serve it from `public/`, and register it from client code. ([static-assets](https://void.cloud/guide/edge/static-assets))
+- **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a page or layout file is built with that page's chunk, and the server HTML links the stylesheets of the matched page and its layout chain. Pages rendered as islands share one stylesheet. The docs do not describe the split; seen in the port's build manifest. ([ssr](https://void.cloud/guide/ssr), [pages adapters](https://void.cloud/reference/api/pages))
 
 Unscored extras:
 
@@ -2126,6 +2262,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party script-loading strategy documented. `head()` and middleware `headDefaults` accept `script` entries, which add tags by hand, and Markdown pages take a `<script>` block. ([head](https://void.cloud/guide/pages-routing/head), [markdown](https://void.cloud/guide/pages-routing/markdown))
 - **Portable multi-host deployment** — 🔧 Manual: `target` is `"cloudflare"` (default, deployed with `void deploy`), `"node"`, `"bun"` or `"deno"`. Non-Cloudflare targets build a Hono server in `dist/ssr` for you to host, and they drop D1, KV, R2, auth, ISR and edge prerendering. `output: "static"` builds files any static host can serve (the docs name GitHub Pages). No Vercel or Netlify adapter is documented, so this is scored like Remix 3 (Node, Bun, Deno, Cloudflare). ([config](https://void.cloud/reference/config), [nodejs-bun-deno](https://void.cloud/integrations/nodejs-bun-deno), [deployment](https://void.cloud/guide/deployment), [ssg](https://void.cloud/guide/ssg))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. Hand-write the worker, serve it from `public/`, and register it from client code. ([static-assets](https://void.cloud/guide/edge/static-assets))
+- **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a page or layout file is built with that page's chunk, and the server HTML links the stylesheets of the matched page and its layout chain. Pages rendered as islands share one stylesheet. The docs do not describe the split; seen in the port's build manifest. ([ssr](https://void.cloud/guide/ssr), [pages adapters](https://void.cloud/reference/api/pages))
 
 Unscored extras:
 
@@ -2151,6 +2288,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party script-loading strategy documented. `head()` and middleware `headDefaults` accept `script` entries, which add tags by hand, and Markdown pages take a `<script>` block. ([head](https://void.cloud/guide/pages-routing/head), [markdown](https://void.cloud/guide/pages-routing/markdown))
 - **Portable multi-host deployment** — 🔧 Manual: `target` is `"cloudflare"` (default, deployed with `void deploy`), `"node"`, `"bun"` or `"deno"`. Non-Cloudflare targets build a Hono server in `dist/ssr` for you to host, and they drop D1, KV, R2, auth, ISR and edge prerendering. `output: "static"` builds files any static host can serve (the docs name GitHub Pages). No Vercel or Netlify adapter is documented, so this is scored like Remix 3 (Node, Bun, Deno, Cloudflare). ([config](https://void.cloud/reference/config), [nodejs-bun-deno](https://void.cloud/integrations/nodejs-bun-deno), [deployment](https://void.cloud/guide/deployment), [ssg](https://void.cloud/guide/ssg))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. Hand-write the worker, serve it from `public/`, and register it from client code. ([static-assets](https://void.cloud/guide/edge/static-assets))
+- **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a page or layout file is built with that page's chunk, and the server HTML links the stylesheets of the matched page and its layout chain. Pages rendered as islands share one stylesheet. The docs do not describe the split; seen in the port's build manifest. ([ssr](https://void.cloud/guide/ssr), [pages adapters](https://void.cloud/reference/api/pages))
 
 Unscored extras:
 
@@ -2176,6 +2314,7 @@ Unscored extras:
 - **Third-party script strategies** — 🔧 Manual: No first-party script-loading strategy documented. `head()` and middleware `headDefaults` accept `script` entries, which add tags by hand, and Markdown pages take a `<script>` block. ([head](https://void.cloud/guide/pages-routing/head), [markdown](https://void.cloud/guide/pages-routing/markdown))
 - **Portable multi-host deployment** — 🔧 Manual: `target` is `"cloudflare"` (default, deployed with `void deploy`), `"node"`, `"bun"` or `"deno"`. Non-Cloudflare targets build a Hono server in `dist/ssr` for you to host, and they drop D1, KV, R2, auth, ISR and edge prerendering. `output: "static"` builds files any static host can serve (the docs name GitHub Pages). No Vercel or Netlify adapter is documented, so this is scored like Remix 3 (Node, Bun, Deno, Cloudflare). ([config](https://void.cloud/reference/config), [nodejs-bun-deno](https://void.cloud/integrations/nodejs-bun-deno), [deployment](https://void.cloud/guide/deployment), [ssg](https://void.cloud/guide/ssg))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. Hand-write the worker, serve it from `public/`, and register it from client code. ([static-assets](https://void.cloud/guide/edge/static-assets))
+- **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a page or layout file is built with that page's chunk, and the server HTML links the stylesheets of the matched page and its layout chain. Pages rendered as islands share one stylesheet. The docs do not describe the split; seen in the port's build manifest. ([ssr](https://void.cloud/guide/ssr), [pages adapters](https://void.cloud/reference/api/pages))
 
 Unscored extras:
 
@@ -2186,39 +2325,39 @@ Unscored extras:
 
 ### How to read the ranking
 
-Completeness % = (critical-path levers + other features) / 30, rounded to a whole percent. It measures the breadth of first-party and ecosystem performance features, not speed: items are unweighted, rows are not normalized against each other, and the islands row merges partial hydration, server islands, and lazy slices (best label). No measurements are used. Ties share a rank (2, 2, 4) and keep the earlier column order. Scores use the revised rubric and are not comparable with earlier versions.
+Completeness % = (critical-path levers + other features) / 32, rounded to a whole percent. It measures the breadth of first-party and ecosystem performance features, not speed: items are unweighted, rows are not normalized against each other, and the islands row merges partial hydration, server islands, and lazy slices (best label). No measurements are used. Ties share a rank (2, 2, 4) and keep the earlier column order. Scores use the revised rubric and are not comparable with earlier versions.
 
 ### How to recompute it
 
 1. Score each cell: ✅ = 2, 🧪 = 1, 🔧 = 0.
-2. Sum each table's column to get the score row (max 14 for the critical-path levers, max 16 for the other features).
-3. Add the two scores for the total (max 30), then divide by 30 for the completeness percentage. For example, Pracht: 14 + 12 = 26, and 26 / 30 rounds to 87%.
+2. Sum each table's column to get the score row (max 14 for the critical-path levers, max 18 for the other features).
+3. Add the two scores for the total (max 32), then divide by 32 for the completeness percentage. For example, Pracht: 14 + 14 = 28, and 28 / 32 rounds to 88%.
 
-| Rank | Framework | Critical-path levers (max 14) | Other features (max 16) | Total (max 30) | Completeness |
+| Rank | Framework | Critical-path levers (max 14) | Other features (max 18) | Total (max 32) | Completeness |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Nuxt | 12 | 14 | 26 | 87% |
-| 1 | Pracht | 14 | 12 | 26 | 87% |
-| 1 | Astro | 12 | 14 | 26 | 87% |
-| 4 | Next | 13 | 12 | 25 | 83% |
-| 4 | SvelteKit | 13 | 12 | 25 | 83% |
-| 6 | Qwik City | 11 | 12 | 23 | 77% |
-| 7 | Angular (SSR) | 9 | 9 | 18 | 60% |
-| 8 | SolidStart | 8 | 9 | 17 | 57% |
-| 8 | TanStack Start (React) | 10 | 7 | 17 | 57% |
-| 8 | TanStack Start (Solid) | 10 | 7 | 17 | 57% |
-| 8 | Waku | 8 | 9 | 17 | 57% |
-| 8 | Analog | 8 | 9 | 17 | 57% |
-| 8 | Void (Svelte) | 10 | 7 | 17 | 57% |
-| 14 | Vike | 10 | 6 | 16 | 53% |
-| 15 | React Router | 8 | 7 | 15 | 50% |
-| 15 | Void (React) | 8 | 7 | 15 | 50% |
-| 15 | Void (Vue) | 8 | 7 | 15 | 50% |
-| 15 | Void (Solid) | 8 | 7 | 15 | 50% |
-| 19 | RedwoodSDK | 6 | 7 | 13 | 43% |
-| 20 | Marko | 4 | 7 | 11 | 37% |
-| 21 | Remix 3 | 8 | 2 | 10 | 33% |
-| 22 | Fresh | 2 | 5 | 7 | 23% |
-| 23 | Ember | 2 | 3 | 5 | 17% |
+| 1 | Nuxt | 12 | 16 | 28 | 88% |
+| 1 | Pracht | 14 | 14 | 28 | 88% |
+| 1 | Astro | 12 | 16 | 28 | 88% |
+| 4 | Next | 13 | 14 | 27 | 84% |
+| 4 | SvelteKit | 13 | 14 | 27 | 84% |
+| 6 | Qwik City | 11 | 14 | 25 | 78% |
+| 7 | Angular (SSR) | 9 | 11 | 20 | 63% |
+| 8 | SolidStart | 8 | 11 | 19 | 59% |
+| 8 | TanStack Start (React) | 10 | 9 | 19 | 59% |
+| 8 | TanStack Start (Solid) | 10 | 9 | 19 | 59% |
+| 8 | Waku | 8 | 11 | 19 | 59% |
+| 8 | Analog | 8 | 11 | 19 | 59% |
+| 8 | Void (Svelte) | 10 | 9 | 19 | 59% |
+| 14 | Vike | 10 | 8 | 18 | 56% |
+| 15 | React Router | 8 | 9 | 17 | 53% |
+| 15 | Void (React) | 8 | 9 | 17 | 53% |
+| 15 | Void (Vue) | 8 | 9 | 17 | 53% |
+| 15 | Void (Solid) | 8 | 9 | 17 | 53% |
+| 19 | RedwoodSDK | 6 | 7 | 13 | 41% |
+| 19 | Marko | 4 | 9 | 13 | 41% |
+| 21 | Remix 3 | 8 | 4 | 12 | 38% |
+| 22 | Fresh | 2 | 7 | 9 | 28% |
+| 23 | Ember | 2 | 3 | 5 | 16% |
 
 Treat this as a rough capability count only, not a performance prediction.
 
@@ -2250,48 +2389,53 @@ Versions below come from each port's `package.json` in the port repositories lin
 - Cells where the project owner's label differs from what the linked docs show (kept as given): SolidStart per-route render modes ✅ (an app-level Nitro prerender list plus Nitro `routeRules`; Nitro is not a Solid-team package and there is no per-route SSR/SPA switch); Next and Pracht art direction 🔧 (stable first-party `getImageProps()` helpers exist; scored 🔧 because neither ships a `<picture>`-emitting component); Waku data caching ✅ ([`waku-cache`](https://waku.gg/guides/explicit-caching) is a separate, still-evolving package, and the migration guide says to add caching explicitly); Ember data caching 🔧 (WarpDrive ships a first-party client request cache, [docs](https://warp-drive.io/guides/configuration/advanced)). In the Data/HTML caching row, ✅ is given where vendor docs describe build-time prerender or static output plus response cache headers, even with no framework data cache (SvelteKit, TanStack Start, React Router, Qwik City, Angular). SolidStart is 🧪 because its cache (Nitro `routeRules` and `defineCachedHandler`) comes from Nitro, which the Solid team does not maintain; counted as first-party, as the Solid docs present Nitro, it would gain 1 point. Marko and Fresh stay 🔧 because they document only a hand-set `Cache-Control` header (Marko's static adapter exports the whole app and does not cache a server-rendered one).
 - Nuxt lazy hydration is on by default and documented without a warning on the components page, but its config key is `experimental.lazyHydration` on the [Experimental Features](https://nuxt.com/docs/4.x/guide/going-further/experimental-features) page; the islands cell is 🧪 on that basis, as are experimental server components and `<NuxtIsland>`.
 - Nuxt bundle analysis ✅: the [`nuxt analyze`](https://nuxt.com/docs/4.x/api/commands/analyze) page says "(experimental)", but a Nuxt maintainer clarified that the command is stable and only its CLI options are still in flux. Nuxt route prefetching ✅: `<NuxtLink>` prefetching is on by default and carries no experimental label; only the optional `experimental.prefetchPreloadTags` add-on is experimental.
-- `@sveltejs/enhanced-img` is 1.0.1 on npm and the svelte.dev images page carries no experimental label, but the package README (npm and GitHub main) still says "This package is experimental. It uses pre-1.0 versioning"; the SvelteKit image-pipeline and `<picture>` cells (✅) treat that README text as stale. Read literally, both cells would be 🧪 and SvelteKit's total would be 23 (77%).
+- `@sveltejs/enhanced-img` is 1.0.1 on npm and the svelte.dev images page carries no experimental label, but the package README (npm and GitHub main) still says "This package is experimental. It uses pre-1.0 versioning"; the SvelteKit image-pipeline and `<picture>` cells (✅) treat that README text as stale. Read literally, both cells would be 🧪 and SvelteKit's total would be 25 (78%).
 - SolidStart image pipeline and `<picture>` (✅): `@solidjs/image` is a Solid-team package (GitHub solidjs/solid-image, npm) but is absent from docs.solidjs.com; the labels rest on the package README.
 - Astro, React Router, Qwik City, Angular, Marko and Fresh have `main` and `optimized` ports but are not in the Lighthouse runs yet; Analog, Vike, RedwoodSDK and Remix 3 have ports built after their labels were set; every label is from vendor docs under the same rubric, not from the ports. Qwik and Astro rows were judged against the rubric as noted in their bullets.
 - Marko multi-host deployment (✅): the Cloudflare adapter is announced as official on markojs.com (October 2026 newsletter) but is not yet on the adapters page; the Vercel adapter is a first-party package documented only on npm and in the marko-js/run repo, not on markojs.com.
-- Marko data/HTML caching (🔧): if the app-wide `@marko/run-adapter-static` export were accepted as caching, the cell would be ✅ and Marko's first-table score would be 6 (total 13, 43%).
+- Marko data/HTML caching (🔧): if the app-wide `@marko/run-adapter-static` export were accepted as caching, the cell would be ✅ and Marko's first-table score would be 6 (total 15, 47%).
 - Qwik v2 (2.0.0-rc.5) differences are unverified; the Qwik labels use v1 docs. Qwik City 1.20.4 ships no Vercel Node/serverless adapter (`vercel-edge` only); a `cloudflare-workers` adapter is documented alongside `cloudflare-pages` and reuses the same adapter code.
 - Fresh build-time prerender exists only as an open PR and is not credited.
-- Fresh multi-host deployment (🔧) is a judgment from the documented hosts, as for Angular: Deno Deploy, `deno compile`, Docker and Cloudflare Workers (through Cloudflare's own `@cloudflare/vite-plugin`) are documented, but Node, Vercel and Netlify are not. Counting the Cloudflare page as third-party coverage would make this cell 🧪 and Fresh's second-table score 6.
-- Angular multi-host portability (🔧) is a judgment: Node is first-party and Netlify and Cloudflare SSR are host-maintained, but no Vercel SSR path is documented, so the cell is scored like Fresh (partial host coverage). If three of four hosts were accepted as 🧪, Angular's total would be 19 (63%). Angular font optimization (🧪): `optimization.fonts.inline` is first-party but only inlines the Google/Adobe font CSS; if that counted as font optimization the cell would be ✅ and Angular's total 19 (63%).
-- Angular bundle analysis (🧪): the `--stats-json` flag, the build size summary and size budgets are first-party and stable; only the module-level viewer (esbuild's analyze page) is external. Pracht is scored ✅ for a first-party size report plus budgets, so if that standard is applied Angular's cell becomes ✅ and its total 19 (63%).
+- Fresh multi-host deployment (🔧) is a judgment from the documented hosts, as for Angular: Deno Deploy, `deno compile`, Docker and Cloudflare Workers (through Cloudflare's own `@cloudflare/vite-plugin`) are documented, but Node, Vercel and Netlify are not. Counting the Cloudflare page as third-party coverage would make this cell 🧪 and Fresh's second-table score 8.
+- Angular multi-host portability (🔧) is a judgment: Node is first-party and Netlify and Cloudflare SSR are host-maintained, but no Vercel SSR path is documented, so the cell is scored like Fresh (partial host coverage). If three of four hosts were accepted as 🧪, Angular's total would be 21 (66%). Angular font optimization (🧪): `optimization.fonts.inline` is first-party but only inlines the Google/Adobe font CSS; if that counted as font optimization the cell would be ✅ and Angular's total 21 (66%).
+- Angular bundle analysis (🧪): the `--stats-json` flag, the build size summary and size budgets are first-party and stable; only the module-level viewer (esbuild's analyze page) is external. Pracht is scored ✅ for a first-party size report plus budgets, so if that standard is applied Angular's cell becomes ✅ and its total 21 (66%).
 - React Router multi-host (🧪) is a judgment: Node, Cloudflare, and AWS adapters are maintained by the React Router team, while Vercel and Netlify are host-maintained; read literally, the rubric could give ✅.
 - Marko Run is 0.x (0.11.19 on npm; 0.11.17 in the port), pre-1.0.
-- Ember per-route render modes (🔧): community `vite-ember-ssr` can prerender a listed set of routes (`emberSsg({ routes })`), the same mechanism that earns React Router and SolidStart their ✅ when first-party. Credited as a community package it would be 🧪, giving Ember 6 (20%), still last.
+- Ember per-route render modes (🔧): community `vite-ember-ssr` can prerender a listed set of routes (`emberSsg({ routes })`), the same mechanism that earns React Router and SolidStart their ✅ when first-party. Credited as a community package it would be 🧪, giving Ember 6 (19%), still last.
 - React Router naming: "v7" in older material is the same framework mode that docs now call v8 (npm latest 8.5.2); the how-to pages give no minimum versions, but the [changelog](https://reactrouter.com/changelog) dates the `prerender` config to v7.0.0, unstable RSC Data Mode APIs to v7.7.0, and unstable RSC Framework Mode to v7.9.2.
 - Angular incremental-hydration and route-level render-mode stability (stable since v20) comes from the [Angular roadmap](https://angular.dev/roadmap), not from the guides.
 - Also flagged UNSOURCED inline and not affecting any label: Angular's default router preloading strategy (not stated on the fetched page), the behaviour of Astro's `security.csp` (unscored extra), and whether a Vite `?inline` CSS import works in Fresh.
 - Streaming SSR for Waku (✅): waku.gg has no streaming section. The label rests on the redirects and not-found guide, which describes behavior "inside a Suspense boundary after the shell has already been sent", and on React Server Components streaming by design.
 - Streaming SSR for Qwik City (✅) is in-order streaming with deferred loaders. Out-of-order streaming exists only in the Qwik v2 release candidate's labs docs and is not credited. Astro is also in-order; both are ✅ because the row asks only that the shell is flushed before slow data.
 - Streaming SSR for Angular, Fresh, and Ember (🔧) rests on the SSR docs describing no streamed page render. Angular's guide and Fresh's docs never say that streaming is unsupported.
-- Early Hints / preload headers for Next (✅): the `reactMaxHeadersLength` page says React emits preload headers "during prerendering" and that Next adds them to the response. It does not say whether fully dynamic responses get them, and Next documents no 103 of its own. Read as experimental-grade coverage the cell would be 🧪 and Next's total 24 (80%).
+- Early Hints / preload headers for Next (✅): the `reactMaxHeadersLength` page says React emits preload headers "during prerendering" and that Next adds them to the response. It does not say whether fully dynamic responses get them, and Next documents no 103 of its own. Read as experimental-grade coverage the cell would be 🧪 and Next's total 26 (81%).
 - Early Hints / preload headers for SvelteKit and Pracht (✅): both add preload `Link` headers for built assets; only Pracht's Node adapter and Nuxt's experimental flag write a 103 from the framework. If the row required the framework to send the 103 on every host, SvelteKit would be 🔧 and Pracht would keep ✅ on Node only.
 - Early Hints / preload headers 🔧 cells (SolidStart, Waku, Ember, Astro, React Router, Qwik City, Angular, Marko, Fresh, Analog, RedwoodSDK, Remix 3) rest on the absence of a documented primitive. Cloudflare's Early Hints feature converts a cached `Link` header into a 103 on any framework; it is a host building block that still needs the app to set the header, so it is not credited as 🧪 third-party.
 - Service worker 🧪 third-party cells follow one rule: a framework-specific community package earns the credit (Serwist for Next, `@vite-pwa/nuxt`, `@vite-pwa/astro`), and the generic `vite-plugin-pwa` does not, because an SSR app still wires the navigation fallback by hand. Under a looser rule every Vite-based column (SolidStart, TanStack Start, Pracht, Waku, React Router, Marko, Fresh, Analog, Vike, RedwoodSDK) would be 🧪 and gain 1 point. Remix 3 has no Vite build.
-- Service worker for Qwik City (🧪 experimental): `@qwikdev/pwa` is published by the QwikDev org but is 0.0.4, was last published on 2024-02-26, and is not in the qwik.dev docs. If it is not accepted the cell is 🔧 and Qwik City's total 22 (73%).
-- Service worker for Ember (🔧): `ember-service-worker` 9.0.1 (2020) targets the classic Ember CLI pipeline. Counted as a community package the cell would be 🧪 and Ember's total 6 (20%). Service worker for React Router (🔧): `@vite-pwa/remix` targets Remix and was not confirmed against React Router v8.
+- Service worker for Qwik City (🧪 experimental): `@qwikdev/pwa` is published by the QwikDev org but is 0.0.4, was last published on 2024-02-26, and is not in the qwik.dev docs. If it is not accepted the cell is 🔧 and Qwik City's total 24 (75%).
+- Service worker for Ember (🔧): `ember-service-worker` 9.0.1 (2020) targets the classic Ember CLI pipeline. Counted as a community package the cell would be 🧪 and Ember's total 6 (19%). Service worker for React Router (🔧): `@vite-pwa/remix` targets Remix and was not confirmed against React Router v8.
 - Links for the three rows added on 2026-11-25 (streaming SSR, Early Hints / preload headers, service worker / offline support) were checked on that date. The ports were not changed for these rows, so none of the new snippets comes from a port. The Analog, Vike, RedwoodSDK and Remix 3 cells for these rows were read from the vendor docs on 2026-11-26.
+- CSS code splitting (added 2026-11-30) scores what the framework does with CSS imported from a route or component. The Books ports keep their CSS in one Tailwind stylesheet, so no port shows a split and no snippet in section 16 comes from a port. Links were checked on 2026-11-30.
+- CSS code splitting ✅ cells whose docs do not describe the split: SolidStart, Waku, React Router, Marko, Fresh, Vike, Analog and the four Void columns. Each was checked in a scratch copy of the port with one stylesheet imported per route (for Void, in the port's existing build manifest): the build emitted a stylesheet per route and the server HTML linked only the matched route's. Nuxt's docs describe component styles but not the per-page selection, which was also seen in a scratch build. These builds are not in any repo.
+- CSS code splitting ✅ for Qwik City, Angular, Analog, Remix 3 and Nuxt follows the project owner's rule that lazy per-component styles count as first-party splitting. Qwik City splits only through `useStyles$()` / `useStylesScoped$()` (its Vite plugin turns `build.cssCodeSplit` off, so plain imports merge into one stylesheet), and Remix 3 only through the `css()` mixin. If the row required splitting of plain stylesheet imports, both cells would be 🔧 and the totals 23 (72%) for Qwik City and 10 (31%) for Remix 3.
+- CSS code splitting for Next (✅): the `cssChunking` option is under `experimental`, but splitting is the default behavior and the option only tunes how chunks merge. Scored on the flag's status the cell would be 🧪 and Next's total 26 (81%).
+- CSS code splitting for Ember (🔧): in a scratch build, turning on route splitting moved route JavaScript into lazy chunks but left one `app.css`, and it broke the port's `vite-ember-ssr` render. CSS code splitting for RedwoodSDK (🔧): in a scratch build on `rwsdk` 1.7.5, client-component CSS was linked on every page and a server-component CSS import was missing from the output; neither behavior is documented.
 - Next `worker` strategy and Bun adapter status are taken from the linked docs as of this edit; Cloudflare/Netlify verified adapters are described there as in progress.
 - The linked Pracht docs are unversioned, so they describe the current release (1.0.1, which the port runs). Several ports pin pre-release builds: Waku (1.0.0-rc.5, the newest release), TanStack Start Solid (2.0.0-rc.12), and the SolidStart pieces (Nitro 3 beta). `@tanstack/react-start` itself is on stable 1.169.x, but both TanStack ports use a Nitro 3 beta. Vendor docs can change week to week.
 - SolidStart is not `@solidjs/start` here: Solid 2 (port pinned to 2.0.0-rc.6; 2.0.3 is npm latest) in `@solidjs/vite-plugin` start mode plus Nitro 3 beta. SolidStart v2 itself is stable on Solid 1 and its docs are at v1.solidjs.com. The doc links in this file are references, not a description of this port's build. Links to v1.solidjs.com describe released SolidStart v2 / Solid Router v1; links to docs.solidjs.com describe Solid 2 start mode.
-- No inline example (unsourced) because no repo file or linked doc page supplied one: CSS inlining for Waku and Ember; images for Waku and Ember; prefetching for Ember; islands for SolidStart and Ember; Next islands (prose only; the flag snippet is in section 4); Next and Ember per-route render modes; `<picture>` for SolidStart, TanStack Start (React and Solid), Pracht, Waku, and Ember; TanStack Start (React) and Pracht reactivity; bundle analysis for SvelteKit, SolidStart, TanStack Start, Waku, and Ember; third-party scripts for SvelteKit, SolidStart, Waku, and Ember; multi-host deployment for Ember; streaming SSR for Waku and Ember; Early Hints / preload headers for Waku and Ember; service workers for SolidStart, TanStack Start (React and Solid), Pracht, Waku, and Ember. The TanStack Start (Solid) streaming and Early Hints entries, and its caching, prefetching, scripts, and deployment entries reuse the React snippet instead of repeating it, and its reactivity entry reuses the SolidStart one.
+- No inline example (unsourced) because no repo file or linked doc page supplied one: CSS inlining for Waku and Ember; images for Waku and Ember; prefetching for Ember; islands for SolidStart and Ember; Next islands (prose only; the flag snippet is in section 4); Next and Ember per-route render modes; `<picture>` for SolidStart, TanStack Start (React and Solid), Pracht, Waku, and Ember; TanStack Start (React) and Pracht reactivity; CSS code splitting for SolidStart, Waku, and Ember; bundle analysis for SvelteKit, SolidStart, TanStack Start, Waku, and Ember; third-party scripts for SvelteKit, SolidStart, Waku, and Ember; multi-host deployment for Ember; streaming SSR for Waku and Ember; Early Hints / preload headers for Waku and Ember; service workers for SolidStart, TanStack Start (React and Solid), Pracht, Waku, and Ember. The TanStack Start (Solid) streaming and Early Hints entries, and its caching, prefetching, scripts, and deployment entries reuse the React snippet instead of repeating it, and its reactivity entry reuses the SolidStart one.
 - None of the Analog, Vike, RedwoodSDK or Remix 3 labels was tried in a build: the Vike, Analog, RedwoodSDK and Remix 3 ports were built after their labels were set. Every label is read from the vendor docs at the version on the framework's **Version** line.
-- Analog image pipeline, route prefetching, islands and reactivity (✅) rest on Angular-team packages (`NgOptimizedImage`, router preloading, incremental hydration, signals), following the rule that credits React Compiler to the React meta-frameworks. The Analog docs mention incremental hydration and signals but not `NgOptimizedImage` or `withPreloading`. If only Analog-team packages counted, the image and prefetching cells would be 🧪 and Analog's total 15 (50%).
+- Analog image pipeline, route prefetching, islands and reactivity (✅) rest on Angular-team packages (`NgOptimizedImage`, router preloading, incremental hydration, signals), following the rule that credits React Compiler to the React meta-frameworks. The Analog docs mention incremental hydration and signals but not `NgOptimizedImage` or `withPreloading`. If only Analog-team packages counted, the image and prefetching cells would be 🧪 and Analog's total 17 (53%).
 - Analog CSS inlining (🔧): the Analog docs list no critical-CSS option, and Angular CLI's `inlineCritical` belongs to the `angular.json` build that Analog replaces with Vite. Whether an Analog build can run that step was not confirmed.
-- Vike data/HTML caching (✅) rests on stable build-time pre-rendering; `+headersResponse` is marked beta and ISR is Vercel-only through `vite-plugin-vercel`. Vike multi-host (🧪) follows the TanStack Start and React Router cells: the Cloudflare, Netlify and Vercel plugins are not `vike` packages, although the Vike docs present them as the standard setup. Scored ✅, Vike's total would be 17 (57%).
+- Vike data/HTML caching (✅) rests on stable build-time pre-rendering; `+headersResponse` is marked beta and ISR is Vercel-only through `vite-plugin-vercel`. Vike multi-host (🧪) follows the TanStack Start and React Router cells: the Cloudflare, Netlify and Vercel plugins are not `vike` packages, although the Vike docs present them as the standard setup. Scored ✅, Vike's total would be 19 (59%).
 - Vike is 0.4.x and its React, Vue and Solid extensions are 0.x; the docs do not call the core experimental, so no cell is marked 🧪 for that.
 - RedwoodSDK per-route render modes (✅) covers client-only and static-HTML route groups; there is no build-time prerender. RedwoodSDK image pipeline (🧪) names Cloudflare Images, which the RedwoodSDK docs do not mention. RedwoodSDK data/HTML caching (🔧) is scored like Fresh: only hand-set headers are documented.
-- Remix 3 CSS inlining (✅) covers styles written with the `css(...)` mixin; a global stylesheet is still a linked file. If only whole-stylesheet inlining counted, the cell would be 🔧 and Remix 3's total 8 (27%).
-- Remix 3 image pipeline (🧪): the transform pipeline, URL syntax and file cache are first-party, but the resize code is written by the app with Sharp. Counting the pipeline alone would make the cell ✅ and the total 11 (37%).
+- Remix 3 CSS inlining (✅) covers styles written with the `css(...)` mixin; a global stylesheet is still a linked file. If only whole-stylesheet inlining counted, the cell would be 🔧 and Remix 3's total 10 (31%).
+- Remix 3 image pipeline (🧪): the transform pipeline, URL syntax and file cache are first-party, but the resize code is written by the app with Sharp. Counting the pipeline alone would make the cell ✅ and the total 13 (41%).
 - Remix 3 reactivity, bundle analysis, render modes and multi-host (🔧) rest on the docs describing a different model (explicit `handle.update()`, unbundled modules, per-request rendering) or documenting no primitive. The Remix docs name Node, Bun, Deno and Cloudflare Workers; if that counted as partial host coverage the multi-host cell would be 🧪.
-- Analog streaming SSR (🧪 experimental): the Analog page calls it experimental and opt-in. Counted as stable it would be ✅ and Analog's total 18 (60%).
-- Vike Early Hints (✅): Vike computes the asset list (`pageContext.httpResponse.earlyHints`), but the app's server writes the 103; Vike documents no preload `Link` response header. TanStack Start's `onEarlyHints` hook works the same way and is 🧪 only because it is marked experimental. If the row required the framework to send the 103 or the header itself, the cell would be 🔧 and Vike's total 14 (47%).
-- Analog service worker (🔧): `@angular/service-worker` is an Angular-team package, but its asset manifest comes from the Angular CLI build, which Analog replaces with Vite, and the Analog docs do not cover it. Credited like Analog's other Angular-team cells, it would be ✅ and Analog's total 19 (63%).
+- Analog streaming SSR (🧪 experimental): the Analog page calls it experimental and opt-in. Counted as stable it would be ✅ and Analog's total 20 (63%).
+- Vike Early Hints (✅): Vike computes the asset list (`pageContext.httpResponse.earlyHints`), but the app's server writes the 103; Vike documents no preload `Link` response header. TanStack Start's `onEarlyHints` hook works the same way and is 🧪 only because it is marked experimental. If the row required the framework to send the 103 or the header itself, the cell would be 🔧 and Vike's total 16 (50%).
+- Analog service worker (🔧): `@angular/service-worker` is an Angular-team package, but its asset manifest comes from the Angular CLI build, which Analog replaces with Vite, and the Analog docs do not cover it. Credited like Analog's other Angular-team cells, it would be ✅ and Analog's total 21 (66%).
 - Several snippets are shortened (marked "omitted" or "abridged" in their captions) and some doc snippets are adapted from short quotes.
 
 ---
@@ -2301,7 +2445,7 @@ Versions below come from each port's `package.json` in the port repositories lin
 - Void route prefetching (✅): the docs say prefetching "runs the destination's loader"; that it also imports the page and layout chunks (and adds `<link rel="prefetch" as="document">` for island pages) comes from `router.prefetch()` in `void/dist/pages/client.mjs`, not the docs. The default strategy is `false` (opt-in, not penalized).
 - Void CSS inlining (🔧 for React, Vue and Solid) and Early Hints (🔧 for all four): confirmed in source; the asset-tag builder emits only `<link rel="stylesheet">` and `<link rel="modulepreload">` strings, and no `Link` header or 103 is written.
 - Void data/HTML caching (✅) rests on ISR and deploy-time prerendering, which are Cloudflare-target features; on Node, Bun and Deno only build-time `output: "static"` and hand-set headers remain. Scored ✅ because the default target is Cloudflare and Void provisions the cache itself, not through a host plugin.
-- Void multi-host (🔧) is a judgment that follows Remix 3 and Fresh: first-party Cloudflare plus Node, Bun and Deno servers, with no documented Vercel or Netlify path. If self-hosted Node/Bun/Deno plus Cloudflare counted as partial host coverage the cell would be 🧪 and the React, Vue and Solid columns would total 16 (53%) and Void (Svelte) 18 (60%); if the four first-party runtime targets counted as "several hosts" it would be ✅ and the totals 17 (57%) and 19 (63%).
+- Void multi-host (🔧) is a judgment that follows Remix 3 and Fresh: first-party Cloudflare plus Node, Bun and Deno servers, with no documented Vercel or Netlify path. If self-hosted Node/Bun/Deno plus Cloudflare counted as partial host coverage the cell would be 🧪 and the React, Vue and Solid columns would total 18 (56%) and Void (Svelte) 20 (63%); if the four first-party runtime targets counted as "several hosts" it would be ✅ and the totals 19 (59%) and 21 (66%).
 - Void reactivity (✅) for `@void/react` assumes React Compiler can be enabled through the passed-through `@vitejs/plugin-react` options (`@void/react` depends on `@vitejs/plugin-react` ^6.3.0); the Void docs do not mention React Compiler, and this was not tried in a build. The Solid adapter peers on `solid-js` ^1.9 (Solid 1), not Solid 2.
 - Void is scored as four columns (React, Vue, Svelte, Solid) because the adapter decides how a page streams, hydrates islands, reacts and inlines CSS; the Void-level rows (caching, early hints, render modes, multi-host, bundle analysis) are the same in every column. Only CSS inlining differs in label.
 - Void is post-1.0 (1.12.2) and the docs mark none of the cited features experimental. The npm name `void` dates from 2014 with older unrelated 0.x releases; the 1.x line is VoidZero's (`repository` github.com/voidzero-dev/void, homepage void.cloud).
