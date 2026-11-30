@@ -101,3 +101,9 @@ workflow sets it with `wrangler secret put`.
 
 Open all six URLs (see the table in `framework-compare/ADDING-A-FRAMEWORK.md`
 part 2). Each must show real books and a working `/10145787`.
+
+If a host serves the preview catalog (or `/10145787` is a 404) while
+`POSTGRES_URL` is set, check the built server bundle: web-worker builds
+(Cloudflare, some Netlify setups) can replace a literal `process.env` with
+`{}`. `grep -n POSTGRES_URL dist/server/*.js` shows `{}.POSTGRES_URL` when that
+happened; read the variable through `globalThis.process?.env` instead.
