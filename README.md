@@ -7,23 +7,22 @@ Vite-based ports ship **two** hosted versions on each provider:
 - `main` — baseline app (pre cache / font optimizations)
 - `optimized` — cache + self-hosted Geist fonts
 
-`next-books` stays a single production deploy on `main`. Nuxt ships **three** hosted versions:
+`next-books` and `nuxt-books` use the same two branches:
 
-- `main` — baseline vibe port
-- `optimized` — [atinux/nuxt-books](https://github.com/atinux/nuxt-books) (payload prefetching + Vercel runtime cache), also deployed to Netlify and Cloudflare
-- `nuxt-books-optimized-max` — that same app, with persistent Nitro cache on Vercel, Netlify, and Cloudflare
+- `next-books` — `main` is the baseline (Cache Components, Partial Prefetching, `inlineCss` and the React Compiler off). `optimized` is the tuned build with those turned on, and it holds the feature tests. The existing next-books deploys follow `main`, so they show the baseline after their next deploy. The `optimized` deploys are live on all three hosts; the Cloudflare worker deploys from a GitHub Actions workflow on pushes to `optimized`.
+- `nuxt-books` — `main` is the baseline vibe port. `optimized` is [atinux/nuxt-books](https://github.com/atinux/nuxt-books) (payload prefetching + runtime cache) plus inlined CSS (`features.inlineStyles`) and a persistent Nitro cache on every host (Vercel runtime cache, Netlify Blobs, Cloudflare KV), deployed to Vercel, Netlify, and Cloudflare.
 
 The six newer ports (Astro, React Router, Qwik City, Angular, Marko, Fresh) ship a `main` baseline and an `optimized` branch (cache + self-hosted fonts) on each provider. They are not part of the Lighthouse runs below yet.
 
 
 | App          | Framework       | Source                                                                    | Branch                     | Vercel                                                                             | Netlify                                                                                  | Cloudflare                                                                                                     | Notes                                                                 |
 | ------------ | --------------- | ------------------------------------------------------------------------- | -------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| next-books   | Next.js         | [MaxwellCohen/next-books](https://github.com/MaxwellCohen/next-books)     | `main`                     | [next-books-olive.vercel.app](https://next-books-olive.vercel.app)                 | [max-next-books.netlify.app](https://max-next-books.netlify.app)                         | [next-books.to-email-max.workers.dev](https://next-books.to-email-max.workers.dev)                             | fork from work by [aurorascharff](https://github.com/aurorascharff)   |
+| next-books   | Next.js         | [MaxwellCohen/next-books](https://github.com/MaxwellCohen/next-books)     | `main`                     | [next-books-olive.vercel.app](https://next-books-olive.vercel.app)                 | [max-next-books.netlify.app](https://max-next-books.netlify.app)                         | [next-books.to-email-max.workers.dev](https://next-books.to-email-max.workers.dev)                             | baseline (Next's tuned options off)                 |
+| next-books   | Next.js         | same                                                                      | `optimized`                | [next-books-optimized.vercel.app](https://next-books-optimized.vercel.app)         | [next-books-max-optimized.netlify.app](https://next-books-max-optimized.netlify.app)     | [next-books-optimized.to-email-max.workers.dev](https://next-books-optimized.to-email-max.workers.dev)         | fork from work by [aurorascharff](https://github.com/aurorascharff) |
 | ember-books  | Ember           | [MaxwellCohen/ember-books](https://github.com/MaxwellCohen/ember-books)   | `main`                     | [ember-books.vercel.app](https://ember-books.vercel.app)                           | [ember-books.netlify.app](https://ember-books.netlify.app)                               | [ember-books.to-email-max.workers.dev](https://ember-books.to-email-max.workers.dev)                           | vibe port                                                             |
 | ember-books  | Ember           | same                                                                      | `optimized`                | [ember-books-optimized.vercel.app](https://ember-books-optimized.vercel.app)       | [ember-books-max-optimized.netlify.app](https://ember-books-max-optimized.netlify.app)   | [ember-books-optimized.to-email-max.workers.dev](https://ember-books-optimized.to-email-max.workers.dev)       | cache + fonts                                                         |
 | nuxt-books   | Nuxt            | [MaxwellCohen/nuxt-books](https://github.com/MaxwellCohen/nuxt-books)     | `main`                     | [nuxt-books-navy.vercel.app](https://nuxt-books-navy.vercel.app)                   | [nuxt-books.netlify.app](https://nuxt-books.netlify.app)                                 | [nuxt-books.to-email-max.workers.dev](https://nuxt-books.to-email-max.workers.dev)                             | vibe port                                                             |
-| nuxt-books   | Nuxt            | [MaxwellCohen/nuxt-books](https://github.com/MaxwellCohen/nuxt-books)     | `optimized`                | [nuxt-books-optimized.vercel.app](https://nuxt-books-optimized.vercel.app)         | [nuxt-books-max-optimized.netlify.app](https://nuxt-books-max-optimized.netlify.app)     | [nuxt-books-optimized.to-email-max.workers.dev](https://nuxt-books-optimized.to-email-max.workers.dev)         | fork from work by [atinux](https://github.com/atinux) — thanks        |
-| nuxt-books    | Nuxt            | [MaxwellCohen/nuxt-books](https://github.com/MaxwellCohen/nuxt-books)     | `nuxt-books-optimized-max` | [nuxt-books-optimized-max.vercel.app](https://nuxt-books-optimized-max.vercel.app) | [nuxt-books-optimized-max.netlify.app](https://nuxt-books-optimized-max.netlify.app)     | [nuxt-books-optimized-max.to-email-max.workers.dev](https://nuxt-books-optimized-max.to-email-max.workers.dev) | atinux port + persistent Nitro cache on Netlify and Cloudflare        |
+| nuxt-books   | Nuxt            | [MaxwellCohen/nuxt-books](https://github.com/MaxwellCohen/nuxt-books)     | `optimized`                | [nuxt-books-optimized.vercel.app](https://nuxt-books-optimized.vercel.app)         | [nuxt-books-max-optimized.netlify.app](https://nuxt-books-max-optimized.netlify.app)     | [nuxt-books-optimized.to-email-max.workers.dev](https://nuxt-books-optimized.to-email-max.workers.dev)         | fork from work by [atinux](https://github.com/atinux) — thanks; + inlined CSS and persistent Nitro cache on Netlify and Cloudflare|
 | solid-books   | SolidStart      | [MaxwellCohen/solid-books](https://github.com/MaxwellCohen/solid-books)   | `main`                     | [solid-books.vercel.app](https://solid-books.vercel.app)                           | [max-solid-books.netlify.app](https://max-solid-books.netlify.app)                       | [solid-books.to-email-max.workers.dev](https://solid-books.to-email-max.workers.dev)                           | fork from work by [brenelz](https://github.com/brenelz)               |
 | solid-books   | SolidStart      | same                                                                      | `optimized`                | [solid-books-optimized.vercel.app](https://solid-books-optimized.vercel.app)       | [solid-books-max-optimized.netlify.app](https://solid-books-max-optimized.netlify.app)   | [solid-books-optimized.to-email-max.workers.dev](https://solid-books-optimized.to-email-max.workers.dev)       | cache + fonts                                                         |
 | svelte-books  | SvelteKit       | [MaxwellCohen/svelte-books](https://github.com/MaxwellCohen/svelte-books) | `main`                     | [svelte-books.vercel.app](https://svelte-books.vercel.app)                         | [svelte-books.netlify.app](https://svelte-books.netlify.app)                             | [svelte-books.to-email-max.workers.dev](https://svelte-books.to-email-max.workers.dev)                         | vibe port                                                             |
@@ -66,6 +65,21 @@ Void ([void.cloud](https://void.cloud)) has one Books app per UI adapter. Each d
 
 
 
+## Deploys
+
+Every port deploys from GitHub Actions on pushes to `main` and `optimized`: one workflow per host (`vercel-deploy.yml`, `netlify-deploy.yml`, `deploy-cloudflare.yml`). Each starts with a gate (`.github/scripts/deploy-gate.mjs`) that looks at the commits since that host's last successful run and skips the deploy when none of them need it. The Vercel and Netlify gates wait 10 minutes first, so a burst of pushes becomes one deploy. Netlify builds only from build hooks; plain git builds are cancelled by the `ignore` command in `netlify.toml`.
+
+Commit-message markers pick which hosts deploy. Put them in the subject line or on a line of their own; a marker mentioned inside a sentence is ignored.
+
+| Marker | Effect |
+| --- | --- |
+| `[skip deploy]` | no host deploys |
+| `[skip vercel]`, `[skip netlify]`, `[skip cf]` | that host does not deploy (lists work: `[skip vercel, netlify]`) |
+| `[only cf]` | only that host deploys (lists work: `[only cf, netlify]`) |
+| `[skip ci]` | GitHub skips every workflow |
+
+`cf` can also be written `cloudflare` or `workers`. Commits that change only docs, tests or feature-test specs never deploy. Running a workflow by hand (`workflow_dispatch`) always deploys. Every site serves a `robots.txt` that blocks crawlers.
+
 ## Lighthouse scores
 
 Mobile Lighthouse scores from Unlighthouse’s [bulk PageSpeed](https://unlighthouse.dev/tools/bulk-pagespeed) tool. Spot-checked locally and against Google [PageSpeed Insights](https://pagespeed.web.dev/); the results match.
@@ -88,7 +102,7 @@ After cache + fonts:
 - **FCP** drops by about **1–1.5s** (typically into the green ~1.2–1.5s band).
 - **LCP** improves by roughly **1–3s**, depending on the framework — enough to push several ports from red LCP into orange/green.
 - **Perf** jumps from the 70s/low-80s into the **90s** for the strongest ports (Svelte 99, Solid/Waku/Nuxt 98 on Netlify).
-- **Next** already ships with caching/fonts on `main`, so it sits in that same high band (~88–93 Perf, 0.9s FCP) without a separate optimized branch.
+- **Next** was measured on its tuned build (then on `main`, now the `optimized` branch), which ships with caching/fonts, so it sits in that same high band (~88–93 Perf, 0.9s FCP).
 
 The win is not “framework X is faster.” Unoptimized, they look the same. Caching and local fonts remove shared waterfalls; once those are gone, framework and host differences show up as smaller LCP gaps rather than a 2-second FCP cliff.
 
