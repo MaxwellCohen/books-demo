@@ -2403,7 +2403,6 @@ Versions below come from each port's `package.json` in the port repositories lin
 | Pracht | `@pracht/core` 1.0.1 (npm latest), `@pracht/image` 0.6.1, Vite ^8.3.2 | `inlineCss`, `@pracht/image`, ISG, streamed SSR on `/`, `loaderCache`, prefetch; `defineFont()` |
 | Waku | `waku` 1.0.0-rc.5 (latest; no stable 1.0 yet), `waku-cache` 0.0.2 | `optimized` branch; `waku-cache`; React `preload()` for Geist; no CSS inline or images |
 | SolidStart | Not `@solidjs/start`: `solid-js` ^2.0.4, `@solidjs/router` ^2.0.0-next.21, Nitro 3.0.260903-beta (npm latest 3.0.261103-rc) via `@solidjs/vite-plugin` ^3.0.0-next.39 (npm latest 3.0.1) | `optimized` branch: `?inline` CSS; Fontsource + woff2 preload; `@solidjs/image` with Nitro host image config; `FastLink` preload helper; Nitro `isr` route rules |
-| Vinext | `vinext` 1.4.7, `@vinext/cloudflare` 1.5.0, Vite 8.3.0, Nitro 3.0.261103-rc on Vercel and Netlify | `optimized` branch: `"use cache"` + `cacheLife('hours')` on the book queries, React Compiler; scored in [Additional frameworks](#vinext) |
 | Ember | `ember-source` ~7.2.0 (latest 7.4.1; the linked /release guides are v7.3), `vite-ember-ssr` ^0.4.1 (latest 0.7.0) | Embroider/Vite + `vite-ember-ssr`, not FastBoot |
 
 ## Lower-confidence claims
