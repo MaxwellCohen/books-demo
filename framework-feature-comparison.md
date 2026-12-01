@@ -6,13 +6,13 @@
 
 This guide compares what nine framework columns provide (eight frameworks; TanStack Start is split into its React and Solid ports), from vendor docs, and then shows how to switch each feature on. Measured Lighthouse results live in [fcp-groupings.md](./fcp-groupings.md) and are not used here.
 
-**What is compared.** The first table covers seven "critical-path levers": production CSS inlining, font optimization, the image pipeline, data/HTML caching, route prefetching, streaming SSR, and Early Hints / preload headers. They remove serialized requests or server wait from the critical path, so in principle they matter for first paint (not measured here). The [second table](#other-performance-features) covers nine other features: islands/lazy slices, per-route render modes, art-directed images, fine-grained reactivity, bundle analysis, third-party script strategies, multi-host deployment, service worker / offline support, and CSS code splitting.
+**What is compared.** The first table covers seven "critical-path levers": production CSS inlining, font optimization, the image pipeline, data/HTML caching, route prefetching, streaming SSR, and Early Hints / preload headers. They remove serialized requests or server wait from the critical path, so in principle they matter for first paint (not measured here). The [second table](#other-performance-features) covers nine other features: islands/lazy slices, per-route render modes, art-directed images, fine-grained reactivity, bundle analysis, third-party script strategies, multi-host deployment, service worker / offline support, and CSS code splitting. A [third table](#agentic-and-seo-features) scores six agentic and SEO features: per-route metadata, sitemap, `robots.txt`, LLM-readable content, no-JS form actions, and coding-agent support. It has its own score and is not part of the completeness ranking.
 
 **Columns.** The TanStack Start column is split into the React and Solid ports. The Solid port runs `@tanstack/solid-start` 2.0.0-rc.12 on Solid 2, while the linked TanStack guides are the `latest` (v1, Solid 1) docs; see [Lower-confidence claims](#lower-confidence-claims). The SolidStart column is not `@solidjs/start`: the port is a Solid 2 app, deliberately pinned to a release candidate (2.0.0-rc.6; Solid 2.0 has since shipped stable on 2026-11-17, npm `latest` 2.0.3), running in `@solidjs/vite-plugin` start mode with Nitro 3 (beta), which the Solid docs say is not SolidStart. Solid 2 and start mode are documented at docs.solidjs.com (`building-apps/*`, `routing/solid-router/*`, `guides/choose-a-rendering-mode`); the SolidStart v1/v2 and Solid Router v1 docs are archived at v1.solidjs.com. Released SolidStart v2 is stable on Solid 1, so the two sets of docs differ in places (for example link preloading and prerendering), and neither may describe this port exactly.
 
 Six more frameworks (Astro, React Router, Qwik City, Angular, Marko, Fresh) are scored from vendor docs in [Additional frameworks](#additional-frameworks); the [completeness ranking](#completeness-score-and-ranking) covers all 25 columns. Analog, Vike, RedwoodSDK, Remix 3, Void, Vinext and Octane are scored the same way; Void gets one column per UI adapter (React, Vue, Svelte, Solid). Vike, Analog, RedwoodSDK, Remix 3, Vinext and Octane now have Books ports. Ports of the first six now exist, each with a `main` baseline and an `optimized` branch (repos and deploys are listed in the [README](./README.md)), but their labels still come from vendor docs, not from the ports.
 
-**How the sections work.** Sections 1 to 16 each follow the same shape: *what it is and why it matters*, then *how to enable it* per framework (with a short code block where one could be sourced), then *gotchas*. Every snippet carries a caption saying whether it comes from this repo's ports or from the linked vendor doc. `<port>-books/<path>` in a caption means that path in the port's own repository (linked in the [README](./README.md)), on the branch the caption names; the ports are separate repos, not tracked here. Where no snippet could be sourced, the entry is prose plus the doc link, and the item is listed under [Lower-confidence claims](#lower-confidence-claims).
+**How the sections work.** Sections 1 to 22 each follow the same shape: *what it is and why it matters*, then *how to enable it* per framework (with a short code block where one could be sourced), then *gotchas*. Every snippet carries a caption saying whether it comes from this repo's ports or from the linked vendor doc. `<port>-books/<path>` in a caption means that path in the port's own repository (linked in the [README](./README.md)), on the branch the caption names; the ports are separate repos, not tracked here. Where no snippet could be sourced, the entry is prose plus the doc link, and the item is listed under [Lower-confidence claims](#lower-confidence-claims).
 
 ## Comparison table
 
@@ -1902,15 +1902,333 @@ No CSS splitting is documented. The app has one stylesheet, `app/styles/app.css`
 - CSS imported only from a lazily loaded component arrives with that component's JavaScript, so it is not in the server HTML and the component can paint unstyled first. TanStack Start's guide says this for `import()` and `React.lazy`.
 - Split files can load in a different order from one page to the next, so rules of equal specificity may win differently. Scoped styles and CSS Modules avoid this; Next has `cssChunking: 'strict'` (webpack only) for it.
 
+## Agentic and SEO features
+
+The tables above score speed. This one scores what a framework gives you so that crawlers and AI agents can find, read and use a site, and so that coding agents can build with the framework: per-route metadata, a sitemap, `robots.txt`, LLM-readable content, forms that work without JavaScript, and coding-agent tooling. Same legend and points (✅ 2, 🧪 1, 🔧 0). For `robots.txt`, `sitemap.xml` and `llms.txt`, a file the official default starter ships counts as ✅, even a static one.
+
+> **Scoring note:** This is a separate score (max 12). It is not part of the [completeness ranking](#completeness-score-and-ranking), which counts speed features only.
+
+| Item | Next | Nuxt | SvelteKit | SolidStart | TanStack Start (React) | TanStack Start (Solid) | Pracht | Waku | Ember |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Per-route metadata | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🧪 Third-party |
+| Sitemap | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual |
+| robots.txt | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party |
+| LLM-readable content (llms.txt / markdown) | 🧪 Third-party | ✅ 1st-party | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual |
+| No-JS form actions | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual |
+| Coding-agent support | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🧪 Experimental | 🧪 Third-party |
+| **Score (max 12)** | **11** | **10** | **10** | **6** | **8** | **8** | **8** | **7** | **4** |
+
+WebMCP (a page registering tools for an in-browser agent through `navigator.modelContext`) is not scored: only Nuxt and Angular (both experimental) and Pracht have helpers of their own. It is listed under each framework's unscored extras.
+
+## 17. Per-route metadata
+
+### What it is and why it matters
+
+Each page needs its own `<title>`, description, canonical URL and Open Graph tags in the HTML the server sends. Search engines, link unfurlers (chat apps, social sites) and AI crawlers read that first response, and most of them do not run JavaScript, so tags set after hydration are often missed. The row is ✅ when the framework, or the UI library it renders with, documents a way for a route to set these tags from its own data into the server-rendered `<head>`. A page that writes its own `<head>` (Astro) or a UI-library primitive that hoists `<title>` and `<meta>` into the head (React 19, `<svelte:head>`) counts.
+
+### How to enable it
+
+#### ✅ Next — 1st-party
+
+Static `metadata` export and `generateMetadata()` (can await route params/fetched data) set title, description, `alternates.canonical` and `openGraph` per route; rendered into the server HTML head. ([generate-metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata))
+
+#### ✅ Nuxt — 1st-party
+
+`useHead`, `useSeoMeta` (title, description, ogTitle, ogImage...), `<Title>`/`<Meta>` components and `definePageMeta` set per-route head tags, rendered by Unhead during SSR. ([seo-meta](https://nuxt.com/docs/4.x/getting-started/seo-meta), [use-seo-meta](https://nuxt.com/docs/4.x/api/composables/use-seo-meta))
+
+#### ✅ SvelteKit — 1st-party
+
+`<svelte:head>` in a page/layout renders `<title>`/`<meta>` into the SSR head; the SEO docs recommend returning SEO data from page `load` and rendering it in the layout's `<svelte:head>`. ([seo](https://svelte.dev/docs/kit/seo))
+
+#### ✅ SolidStart — 1st-party
+
+Solid Meta (`@solidjs/meta`: `<Title>`, `<Meta>`, `<Link rel="canonical">`, og:* tags) set per component/page, rendered into the server-rendered head; titles can read async data. ([head-and-metadata](https://docs.solidjs.com/building-apps/head-and-metadata))
+
+#### ✅ TanStack Start (React) — 1st-party
+
+Route `head()` returns title, meta (description, Open Graph), links (canonical) and scripts, from loader data; rendered by `<HeadContent />` in SSR HTML (React). ([seo](https://tanstack.com/start/latest/docs/framework/react/guide/seo))
+
+#### ✅ TanStack Start (Solid) — 1st-party
+
+Route `head()` returns title, meta (description, Open Graph), links (canonical) and scripts, from loader data; rendered by `<HeadContent />` in SSR HTML (Solid). ([seo](https://tanstack.com/start/latest/docs/framework/solid/guide/seo))
+
+#### ✅ Pracht — 1st-party
+
+Route `head({ data })` export returns title, meta (description, og:*), and link (canonical) from loader data, rendered into the SSR head. ([head](https://pracht.resynapse.dev/docs/head))
+
+#### ✅ Waku — 1st-party
+
+React 19 `<title>`/`<meta>`/`<link>` hoisting in pages/layouts, SSR-rendered; Waku merges title, description and single-value og:* so the page wins over the layout in served HTML. ([metadata](https://waku.gg/guides/metadata))
+
+#### 🧪 Ember — Third-party
+
+The default app blueprint ships ember-page-title ({{pageTitle}}), which renders `<title>` into the SSR `<head>`, but only the title. Description, canonical and Open Graph need ember-cli-head, a v1 addon (originally ronco's, now in the ember-fastboot org) whose README says it fills the gap 'until' Ember provides a head mechanism. vite-ember-ssr injects whatever Ember renders into `<head>`. ([ember-cli/ember-page-title](https://github.com/ember-cli/ember-page-title), [ember-fastboot/ember-cli-head](https://github.com/ember-fastboot/ember-cli-head), [evoactivity/vite-ember-ssr](https://github.com/evoactivity/vite-ember-ssr))
+
+### Gotchas
+
+- Tags set in a client effect or after a client-side fetch are invisible to crawlers that do not run JavaScript.
+- With streaming SSR the `<head>` goes out in the first chunk, so metadata that depends on slow data has to be resolved before the shell is flushed.
+- Canonical URLs should be absolute and follow the site's trailing-slash policy, or the same page is indexed under two URLs.
+
+## 18. Sitemap
+
+### What it is and why it matters
+
+`sitemap.xml` lists the URLs a site wants crawled, optionally with last-modified dates. It matters most for dynamic routes (a page per book, per product) that a crawler may not reach through links. The row is ✅ when the framework or an official package generates the sitemap (including a documented route convention such as a typed `sitemap` file) or the official starter ships one; 🧪 when only a community plugin does.
+
+### How to enable it
+
+#### ✅ Next — 1st-party
+
+Typed `app/sitemap.ts` (or static `app/sitemap.xml`) file convention returning `MetadataRoute.Sitemap`; `generateSitemaps()` for split sitemaps. ([sitemap](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap))
+
+#### 🧪 Nuxt — Third-party
+
+No sitemap in Nuxt core or an `@nuxt/` module; the standard route is `@nuxtjs/sitemap` (Nuxt SEO, nuxt-modules org). Nuxt's own ecosystem page defines `@nuxtjs/` modules as 'made and maintained by community members'. ([sitemap](https://nuxt.com/modules/sitemap), [ecosystem](https://nuxt.com/docs/4.x/guide/modules/ecosystem))
+
+#### 🧪 SvelteKit — Third-party
+
+SvelteKit docs only show a hand-written `src/routes/sitemap.xml/+server.js` endpoint; community `super-sitemap` (jasongitmail, 2.0.6) generates it. ([seo](https://svelte.dev/docs/kit/seo), [jasongitmail/super-sitemap](https://github.com/jasongitmail/super-sitemap))
+
+#### 🔧 SolidStart — Manual
+
+No sitemap generator in the Solid 2 docs, @solidjs/vite-plugin or the solid-v2 templates; the filesystem-routing reference only shows escaping a hand-written `/[sitemap.xml]` route. Nitro has no built-in sitemap either. ([styling-and-assets](https://docs.solidjs.com/building-apps/styling-and-assets), [basic](https://github.com/solidjs/templates/tree/main/solid-v2/basic))
+
+#### ✅ TanStack Start (React) — 1st-party
+
+Built-in sitemap generation: `tanstackStart({ prerender: { crawlLinks: true }, sitemap: { enabled: true, host } })` writes sitemap.xml at build time (not marked experimental); option present in @tanstack/start-plugin-core. ([seo](https://tanstack.com/start/latest/docs/framework/react/guide/seo#sitemaps))
+
+#### ✅ TanStack Start (Solid) — 1st-party
+
+Built-in sitemap generation: `tanstackStart({ prerender: { crawlLinks: true }, sitemap: { enabled: true, host } })` writes sitemap.xml at build time (not marked experimental); option present in @tanstack/start-plugin-core. ([seo](https://tanstack.com/start/latest/docs/framework/solid/guide/seo#sitemaps))
+
+#### 🔧 Pracht — Manual
+
+No sitemap option in the docs (searched with `pracht docs --search sitemap`); the docs example site generates one with its own hand-written `examples/docs/vite-plugin-sitemap.ts`. ([examples](https://pracht.resynapse.dev/docs/examples), [vite-plugin-sitemap.ts](https://github.com/JoviDeCroock/pracht/blob/main/examples/docs/vite-plugin-sitemap.ts))
+
+#### 🔧 Waku — Manual
+
+No sitemap feature in the docs; maintainers point to hand-writing an API route (issue #1753, using the website's rss.xml route as a model). ([1753](https://github.com/wakujs/waku/issues/1753), [waku.gg](https://waku.gg/))
+
+#### 🔧 Ember — Manual
+
+No first-party sitemap in the Ember guides, the app blueprint or vite-ember-ssr (its SSG step takes a routes list but emits no sitemap). The only community generator found, prember-sitemap-generator 0.1.1 (last published 2022), targets classic prember builds. ([evoactivity/vite-ember-ssr](https://github.com/evoactivity/vite-ember-ssr), [vite](https://guides.emberjs.com/release/build-tools/vite/))
+
+### Gotchas
+
+- Generators that read the route graph only see the dynamic URLs you enumerate (a prerender list or a data callback).
+- Absolute URLs need the production origin in config; a build on a preview deploy can publish preview URLs.
+- A sitemap holds at most 50,000 URLs (50 MB uncompressed); larger sites need a sitemap index.
+
+## 19. robots.txt
+
+### What it is and why it matters
+
+`robots.txt` tells crawlers which paths they may fetch and where the sitemap is. It is also where a site allows or blocks AI crawlers by user agent (for example `GPTBot`, `ClaudeBot`). The row is ✅ when the framework's official default starter ships a `robots.txt`, even as a static file in `public/`, or when the framework generates one (a typed route convention or an official module); 🧪 when only a community plugin covers it; 🔧 when you add the file yourself.
+
+### How to enable it
+
+#### ✅ Next — 1st-party
+
+Typed `app/robots.ts` (or static `app/robots.txt`) file convention returning `MetadataRoute.Robots`. The create-next-app templates (app, app-tw) ship no robots.txt; the label rests on the convention. ([robots](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots), [ts](https://github.com/vercel/next.js/tree/canary/packages/create-next-app/templates/app-tw/ts))
+
+#### ✅ Nuxt — 1st-party
+
+The default `npm create nuxt` template (`minimal`, default:true -> nuxt/starter branch v4) ships `public/robots.txt`. ([public](https://github.com/nuxt/starter/tree/v4/public), [minimal.json](https://github.com/nuxt/starter/blob/templates/templates/minimal.json))
+
+#### ✅ SvelteKit — 1st-party
+
+The default `sv create` `minimal` template ships `static/robots.txt` (also the `demo` template). ([static](https://github.com/sveltejs/cli/tree/main/packages/sv/src/create/templates/minimal/static))
+
+#### 🔧 SolidStart — Manual
+
+Default `npm create solid` -> `basic` (solid-v2) template ships only `public/favicon.ico`, no robots.txt (none in any solid-v2 template); the styling-and-assets page just says to put `robots.txt` in `public/` yourself. ([basic](https://github.com/solidjs/templates/tree/main/solid-v2/basic), [styling-and-assets](https://docs.solidjs.com/building-apps/styling-and-assets))
+
+#### 🔧 TanStack Start (React) — Manual
+
+SEO guide says to put a static `public/robots.txt` or hand-write a `src/routes/robots[.]txt.ts` server route; the CLI base template (TanStack/cli project/base) and the start-basic example ship no robots.txt (public/ has only favicons and site.webmanifest). ([seo](https://tanstack.com/start/latest/docs/framework/react/guide/seo#robotstxt), [public](https://github.com/TanStack/router/tree/main/examples/react/start-basic/public), [base](https://github.com/TanStack/cli/tree/main/packages/create/src/frameworks/react/project/base))
+
+#### 🔧 TanStack Start (Solid) — Manual
+
+SEO guide says to put a static `public/robots.txt` or hand-write a `src/routes/robots[.]txt.ts` server route; the CLI base template (TanStack/cli project/base) and the start-basic example ship no robots.txt (public/ has only favicons and site.webmanifest). ([seo](https://tanstack.com/start/latest/docs/framework/solid/guide/seo#robotstxt), [public](https://github.com/TanStack/router/tree/main/examples/solid/start-basic/public), [base](https://github.com/TanStack/cli/tree/main/packages/create/src/frameworks/solid/project/base))
+
+#### 🔧 Pracht — Manual
+
+create-pracht (packages/start/src/index.js) writes no public/robots.txt (only a noindex meta in one generated file), and the docs never mention robots.txt; only repo examples (examples/basic, cloudflare, docs) have one. ([index.js](https://github.com/JoviDeCroock/pracht/blob/main/packages/start/src/index.js), [getting-started](https://pracht.resynapse.dev/docs/getting-started))
+
+#### ✅ Waku — 1st-party
+
+Default `npm create waku` template (templates/01_basic, first in the template list) ships `public/robots.txt` (`User-agent: *`, `Disallow: /RSC/`). The 02_basic-js template does not. ([public](https://github.com/wakujs/waku/tree/main/templates/01_basic/public))
+
+#### ✅ Ember — 1st-party
+
+The official `ember new` blueprint (@ember/app-blueprint, which ember-cli depends on) ships files/public/robots.txt (User-agent: * / Disallow:). ([robots.txt](https://github.com/ember-cli/ember-app-blueprint/blob/main/files/public/robots.txt))
+
+### Gotchas
+
+- A static file in `public/` is the same on every deploy; preview deploys usually want `Disallow: /` or an `X-Robots-Tag: noindex` header, which a generated file can switch per environment.
+- `robots.txt` is advisory. It does not stop a client that ignores it; it is not access control.
+- An empty `robots.txt` allows everything, the same as having none.
+
+## 20. LLM-readable content (llms.txt / markdown)
+
+### What it is and why it matters
+
+[`/llms.txt`](https://llmstxt.org) is a proposed convention: a markdown file at the site root that tells language models what the site holds and links markdown versions of its pages. Serving `.md` copies of pages, or answering `Accept: text/markdown`, does the same per page. An agent that fetches the page then gets clean text instead of HTML with scripts and navigation. The row is about the site the framework builds: ✅ when the framework or an official package emits `llms.txt` or markdown versions of the app's own pages, 🧪 when a community plugin does. A framework publishing an `llms.txt` of its own docs is not counted here; that is the coding-agent row.
+
+### How to enable it
+
+#### 🧪 Next — Third-party
+
+No first-party llms.txt or markdown output for the app (nextjs.org's own /docs/llms.txt and .md pages are for Next's docs). Community `next-markdown-mirror` (Jakub Kontra) adds `createLlmsTxtHandler` / `createLlmsFullTxtHandler` route handlers. ([llms-txt](https://jakubkontra.github.io/next-markdown-mirror/docs/llms-txt), [ai-agents](https://nextjs.org/docs/app/guides/ai-agents))
+
+#### ✅ Nuxt — 1st-party
+
+Official `@nuxt/content` docs: with the `nuxt-llms` module (nuxt-content org) added, `/llms.txt` is 'automatically generated and pre-rendered' from the app's content collections. ([llms](https://content.nuxt.com/docs/integrations/llms), [nuxt-content/nuxt-llms](https://github.com/nuxt-content/nuxt-llms))
+
+#### 🧪 SvelteKit — Third-party
+
+Nothing first-party for the app (svelte.dev's llms.txt is the Svelte docs). Generic community Vite plugin `vite-plugin-llms` (saschaseniuk) lists Svelte among supported Vite frameworks. ([saschaseniuk/vite-plugin-llms](https://github.com/saschaseniuk/vite-plugin-llms), [seo](https://svelte.dev/docs/kit/seo))
+
+#### 🔧 SolidStart — Manual
+
+Solid documents llms.txt/.md only for its own docs site (guides/ai-tools); nothing emits llms.txt or markdown for the app's content. ([ai-tools](https://docs.solidjs.com/guides/ai-tools))
+
+#### 🔧 TanStack Start (React) — Manual
+
+The GEO guide's llms.txt example is a hand-written server route (`src/routes/llms[.]txt.ts`) returning a string; no generator or markdown-per-page feature. ([llmo](https://tanstack.com/start/latest/docs/framework/react/guide/llmo))
+
+#### 🔧 TanStack Start (Solid) — Manual
+
+The GEO guide's llms.txt example is a hand-written server route (`src/routes/llms[.]txt.ts`) returning a string; no generator or markdown-per-page feature. ([llmo](https://tanstack.com/start/latest/docs/framework/solid/guide/llmo))
+
+#### ✅ Pracht — 1st-party
+
+App-level: `pracht({ llmsTxt: { origin } })` emits /llms.txt from the app graph; routes with a `markdown` export answer `Accept: text/markdown` and SSG pages get `.md` files; `@pracht/content` `llmsTxtArtifacts()` writes llms.txt + llms-full.txt. (Distinct from `pracht llms`, which prints an authoring guide for coding agents.) ([agents](https://pracht.resynapse.dev/docs/agents), [content](https://pracht.resynapse.dev/docs/content))
+
+#### 🔧 Waku — Manual
+
+waku.gg's llms.txt/llms-full.txt are hand-built routes for Waku's own docs site; nothing generates llms.txt or markdown for the app. ([llms.txt](https://waku.gg/llms.txt), [waku.gg](https://waku.gg/))
+
+#### 🔧 Ember — Manual
+
+No llms.txt or markdown output in the blueprint, the guides or vite-ember-ssr, and no Ember-specific community plugin was found. ([ember-cli/ember-app-blueprint](https://github.com/ember-cli/ember-app-blueprint), [evoactivity/vite-ember-ssr](https://github.com/evoactivity/vite-ember-ssr))
+
+### Gotchas
+
+- `llms.txt` is a proposal, not a standard, and crawlers differ in whether they read it.
+- Content negotiation on `Accept` needs `Vary: Accept`, or a cache can serve markdown to browsers.
+- Markdown generated from server HTML misses content rendered only on the client.
+
+## 21. No-JS form actions
+
+### What it is and why it matters
+
+A form that posts to the server and works before the client JavaScript has loaded, or without it (progressive enhancement). Users on slow networks can submit before hydration finishes, and agents that fetch over HTTP or drive a browser can submit through plain form semantics. The row is ✅ when a first-party form or action primitive is documented to work without client JavaScript; 🔧 when forms need a client submit handler or a hand-wired POST endpoint.
+
+### How to enable it
+
+#### ✅ Next — 1st-party
+
+Server Actions in `<form action={...}>`: 'Server Components support progressive enhancement by default, meaning forms that call Server Actions will be submitted even if JavaScript hasn't loaded yet or is disabled'; `next/form` `<Form>` also documents progressive enhancement. ([mutating-data](https://nextjs.org/docs/app/getting-started/mutating-data), [forms](https://nextjs.org/docs/app/guides/forms), [form](https://nextjs.org/docs/app/api-reference/components/form))
+
+#### 🧪 Nuxt — Third-party
+
+No first-party form actions in Nuxt; community `@hebilicious/form-actions-nuxt` (0.3.0) adds `/server/actions` handlers for native HTML forms 'that can be progressively enhanced'. ([form-actions](https://nuxt.com/modules/form-actions), [Hebilicious/form-actions-nuxt](https://github.com/Hebilicious/form-actions-nuxt))
+
+#### ✅ SvelteKit — 1st-party
+
+Form actions in `+page.server.js` with `<form method="POST">`: 'client-side JavaScript is optional'; `use:enhance` progressively enhances. Not experimental (only the newer remote `form` function is). ([form-actions](https://svelte.dev/docs/kit/form-actions))
+
+#### ✅ SolidStart — 1st-party
+
+Server functions expose a URL that a plain `<form>` posts to before JS loads (core `createNoJSHandler`), and Solid Router `formAction` keeps forms working without JavaScript (303 redirect flow). ([progressive-enhancement](https://docs.solidjs.com/building-apps/server-functions/progressive-enhancement), [forms](https://docs.solidjs.com/guides/forms), [server-rendering](https://docs.solidjs.com/routing/solid-router/server-rendering))
+
+#### ✅ TanStack Start (React) — 1st-party
+
+Server functions expose a `.url` for plain HTML `<form action>` posts; the server-functions guide has a 'Progressive Enhancement' section ('Use server functions without JavaScript by leveraging the `.url` property with HTML forms'). ([server-functions](https://tanstack.com/start/latest/docs/framework/react/guide/server-functions))
+
+#### ✅ TanStack Start (Solid) — 1st-party
+
+Server functions expose a `.url` for plain HTML `<form action>` posts; the server-functions guide has a 'Progressive Enhancement' section ('Use server functions without JavaScript by leveraging the `.url` property with HTML forms'). ([server-functions](https://tanstack.com/start/latest/docs/framework/solid/guide/server-functions))
+
+#### ✅ Pracht — 1st-party
+
+`<Form>` from @pracht/core posts to an API route or capability; the Forms recipe 'keeps working with JavaScript disabled' with a retry form for no-JS visitors. ([forms](https://pracht.resynapse.dev/docs/recipes/forms))
+
+#### ✅ Waku — 1st-party
+
+Server functions passed to a native `<form action>`; docs 'Forms Without JavaScript': without JS the form posts to the page and Waku renders it after the action runs (e2e tests run with javaScriptEnabled: false). ([rerender-after-actions](https://waku.gg/guides/rerender-after-actions), [server-functions](https://waku.gg/#server-functions))
+
+#### 🔧 Ember — Manual
+
+Ember actions are client-side event handlers ({{on 'submit'}}). There is no server action primitive, and vite-ember-ssr documents no form handling, so a no-JS POST needs a hand-wired server endpoint. ([component-state-and-actions](https://guides.emberjs.com/release/components/component-state-and-actions/), [evoactivity/vite-ember-ssr](https://github.com/evoactivity/vite-ember-ssr))
+
+### Gotchas
+
+- Some `Form` components cancel the native submit and post with `fetch`, so they need JavaScript even when the server side is an action.
+- Without JavaScript, validation errors need a full round trip: the action has to re-render the page with the errors and the submitted values.
+- Redirect after a successful POST, or a reload resubmits the form.
+
+## 22. Coding-agent support
+
+### What it is and why it matters
+
+Tooling from the framework team that helps AI coding agents build apps with the framework: an MCP server (for the docs or for the running dev server) or installable agent skills. Models trained before a release guess at APIs; version-matched docs and tools correct that. The row is ✅ for a first-party MCP server or agent skills; 🧪 when the only help is a generated `AGENTS.md` or agent rules, an `llms.txt` of the docs, a community package, or a pre-release version. This row says nothing about the site the framework builds; rows 17 to 21 cover that.
+
+### How to enable it
+
+#### ✅ Next — 1st-party
+
+create-next-app writes AGENTS.md by default (`--agents-md`), `next dev` maintains managed agent rules pointing at bundled docs in node_modules/next/dist/docs, built-in `/_next/mcp` dev endpoint plus `next-devtools-mcp`, and installable Next.js skills (`npx skills add vercel/next.js`). ([ai-agents](https://nextjs.org/docs/app/guides/ai-agents), [mcp](https://nextjs.org/docs/app/guides/mcp), [index.ts](https://github.com/vercel/next.js/blob/canary/packages/create-next-app/index.ts))
+
+#### ✅ Nuxt — 1st-party
+
+Nuxt's hosted docs MCP server at https://nuxt.com/mcp (HTTP transport) documented under Guide > AI, alongside /llms.txt and /llms-full.txt for the docs. ([mcp](https://nuxt.com/docs/4.x/guide/ai/mcp), [llms-txt](https://nuxt.com/docs/4.x/guide/ai/llms-txt))
+
+#### ✅ SvelteKit — 1st-party
+
+Official Svelte MCP server (`@sveltejs/mcp`), Svelte skills, sub-agents and plugins; `npx sv add ai-tools` writes MCP config, AGENTS.md, skills and sub-agents into the project. ([overview](https://svelte.dev/docs/ai/overview), [ai-tools](https://svelte.dev/docs/cli/ai-tools))
+
+#### ✅ SolidStart — 1st-party
+
+solid-js/@solidjs/web/@solidjs/diagnostics ship SKILL.md agent skills and a CHEATSHEET.md in node_modules; every solid-v2 template from `npm create solid` contains an AGENTS.md; dev diagnostics endpoint `/__solid/diagnostics`. ([ai-tools](https://docs.solidjs.com/guides/ai-tools), [basic](https://github.com/solidjs/templates/tree/main/solid-v2/basic))
+
+#### ✅ TanStack Start (React) — 1st-party
+
+@tanstack/react-start, start-client-core and router-core ship Agent Skills (`skills/**/SKILL.md`) in their npm tarballs; `npx @tanstack/intent@latest install` wires them into AGENTS.md/CLAUDE.md. ([overview](https://tanstack.com/intent/latest/docs/overview))
+
+#### ✅ TanStack Start (Solid) — 1st-party
+
+@tanstack/solid-start, start-client-core and router-core ship Agent Skills (`skills/**/SKILL.md`) in their npm tarballs; `npx @tanstack/intent@latest install` wires them into AGENTS.md/CLAUDE.md. ([overview](https://tanstack.com/intent/latest/docs/overview))
+
+#### ✅ Pracht — 1st-party
+
+Hosted docs MCP (https://pracht.resynapse.dev/mcp), `pracht dev-mcp` authoring MCP over stdio, `pracht skills` Claude Code skills, `pracht llms` agent authoring guide; create-pracht writes AGENTS.md (+CLAUDE.md alias), .mcp.json and core skills. ([coding-agents](https://pracht.resynapse.dev/docs/coding-agents), [index.js](https://github.com/JoviDeCroock/pracht/blob/main/packages/start/src/index.js))
+
+#### 🧪 Waku — Experimental
+
+Only an llms.txt / llms-full.txt of the Waku docs; no skills, MCP server or AGENTS.md in templates. ([llms.txt](https://waku.gg/llms.txt), [llms-full.txt](https://waku.gg/llms-full.txt))
+
+#### 🧪 Ember — Third-party
+
+Community only: ember-mcp (docs MCP server, npm 0.1.0) and agent-skills in the ember-tooling GitHub org, which describes itself as 'a community organization'. emberjs.com/llms.txt returns the HTML app shell, not an llms.txt, and the blueprint generates no AGENTS.md. ([ember-tooling/ember-mcp](https://github.com/ember-tooling/ember-mcp), [ember-tooling/agent-skills](https://github.com/ember-tooling/agent-skills), [ember-cli/ember-app-blueprint](https://github.com/ember-cli/ember-app-blueprint))
+
+### Gotchas
+
+- Skills and rules copied into a project go stale after an upgrade; versions that ship inside the framework package stay matched.
+- A docs MCP server needs network access; a dev-server MCP needs the dev server running.
+- Almost every framework here now ships some agent tooling, so this row separates little.
+
 ## Other performance features not scored
 
 No scores; capabilities not in either table.
 
 - **Next** — [`next/dynamic`](https://nextjs.org/docs/app/guides/lazy-loading) lazy loading; [`optimizePackageImports`](https://nextjs.org/docs/app/guides/package-bundling).
-- **Nuxt** — `crossOriginPrefetch`, `payloadExtraction` ([experimental features](https://nuxt.com/docs/4.x/guide/going-further/experimental-features)).
+- **Nuxt** — `crossOriginPrefetch`, `payloadExtraction` ([experimental features](https://nuxt.com/docs/4.x/guide/going-further/experimental-features)); WebMCP tools through `experimental.webmcp` ([webmcp](https://nuxt.com/docs/4.x/guide/ai/webmcp)).
 - **SolidStart** — `deferStream`, which holds the stream until a given async value resolves ([performance guide](https://docs.solidjs.com/guides/performance#server-rendering-and-streaming); option listed in the [`createMemo` reference](https://docs.solidjs.com/reference/solid-js/reactivity/create-memo)).
 - **TanStack Start** — experimental [`transformAssets`](https://tanstack.com/start/latest/docs/framework/react/guide/cdn-asset-urls) for CDN asset URLs.
-- **Pracht** — see the [performance guide](https://pracht.resynapse.dev/docs/performance).
+- **Pracht** — see the [performance guide](https://pracht.resynapse.dev/docs/performance); WebMCP tools from capabilities declared with `expose: { webmcp: true }`.
 - **Waku** — instant navigation ([v1 RC post](https://waku.gg/blog/waku-v1-rc)).
 
 Read the two tables together, and treat the [completeness score](#completeness-score-and-ranking) as a rough capability count. The first table covers the critical-path levers; this one covers what each framework can do once the page is loaded.
@@ -1951,6 +2269,18 @@ Vike, Analog, RedwoodSDK and Remix 3 have ports too (`vike-books`, `analog-books
 | CSS code splitting | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
 | **Score (max 18)** | **16** | **9** | **14** | **11** | **9** | **7** | **11** | **8** | **7** | **4** | **9** | **9** | **9** | **9** | **12** | **8** |
 
+## Agentic and SEO features (additional frameworks)
+
+| Item | Astro | React Router | Qwik City | Angular (SSR) | Marko | Fresh | Analog | Vike | RedwoodSDK | Remix 3 | Void (React) | Void (Vue) | Void (Svelte) | Void (Solid) | Vinext | Octane |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Per-route metadata | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
+| Sitemap | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | 🧪 Third-party | 🔧 Manual | 🧪 Third-party | ✅ 1st-party | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual |
+| robots.txt | 🧪 Third-party | 🧪 Third-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🧪 Third-party | 🔧 Manual | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual |
+| LLM-readable content (llms.txt / markdown) | 🧪 Third-party | 🔧 Manual | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
+| No-JS form actions | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party |
+| Coding-agent support | ✅ 1st-party | ✅ 1st-party | 🧪 Experimental | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party |
+| **Score (max 12)** | **10** | **8** | **10** | **5** | **4** | **8** | **8** | **6** | **3** | **6** | **4** | **4** | **4** | **4** | **10** | **6** |
+
 ## Astro
 
 **Version:** Astro 7.4.13 (npm `latest` on 2026-11-20; labels were drafted against 7.4.10, and the `astro-books` port locks 7.4.12).
@@ -1971,6 +2301,12 @@ Vike, Analog, RedwoodSDK and Remix 3 have ports too (`vike-books`, `analog-books
 - **Portable multi-host deployment** — ✅ 1st-party: Official adapters for Node (standalone/middleware), Vercel, Netlify, and Cloudflare; the on-demand rendering page names all four as official, and `astro add <adapter>` installs them. ([on-demand-rendering](https://docs.astro.build/en/guides/on-demand-rendering/), [deploy](https://docs.astro.build/en/guides/deploy/), [node](https://docs.astro.build/en/guides/integrations-guide/node/), [vercel](https://docs.astro.build/en/guides/integrations-guide/vercel/), [netlify](https://docs.astro.build/en/guides/integrations-guide/netlify/), [cloudflare](https://docs.astro.build/en/guides/integrations-guide/cloudflare/))
 - **Service worker / offline support** — 🧪 Third-party: No first-party service worker documented. The community `@vite-pwa/astro` integration (2.0.4) generates the worker and precache manifest with Workbox and registers it; the Astro docs do not mention it. ([vite-pwa astro](https://vite-pwa-org.netlify.app/frameworks/astro))
 - **CSS code splitting** — ✅ 1st-party: Nothing to enable. "Each page on your site gets its own chunk, and additionally, CSS that is shared between multiple pages is further split off into their own chunks for reuse." Chunks under 4 kB are inlined by default; `build.inlineStylesheets` (`'auto'`, `'always'`, `'never'`) changes that. ([styling](https://docs.astro.build/en/guides/styling/#bundle-control))
+- **Per-route metadata** — ✅ 1st-party: Each `.astro` page/layout writes its own `<head>` (title, meta, canonical, og:*) in the server-rendered HTML, with values from frontmatter/props/fetched data. ([astro-pages](https://docs.astro.build/en/basics/astro-pages/))
+- **Sitemap** — ✅ 1st-party: Official `@astrojs/sitemap` integration ('Other official integrations') generates sitemap-index.xml/sitemap-0.xml at build. ([sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/))
+- **robots.txt** — 🧪 Third-party: The `basics`/`minimal` starters ship only favicons in `public/`; Astro docs show hand-writing `public/robots.txt` or a `robots.txt.ts` endpoint. Community `astro-robots-txt` (alextim/astro-lib) generates one. ([public](https://github.com/withastro/astro/tree/main/examples/basics/public), [sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/), [alextim/astro-lib](https://github.com/alextim/astro-lib))
+- **LLM-readable content (llms.txt / markdown)** — 🧪 Third-party: No first-party llms.txt for the site. Community integrations: `astro-llms-generate` (llms.txt / llms-full.txt) and `@nuasite/llm-enhancements` (.md per page + /llms.txt). ([nermalcat69/astro-llms-generate](https://github.com/nermalcat69/astro-llms-generate), [llm-enhancements](https://www.pkgstats.com/pkg:@nuasite/llm-enhancements))
+- **No-JS form actions** — ✅ 1st-party: Astro Actions (`defineAction({ accept: 'form' })`) set as a `<form method="POST" action={actions.x}>` give 'zero-JS form submissions'; not experimental (added astro@4.15). ([actions](https://docs.astro.build/en/guides/actions/))
+- **Coding-agent support** — ✅ 1st-party: Astro Docs MCP server at https://mcp.docs.astro.build/mcp (Build with AI guide), and create-astro writes a default AGENTS.md into new projects (`writeAgentsMd`). ([build-with-ai](https://docs.astro.build/en/guides/build-with-ai/), [template.ts](https://github.com/withastro/astro/blob/main/packages/create-astro/src/actions/template.ts))
 
 Unscored extras:
 
@@ -1999,6 +2335,12 @@ Unscored extras:
 - **Portable multi-host deployment** — 🧪 Third-party: React Router-maintained adapters: `@react-router/serve` and `@react-router/express` (Node), `@react-router/cloudflare`, and `@react-router/architect` (AWS); v8 removed the Cloudflare dev proxy in favor of `@cloudflare/vite-plugin`. Vercel (`@vercel/react-router` preset) and Netlify (`@netlify/vite-plugin-react-router`) are host-maintained, not React Router-owned, so two of the four hosts this repo targets rely on host packages. ([adapter](https://reactrouter.com/api/other-api/adapter), [deploying](https://reactrouter.com/start/framework/deploying), [react-router](https://vercel.com/docs/frameworks/frontend/react-router), [react-router](https://docs.netlify.com/build/frameworks/framework-setup-guides/react-router/), [react-router](https://developers.cloudflare.com/workers/framework-guides/web-apps/react-router/))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. The community `@vite-pwa/remix` package (0.2.0, published 2025-03-30) targets Remix and does not state React Router v8 support, so it is not credited. Hand-write the worker in `public/` and register it. ([vite-pwa remix](https://vite-pwa-org.netlify.app/frameworks/remix))
 - **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a route module is built with that route's chunk, and `<Links />` renders the stylesheet links for the matched routes from the build manifest. The styling page does not describe the split; seen in a scratch build. ([styling](https://reactrouter.com/explanation/styling))
+- **Per-route metadata** — ✅ 1st-party: Route module `meta` export (descriptors rendered by `<Meta />` in the root `<head>`, with loader data available). Since React 19 the docs recommend the built-in `<title>`/`<meta>` elements, which React hoists into the SSR `<head>`. ([route-module](https://reactrouter.com/start/framework/route-module))
+- **Sitemap** — 🧪 Third-party: No first-party sitemap, so you write a resource route by hand. The community @forge42/seo-tools (1.4.5) has a Remix/React Router v7 module that generates sitemap.xml from the route tree. ([forge42dev/seo-tools](https://github.com/forge42dev/seo-tools), [resource-routes](https://reactrouter.com/how-to/resource-routes))
+- **robots.txt** — 🧪 Third-party: The default create-react-router template (react-router-templates/default) has only favicon.ico in public/. The community @forge42/seo-tools provides a robots.txt generator for a resource route. ([public](https://github.com/remix-run/react-router-templates/tree/main/default/public), [forge42dev/seo-tools](https://github.com/forge42dev/seo-tools))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No first-party llms.txt or markdown page output for apps, and no React Router-specific community plugin was found. Hand-write a resource route. ([resource-routes](https://reactrouter.com/how-to/resource-routes))
+- **No-JS form actions** — ✅ 1st-party: `<Form>` plus a route `action` export. The progressive-enhancement explanation says apps built this way work without JavaScript, and JS then layers on client-side submission. ([progressive-enhancement](https://reactrouter.com/explanation/progressive-enhancement), [route-module](https://reactrouter.com/start/framework/route-module), [Form](https://reactrouter.com/api/components/Form))
+- **Coding-agent support** — ✅ 1st-party: create-react-router 8.5.3 asks 'Include the React Router agent skill?' (--agent-skills / --no-agent-skills) and copies dist/agent-skills/react-router/SKILL.md into the new app. The skill lives in remix-run/react-router/.agents/skills/react-router and replaces the archived remix-run/agent-skills repo. ([react-router](https://github.com/remix-run/react-router/tree/main/.agents/skills/react-router), [remix-run/agent-skills](https://github.com/remix-run/agent-skills))
 
 Unscored extras:
 
@@ -2026,6 +2368,12 @@ Unscored extras:
 - **Portable multi-host deployment** — ✅ 1st-party: `qwik add` adapters: Node (`express`, `fastify`), `vercel-edge`, `netlify-edge`, `cloudflare-pages`, `cloudflare-workers`. Vercel and Netlify are Edge-runtime adapters only; the docs do not label adapters "first-party" (source is the QwikDev/qwik repo). ([deployments](https://qwik.dev/docs/deployments/), [node](https://qwik.dev/docs/deployments/node/), [vercel-edge](https://qwik.dev/docs/deployments/vercel-edge/), [netlify-edge](https://qwik.dev/docs/deployments/netlify-edge/), [cloudflare-pages](https://qwik.dev/docs/deployments/cloudflare-pages/), [cloudflare-workers](https://qwik.dev/docs/deployments/cloudflare-workers/))
 - **Service worker / offline support** — 🧪 Experimental: `@qwikdev/pwa` (0.0.4, published 2024-02-26 from the QwikDev org) adds a `qwikPwa()` Vite plugin and a `setupPwa()` call in `src/routes/service-worker.ts` that precaches built assets; its README says it is in its early stages, and qwik.dev does not document it. Qwik's own service worker only prefetched bundles and the preloader has replaced it. ([QwikDev/pwa](https://github.com/QwikDev/pwa), [bundle](https://qwik.dev/docs/guides/bundle/))
 - **CSS code splitting** — ✅ 1st-party: `useStyles$()` and `useStylesScoped$()` load a component's styles only when the component renders: in the server HTML when it renders there, and on demand when it first renders in the browser. A plain `import './x.css'` does not split; the build merges those imports into one stylesheet. ([styles](https://qwik.dev/docs/core/styles/))
+- **Per-route metadata** — ✅ 1st-party: Each route exports `head` (DocumentHead: title, meta, links incl. canonical). The function form gets `resolveValue` to read routeLoader$/routeAction$ data, and the result is rendered via `<RouterHead>` in SSR. ([pages](https://qwik.dev/docs/pages/))
+- **Sitemap** — ✅ 1st-party: SSG builds generate sitemap.xml by default (path set by the static adapter's `sitemapOutFile` option). For SSR the docs give a dynamic sitemap route recipe. ([sitemaps](https://qwik.dev/docs/advanced/sitemaps/), [static-site-generation](https://qwik.dev/docs/guides/static-site-generation/))
+- **robots.txt** — ✅ 1st-party: The default `npm create qwik` starter (starters/apps/empty, priority 1, 'Empty App (Qwik City + Qwik)') and the base starter both ship public/robots.txt. The sitemaps guide says to add a Sitemap line to it. ([public](https://github.com/QwikDev/qwik/tree/%40builder.io/qwik%401.20.3/starters/apps/empty/public), [sitemaps](https://qwik.dev/docs/advanced/sitemaps/))
+- **LLM-readable content (llms.txt / markdown)** — 🧪 Third-party: No first-party llms.txt. The community Vite plugin qwik-llms-txt (0.2.0, 2026-04) generates llms.txt and llms-full.txt from Qwik City SSG pages. ([qwik-llms-txt](https://registry.npmjs.org/qwik-llms-txt), [pkg:qwik-llms-txt](https://www.pkgstats.com/pkg:qwik-llms-txt))
+- **No-JS form actions** — ✅ 1st-party: routeAction$ with `<Form>`. The docs state '`<Form/>` component uses a native HTML `<form>` element, so it will work without JavaScript'. ([action](https://qwik.dev/docs/action/))
+- **Coding-agent support** — 🧪 Experimental: First-party @qwik.dev/mcp (qwikMcp() Vite plugin plus a qwik-mcp CLI that connects agents to the running dev server) exists only for Qwik v2, at 2.0.0-rc.5. qwik.dev has no llms.txt (404) and v1 starters generate no agent rules. ([mcp](https://github.com/QwikDev/qwik/tree/main/packages/mcp), [mcp](https://registry.npmjs.org/@qwik.dev/mcp))
 
 Unscored extras:
 
@@ -2052,11 +2400,18 @@ Unscored extras:
 - **Portable multi-host deployment** — 🔧 Manual: Web-standard `AngularAppEngine` / `createRequestHandler` is portable, with `AngularNodeAppEngine` for Node and `outputMode: "static"`. SSR is documented for Node (first-party), Netlify (host-maintained `@netlify/angular-runtime`, Edge Function) and Cloudflare Workers: the Cloudflare guide scaffolds an SSR Worker through `create-cloudflare --framework=angular` (`AngularAppEngine`, `ssr.platform: "neutral"`), maintained by Cloudflare rather than the Angular team, though the guide page itself does not mention SSR and its automatic-configuration example is assets-only. Vercel lists Angular only as a zero-config frontend framework and no Vercel Angular SSR page was found, so the four hosts this repo targets are not all covered. The deployment page also lists third-party `ng deploy` builders. This portability judgment is lower confidence. ([ssr](https://angular.dev/guide/ssr), [angular](https://docs.netlify.com/build/frameworks/framework-setup-guides/angular/), [angular](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/angular/), [frontend](https://vercel.com/docs/frameworks/frontend), [deployment](https://angular.dev/tools/cli/deployment))
 - **Service worker / offline support** — ✅ 1st-party: `ng add @angular/pwa` adds `@angular/service-worker`, registers it, and creates `ngsw-config.json`; the build writes the hashed asset manifest, and the worker caches the app shell and configured data groups. ([getting-started](https://angular.dev/ecosystem/service-workers/getting-started), [service-workers](https://angular.dev/ecosystem/service-workers))
 - **CSS code splitting** — ✅ 1st-party: Component styles (`styles`, `styleUrl`) are compiled into the component, so the styles of a lazy route or a `@defer` block arrive with its JavaScript chunk, and the server HTML carries the styles of the components it rendered. The global `styles` array in `angular.json` is one stylesheet for every page. ([styling](https://angular.dev/guide/components/styling), [workspace-config](https://angular.dev/reference/configs/workspace-config))
+- **Per-route metadata** — ✅ 1st-party: Route `title` property (TitleStrategy) plus the Title and Meta services from @angular/platform-browser. Tags set during server rendering are serialized into the SSR `<head>`, and resolvers can feed them data. ([define-routes](https://angular.dev/guide/routing/define-routes), [Meta](https://angular.dev/api/platform-browser/Meta), [Title](https://angular.dev/api/platform-browser/Title))
+- **Sitemap** — 🧪 Third-party: No first-party sitemap in @angular/ssr or prerendering. The community CLI ngx-sitemaps (0.5.0, 2026-08) builds a sitemap from prerendered routes after `ng build`. ([json-derulo/ngx-sitemaps](https://github.com/json-derulo/ngx-sitemaps), [ssr](https://angular.dev/guide/ssr))
+- **robots.txt** — 🔧 Manual: `ng new` (application schematic common-files/public) ships only favicon.ico. No robots generation in @angular/ssr. ([public](https://github.com/angular/angular-cli/tree/main/packages/schematics/angular/application/files/common-files/public))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No first-party or Angular-specific community llms.txt or markdown output for apps found. angular.dev/llms.txt covers Angular's own docs only. ([ssr](https://angular.dev/guide/ssr))
+- **No-JS form actions** — 🔧 Manual: Angular forms (reactive, template-driven, signal forms) submit through client-side handlers. @angular/ssr has no server action/POST primitive, so a no-JS POST needs a hand-wired route in server.ts. ([forms](https://angular.dev/guide/forms), [ssr](https://angular.dev/guide/ssr))
+- **Coding-agent support** — ✅ 1st-party: `ng new --ai-config` (claude-code, cursor, gemini-cli, open-ai-codex, vscode) generates AGENTS.md/CLAUDE.md/GEMINI.md-style rules. The Angular CLI MCP server (`npx @angular/cli mcp`: get_best_practices, search_documentation, devserver tools) and Agent Skills are listed on angular.dev/ai. ([schema.json](https://github.com/angular/angular-cli/blob/main/packages/schematics/angular/ng-new/schema.json), [mcp](https://angular.dev/ai/mcp), [develop-with-ai](https://angular.dev/ai/develop-with-ai))
 
 Unscored extras:
 
 - `@defer` `prefetch` triggers, event replay, `withAppShell`, `RESPONSE_INIT` for runtime headers. ([defer](https://angular.dev/guide/templates/defer), [hydration](https://angular.dev/guide/hydration), [ssr](https://angular.dev/guide/ssr))
 - Zoneless default (v21+). ([zoneless](https://angular.dev/guide/zoneless))
+- Experimental WebMCP tools through `provideExperimentalWebMcpTools`. ([webmcp](https://angular.dev/ai/webmcp))
 
 ## Marko
 
@@ -2078,6 +2433,12 @@ Unscored extras:
 - **Portable multi-host deployment** — ✅ 1st-party: Official adapters for Node, Static and Netlify (Functions or Edge, needs `netlify.toml`) are on the adapters page. Cloudflare Workers (`@marko/run-adapter-cloudflare`) is announced as an official adapter in the markojs.com [October 2026 newsletter](https://markojs.com/docs/newsletter/october-2026) but is not yet on the adapters page. `@marko/run-adapter-vercel` (npm 0.1.1) is published from the `marko-js/run` repository by the same maintainers as `@marko/run` and is documented only in its repo README, not on markojs.com. None is labeled experimental. The `marko-books` port deploys with all three. ([adapters](https://markojs.com/docs/marko-run/adapters))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented in the Marko or Marko Run docs. Hand-write the worker, serve it as a static file, and register it from a `<script>`. ([file-based-routing](https://markojs.com/docs/marko-run/file-based-routing))
 - **CSS code splitting** — ✅ 1st-party: Nothing to enable. Styles in a component's `<style>` block or in a CSS file it imports are bundled per route, and each page's HTML links only its own route's stylesheets. The styling page does not describe the split; seen in a scratch build. ([styling](https://markojs.com/docs/guide/styling))
+- **Per-route metadata** — 🔧 Manual: Marko has no head API or `<title>` hoisting. Marko Run's +meta.* files only attach static route metadata as ctx.meta/$global.meta, and handler data reaches $global.data. The global +layout.marko `<head>` must read and render these by hand. ([file-based-routing](https://markojs.com/docs/marko-run/file-based-routing), [data-loading](https://markojs.com/docs/marko-run/data-loading))
+- **Sitemap** — 🔧 Manual: The Marko Run routing docs show a hand-written `sitemap.xml`/+handler.ts route (escaped path) as the example. The static adapter crawls links but emits no sitemap. ([file-based-routing](https://markojs.com/docs/marko-run/file-based-routing), [adapters](https://markojs.com/docs/marko-run/adapters))
+- **robots.txt** — 🔧 Manual: create-marko's DEFAULT_TEMPLATE is 'basic' (marko-js/examples/examples/basic), which has no robots.txt. Marko Run does not generate one. ([create.ts](https://github.com/marko-js/cli/blob/main/packages/create/src/create.ts), [basic](https://github.com/marko-js/examples/tree/master/examples/basic))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No first-party or Marko-specific community llms.txt/markdown output for apps. markojs.com/llms.txt covers Marko's own docs. ([file-based-routing](https://markojs.com/docs/marko-run/file-based-routing))
+- **No-JS form actions** — ✅ 1st-party: Marko Run 'Forms': a route with a +page.marko and a Run.POST handler (form validator) answers a plain `<form method="post">` with HTML. next({issues}) re-renders the page with errors, or ctx.redirect does Post/Redirect/Get, all without client JS. ([data-loading](https://markojs.com/docs/marko-run/data-loading), [validation](https://markojs.com/docs/marko-run/validation))
+- **Coding-agent support** — ✅ 1st-party: The Marko team publishes agent skills in marko-js/marko/skills (marko-best-practices, marko-5-to-6-migration), installed with `npx skills add marko-js/marko`. markojs.com also serves a docs llms.txt aimed at AI assistants. ([skills](https://github.com/marko-js/marko/tree/main/skills), [llms.txt](https://markojs.com/llms.txt))
 
 Unscored extras:
 
@@ -2103,6 +2464,12 @@ Unscored extras:
 - **Portable multi-host deployment** — 🔧 Manual: Documented: Deno Deploy, `deno compile`, Docker, and Cloudflare Workers (via `@cloudflare/vite-plugin` and a hand-written `server.js`; stability not stated). Node, Vercel, and Netlify are not documented; no official guide was found. ([deployment](https://usefresh.dev/docs/deployment), [cloudflare-workers](https://usefresh.dev/docs/deployment/cloudflare-workers), [docker](https://usefresh.dev/docs/deployment/docker), [deno-deploy](https://usefresh.dev/docs/deployment/deno-deploy))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. Put a hand-written worker in `static/` and register it from an island. ([static-files](https://usefresh.dev/docs/concepts/static-files))
 - **CSS code splitting** — ✅ 1st-party: Nothing to enable with the Vite build. CSS imported from a route or island is emitted per route, and the server HTML links only the matched route's stylesheets. The docs do not describe the split; seen in a scratch build. ([vite](https://usefresh.dev/docs/advanced/vite))
+- **Per-route metadata** — ✅ 1st-party: `<Head>` from `fresh/runtime` in a route page sets `<title>`/`<meta>`, overriding `_app.tsx` defaults via the same `key`; data can come from the handler or `ctx.state`. ([head](https://usefresh.dev/docs/advanced/head))
+- **Sitemap** — 🧪 Third-party: No first-party sitemap; the community JSR package `@elsoul/fresh-sitemap` (for Fresh v2) scans `routes/` and writes sitemap.xml at build time. ([fresh-sitemap](https://jsr.io/@elsoul/fresh-sitemap), [docs](https://usefresh.dev/docs))
+- **robots.txt** — 🧪 Third-party: Starter (`jsr:@fresh/init`) writes only favicon.ico, logo.svg and styles to `static/`, no robots.txt. Community `@elsoul/fresh-sitemap` example calls `saveSitemapAndRobots` with `robotsPath: static/robots.txt`. ([init.ts](https://github.com/freshframework/fresh/blob/main/packages/init/src/init.ts), [fresh-sitemap](https://jsr.io/@elsoul/fresh-sitemap))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No first-party or Fresh-specific llms.txt/markdown output found; starter ships none. Hand-write a static file or route. ([init.ts](https://github.com/freshframework/fresh/blob/main/packages/init/src/init.ts), [docs](https://usefresh.dev/docs))
+- **No-JS form actions** — ✅ 1st-party: Forms guide: Fresh 'relies on native browser support' for `<form method="post">`; a `define.handlers` POST reads `ctx.req.formData()` and returns 303, no client JS. ([forms](https://usefresh.dev/docs/advanced/forms))
+- **Coding-agent support** — ✅ 1st-party: Deno's official agent skills (`denoland/skills`, installable Claude plugin) include `deno-frontend` with a Fresh 2.x reference (`references/FRESH.md`). usefresh.dev has no llms.txt (404). ([SKILL](https://github.com/denoland/skills/blob/main/skills/deno-frontend/SKILL.md), [agents](https://deno.com/agents.md))
 
 Unscored extras:
 
@@ -2131,6 +2498,12 @@ Unscored extras:
 - **Portable multi-host deployment** — ✅ 1st-party: Nitro presets ship inside Analog's own `@analogjs/vite-plugin-nitro`. Node is the default output, Vercel and Netlify deploy "with no additional configuration", and Cloudflare Pages needs `BUILD_PRESET=cloudflare-pages`. ([deployment](https://analogjs.org/docs/features/deployment/overview), [providers](https://analogjs.org/docs/features/deployment/providers), [vite-plugin-nitro](https://analogjs.org/docs/packages/vite-plugin-nitro/overview))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented in the Analog docs. Angular's `ng add @angular/pwa` "enables service worker build support in the CLI", and Analog replaces the Angular CLI build with Vite, so the `ngsw.json` asset manifest is not generated for you. Hand-write the worker and register it. ([angular service workers](https://angular.dev/ecosystem/service-workers/getting-started), [migrating](https://analogjs.org/docs/guides/migrating))
 - **CSS code splitting** — ✅ 1st-party: Angular component styles (`styles`, `styleUrl`) ship with the component, so a lazy route's styles arrive with its chunk and the server HTML carries the styles of the rendered components. A plain `import './x.css'` in a page file also splits, but that CSS arrives only with the client chunk and is not in the server HTML, so use component styles. Not covered in the Analog docs; seen in a scratch build. ([style-pipeline](https://analogjs.org/docs/guides/style-pipeline), [Angular styling](https://angular.dev/guide/components/styling))
+- **Per-route metadata** — ✅ 1st-party: `routeMeta: RouteMeta` exports `title` and a `meta` array (incl. og:title etc.) per route, merged parent->child; Angular Title/Meta render into the SSR head. ([metadata](https://analogjs.org/docs/features/routing/metadata))
+- **Sitemap** — ✅ 1st-party: `analog({ prerender: { sitemap: { host, defaults, include, exclude, transform } } })` writes sitemap.xml for prerendered routes. ([static-site-generation](https://analogjs.org/docs/features/server/static-site-generation))
+- **robots.txt** — 🔧 Manual: create-analog `latest` (default) and `minimal` templates ship no robots.txt in `public/` (favicons/svgs only), and the Analog docs document no robots generation; add `public/robots.txt` by hand. ([public](https://github.com/analogjs/analog/tree/v3.0.1/packages/create-analog/template-latest/public), [static-site-generation](https://analogjs.org/docs/features/server/static-site-generation))
+- **LLM-readable content (llms.txt / markdown)** — ✅ 1st-party: Prerender option `outputSourceFile` emits the source Markdown alongside each prerendered route (`/blog/my-post.md`) 'to make prerendered pages more accessible to LLMs'. No llms.txt generator for apps (analogjs.org's own llms.txt is site-specific). ([static-site-generation](https://analogjs.org/docs/features/server/static-site-generation))
+- **No-JS form actions** — 🔧 Manual: `FormAction` directive + `.server.ts` `action` is described as 'progressive-enhancement-style', but the directive calls `preventDefault()` and fetches `/api/_analog/pages/<path>`; page actions are only registered under that API path, so a no-JS native POST to the page URL never reaches the action (and actions return `json()`). No-JS needs a hand-wired server route. ([forms](https://analogjs.org/docs/guides/forms), [form-action.directive.ts](https://github.com/analogjs/analog/blob/beta/packages/router/src/lib/form-action.directive.ts), [get-page-handlers.ts](https://github.com/analogjs/analog/blob/beta/packages/vite-plugin-nitro/src/lib/utils/get-page-handlers.ts))
+- **Coding-agent support** — ✅ 1st-party: create-analog templates (latest, minimal, blog) ship AGENTS.md and CLAUDE.md pointing at `node_modules/@analogjs/platform/AGENTS.md`; the platform package also ships an Agent Plugins manifest with an `analogjs` SKILL.md. ([ai](https://analogjs.org/docs/integrations/ai), [template-latest](https://github.com/analogjs/analog/tree/v3.0.1/packages/create-analog/template-latest))
 
 Unscored extras:
 
@@ -2157,6 +2530,12 @@ Unscored extras:
 - **Portable multi-host deployment** — 🧪 Third-party: `+server` gives a built-in server for Node, Bun and Deno self-hosting. Cloudflare uses Cloudflare's `@cloudflare/vite-plugin`, Netlify uses Netlify's `@netlify/vite-plugin`, and Vercel uses `vite-plugin-vercel`; none of the three is a `vike` package. ([self-host](https://vike.dev/self-host), [cloudflare](https://vike.dev/cloudflare), [vercel](https://vike.dev/vercel), [netlify](https://vike.dev/netlify))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented in the Vike docs or its extension list. Hand-write the worker, serve it from `public/`, and register it from `+client.js`. ([static-directory](https://vike.dev/static-directory), [extensions](https://vike.dev/extensions))
 - **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a `+Page` or `+Layout` file is built with that page's chunk, and the server HTML links only the matched page's stylesheets. Vike has no page on CSS splitting; seen in a scratch build. ([preloading](https://vike.dev/preloading))
+- **Per-route metadata** — ✅ 1st-party: `+title`, `+description`, `+image` settings (also as functions of `pageContext`), `useConfig()` from `+data` for loader-driven values, and `+Head` for canonical/OG tags, from vike-react/vue/solid. ([head-tags](https://vike.dev/head-tags), [useConfig](https://vike.dev/useConfig))
+- **Sitemap** — 🧪 Third-party: No official sitemap; community Vite plugin `@qalisa/vike-plugin-sitemap` generates sitemap.xml from `pages/` (also `vike-sitemap-generator`). ([vike-plugin-sitemap@1.6.1](https://unpkg.com/@qalisa/vike-plugin-sitemap@1.6.1/README.md), [llms.txt](https://vike.dev/llms.txt))
+- **robots.txt** — 🧪 Third-party: Bati starter (`npm create vike`) ships no robots.txt; `@qalisa/vike-plugin-sitemap` also writes robots.txt (`robots: false` to disable). ([vike-plugin-sitemap@1.6.1](https://unpkg.com/@qalisa/vike-plugin-sitemap@1.6.1/README.md), [files](https://github.com/vikejs/bati/tree/main/boilerplates/react/files))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No Vike or community package emits llms.txt/markdown for the app; vike.dev/llms.txt is the framework's docs, not the app. ([ai](https://vike.dev/ai), [llms.txt](https://vike.dev/llms.txt))
+- **No-JS form actions** — 🔧 Manual: No form/action primitive; docs send mutations to RPC (Telefunc, a JS call) or `+server.js` endpoints, with no no-JS form docs. ([data-fetching](https://vike.dev/data-fetching), [api-routes](https://vike.dev/api-routes))
+- **Coding-agent support** — ✅ 1st-party: The `vike` package ships `skills/vike/SKILL.md` (`npx skills add vikejs/vike`, auto-linked with skills-npm, `ai.skill` config), and the Bati scaffolder writes `.agents/skills` plus a `.claude/skills` mirror into every app. ([ai](https://vike.dev/ai), [after.ts](https://github.com/vikejs/bati/blob/main/boilerplates/shared-agents/hooks/after.ts))
 
 Unscored extras:
 
@@ -2183,6 +2562,12 @@ Unscored extras:
 - **Portable multi-host deployment** — 🔧 Manual: Cloudflare Workers is the only documented host; no Node, Vercel or Netlify target is documented. ([hosting](https://docs.rwsdk.com/core/hosting))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented; the public assets guide shows only a `<link rel="manifest">` tag. Hand-write the worker in `public/` and register it from a client component. ([public-assets](https://docs.rwsdk.com/guides/frontend/public-assets))
 - **CSS code splitting** — 🔧 Manual: No CSS splitting documented; the docs link one stylesheet from the Document with `?url`. In a scratch build, CSS imported from a client component was linked on every page, and a CSS import in a server component was dropped from the output. To split by hand, give each route group its own Document that links its own stylesheet. ([tailwind](https://docs.rwsdk.com/guides/frontend/tailwind), [documents](https://docs.rwsdk.com/guides/frontend/documents))
+- **Per-route metadata** — ✅ 1st-party: Metadata guide: render React 19 `<title>`, `<meta>` (OG, Twitter) and `<link rel="canonical">` in the page component from its props/data; React hoists them into the document head. ([metadata](https://docs.rwsdk.com/guides/frontend/metadata))
+- **Sitemap** — 🔧 Manual: No sitemap helper in docs or llms.txt index; hand-write a `route('/sitemap.xml', ...)` returning XML. ([llms.txt](https://docs.rwsdk.com/llms.txt))
+- **robots.txt** — 🔧 Manual: Default `create-rwsdk` starter (the GitHub release of `starter/`) has only favicon-dark/light.svg in `public/`; no robots.txt and no generator. ([public](https://github.com/redwoodjs/sdk/tree/main/starter/public), [create-rwsdk](https://docs.rwsdk.com/reference/create-rwsdk))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No app-level llms.txt/markdown output; docs' llms.txt covers RedwoodSDK's own docs. ([build-with-ai](https://docs.rwsdk.com/guides/build-with-ai))
+- **No-JS form actions** — 🔧 Manual: Docs show `<form action={serverFn}>` only in a `"use client"` component and do not document pre-hydration/no-JS submits. Native form-post handling (`decodeAction`) was fixed on main on 2026-10-29, after 1.7.5. ([react-server-components](https://docs.rwsdk.com/core/react-server-components), [afb41bdc](https://github.com/redwoodjs/sdk/commit/afb41bdc))
+- **Coding-agent support** — 🧪 Third-party: Agent rules only: `rwsdk/llms` exports 4 rules that the third-party `vibe-rules` CLI installs; docs publish llms.txt / llms-full.txt. No first-party MCP server or installable skills. ([index.ts](https://github.com/redwoodjs/sdk/blob/main/sdk/src/llms/index.ts), [build-with-ai](https://docs.rwsdk.com/guides/build-with-ai))
 
 Unscored extras:
 
@@ -2210,6 +2595,12 @@ Unscored extras:
 - **Portable multi-host deployment** — 🔧 Manual: The router is a Fetch handler. Node runs it through `remix/node-fetch-server`, and the docs show Bun, Deno and Cloudflare Worker entries; the static-file and compression middleware are Node-only. No Vercel or Netlify setup is documented, and the Production chapter covers the Node server. ([request-handling](https://docs.remix.run/request-handling/#alternate-runtimes-bun-deno-workers), [production](https://docs.remix.run/production/), [node-fetch-server](https://docs.remix.run/api/node-fetch-server/))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented in the Remix 3 guides or API reference. Hand-write the worker, serve it through the asset server or a static route, and register it from a client entry. ([files-and-assets](https://docs.remix.run/files-and-assets/))
 - **CSS code splitting** — ✅ 1st-party: Styles written with the `css(...)` mixin are collected for the components a request renders and emitted as `<style data-rmx-style>` tags, so a page carries only the styles it uses. Nothing is bundled, so a global stylesheet added with `<link rel="stylesheet">` is one file on every page that links it. ([rendering-ui](https://docs.remix.run/rendering-ui/#styling-with-css), [component](https://docs.remix.run/api/component/))
+- **Per-route metadata** — ✅ 1st-party: Each route renders the full document. The starter's `Document` component (`app/actions/document.tsx`) takes per-route `title` and `head` props rendered into the SSR `<head>`, and the Rendering UI guide says to put title/meta/link in it. ([rendering-ui](https://docs.remix.run/rendering-ui.md), [document.tsx](https://github.com/remix-run/remix/blob/main/template/app/actions/document.tsx))
+- **Sitemap** — 🔧 Manual: No sitemap helper in docs or the `remix new` template; hand-write a route. ([template](https://github.com/remix-run/remix/tree/main/template), [docs.remix.run](https://docs.remix.run/))
+- **robots.txt** — 🔧 Manual: The `remix new` template's `public/` contains only favicon.svg. ([public](https://github.com/remix-run/remix/tree/main/template/public))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No app-level llms.txt/markdown; the `.md` page variants are a docs-site feature (docs.remix.run), not a framework API. ([docs.remix.run](https://docs.remix.run/), [template](https://github.com/remix-run/remix/tree/main/template))
+- **No-JS form actions** — ✅ 1st-party: Native `<form method="post">` to a route action with `formData()` middleware from `remix/middleware/form-data`; 'With JavaScript disabled, the browser still sends those fields to the action and displays its response.' `run()` upgrades it to frame navigation. ([forms-and-mutations](https://docs.remix.run/forms-and-mutations.md))
+- **Coding-agent support** — ✅ 1st-party: The `remix new` template ships `AGENTS.md` pointing to `.agents/skills/remix/SKILL.md`, and the `remix` package ships `INDEX.md` plus guides in node_modules for agents. ([AGENTS](https://github.com/remix-run/remix/blob/main/template/AGENTS.md), [docs.remix.run](https://docs.remix.run/))
 
 Unscored extras:
 
@@ -2237,6 +2628,12 @@ Unscored extras:
 - **Portable multi-host deployment** — 🔧 Manual: `target` is `"cloudflare"` (default, deployed with `void deploy`), `"node"`, `"bun"` or `"deno"`. Non-Cloudflare targets build a Hono server in `dist/ssr` for you to host, and they drop D1, KV, R2, auth, ISR and edge prerendering. `output: "static"` builds files any static host can serve (the docs name GitHub Pages). No Vercel or Netlify adapter is documented, so this is scored like Remix 3 (Node, Bun, Deno, Cloudflare). ([config](https://void.cloud/reference/config), [nodejs-bun-deno](https://void.cloud/integrations/nodejs-bun-deno), [deployment](https://void.cloud/guide/deployment), [ssg](https://void.cloud/guide/ssg))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. Hand-write the worker, serve it from `public/`, and register it from client code. ([static-assets](https://void.cloud/guide/edge/static-assets))
 - **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a page or layout file is built with that page's chunk, and the server HTML links the stylesheets of the matched page and its layout chain. Pages rendered as islands share one stylesheet. The docs do not describe the split; seen in the port's build manifest. ([ssr](https://void.cloud/guide/ssr), [pages adapters](https://void.cloud/reference/api/pages))
+- **Per-route metadata** — ✅ 1st-party: Adapter-agnostic `export const head = defineHead((c, props) => ({ title, meta: [...] }))` in the page's .server.ts runs server-side after the loader and receives loader props; `link` entries cover canonical, `meta` covers description/og:*, with config `head.titleTemplate` and middleware `headDefaults` as layered defaults. Markdown frontmatter also sets title/description. ([head](https://void.cloud/guide/pages-routing/head))
+- **Sitemap** — 🔧 Manual: No sitemap generation, convention or official integration in the Void docs index or the void 1.12.2 package (no 'sitemap' string in its docs or dist); the `void init` starter ships no sitemap. Hand-write a routes/ handler or a public/ file. ([llms.txt](https://void.cloud/llms.txt), [quickstart](https://void.cloud/guide/quickstart))
+- **robots.txt** — 🔧 Manual: The `void init` starter writes only public/icons.svg, stack.svg and void.svg (per void 1.12.2 dist/init), no robots.txt; Void docs mention robots.txt only as a path Zero Trust protects. Add public/robots.txt yourself. ([quickstart](https://void.cloud/guide/quickstart), [zero-trust](https://void.cloud/guide/platform/administration/zero-trust))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown-output feature for the app; void.cloud/llms.txt is Void's own docs. The docs only note that `Accept: text/markdown` requests bypass the ISR cache so middleware you write can answer them; pages/*.md files render to HTML only. ([revalidation](https://void.cloud/guide/edge/revalidation), [markdown](https://void.cloud/guide/pages-routing/markdown), [llms.txt](https://void.cloud/llms.txt))
+- **No-JS form actions** — 🔧 Manual: Page actions (`export const action` in .server.ts) with `useForm`/`Form` are documented, but the docs never claim no-JS submission and the adapter source is JS-only: `Form` renders `<form action={form.post}>` with a client function as the action (a React 19 client action, not a server function), so the SSR form has no usable action/method without JS. ([actions-and-forms](https://void.cloud/guide/pages-routing/actions-and-forms), [index.mjs](https://unpkg.com/@void/react@1.12.2/dist/index.mjs))
+- **Coding-agent support** — ✅ 1st-party: `void init` writes AGENTS.md (from AGENTS_TEMPLATE.md) pointing at version-pinned docs in node_modules/void/docs, and links two bundled agent skills (`void`, `migrate-vite-cloudflare-to-void`) into .claude/skills or .agents/skills. ([agents](https://void.cloud/integrations/agents), [AGENTS_TEMPLATE](https://unpkg.com/void@1.12.2/AGENTS_TEMPLATE.md))
 
 Unscored extras:
 
@@ -2263,6 +2660,12 @@ Unscored extras:
 - **Portable multi-host deployment** — 🔧 Manual: `target` is `"cloudflare"` (default, deployed with `void deploy`), `"node"`, `"bun"` or `"deno"`. Non-Cloudflare targets build a Hono server in `dist/ssr` for you to host, and they drop D1, KV, R2, auth, ISR and edge prerendering. `output: "static"` builds files any static host can serve (the docs name GitHub Pages). No Vercel or Netlify adapter is documented, so this is scored like Remix 3 (Node, Bun, Deno, Cloudflare). ([config](https://void.cloud/reference/config), [nodejs-bun-deno](https://void.cloud/integrations/nodejs-bun-deno), [deployment](https://void.cloud/guide/deployment), [ssg](https://void.cloud/guide/ssg))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. Hand-write the worker, serve it from `public/`, and register it from client code. ([static-assets](https://void.cloud/guide/edge/static-assets))
 - **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a page or layout file is built with that page's chunk, and the server HTML links the stylesheets of the matched page and its layout chain. Pages rendered as islands share one stylesheet. The docs do not describe the split; seen in the port's build manifest. ([ssr](https://void.cloud/guide/ssr), [pages adapters](https://void.cloud/reference/api/pages))
+- **Per-route metadata** — ✅ 1st-party: Adapter-agnostic `export const head = defineHead((c, props) => ({ title, meta: [...] }))` in the page's .server.ts runs server-side after the loader and receives loader props; `link` entries cover canonical, `meta` covers description/og:*, with config `head.titleTemplate` and middleware `headDefaults` as layered defaults. Markdown frontmatter also sets title/description. ([head](https://void.cloud/guide/pages-routing/head))
+- **Sitemap** — 🔧 Manual: No sitemap generation, convention or official integration in the Void docs index or the void 1.12.2 package (no 'sitemap' string in its docs or dist); the `void init` starter ships no sitemap. Hand-write a routes/ handler or a public/ file. ([llms.txt](https://void.cloud/llms.txt), [quickstart](https://void.cloud/guide/quickstart))
+- **robots.txt** — 🔧 Manual: The `void init` starter writes only public/icons.svg, stack.svg and void.svg (per void 1.12.2 dist/init), no robots.txt; Void docs mention robots.txt only as a path Zero Trust protects. Add public/robots.txt yourself. ([quickstart](https://void.cloud/guide/quickstart), [zero-trust](https://void.cloud/guide/platform/administration/zero-trust))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown-output feature for the app; void.cloud/llms.txt is Void's own docs. The docs only note that `Accept: text/markdown` requests bypass the ISR cache so middleware you write can answer them; pages/*.md files render to HTML only. ([revalidation](https://void.cloud/guide/edge/revalidation), [markdown](https://void.cloud/guide/pages-routing/markdown), [llms.txt](https://void.cloud/llms.txt))
+- **No-JS form actions** — 🔧 Manual: Page actions (`export const action` in .server.ts) with `useForm`/`Form` are documented, but the docs never claim no-JS submission and the adapter source is JS-only: `Form` renders `h('form')` with an async submit handler that calls `form[method]()` (fetch); no action/method attributes are rendered. ([actions-and-forms](https://void.cloud/guide/pages-routing/actions-and-forms), [index.mjs](https://unpkg.com/@void/vue@1.12.2/dist/index.mjs))
+- **Coding-agent support** — ✅ 1st-party: `void init` writes AGENTS.md (from AGENTS_TEMPLATE.md) pointing at version-pinned docs in node_modules/void/docs, and links two bundled agent skills (`void`, `migrate-vite-cloudflare-to-void`) into .claude/skills or .agents/skills. ([agents](https://void.cloud/integrations/agents), [AGENTS_TEMPLATE](https://unpkg.com/void@1.12.2/AGENTS_TEMPLATE.md))
 
 Unscored extras:
 
@@ -2289,6 +2692,12 @@ Unscored extras:
 - **Portable multi-host deployment** — 🔧 Manual: `target` is `"cloudflare"` (default, deployed with `void deploy`), `"node"`, `"bun"` or `"deno"`. Non-Cloudflare targets build a Hono server in `dist/ssr` for you to host, and they drop D1, KV, R2, auth, ISR and edge prerendering. `output: "static"` builds files any static host can serve (the docs name GitHub Pages). No Vercel or Netlify adapter is documented, so this is scored like Remix 3 (Node, Bun, Deno, Cloudflare). ([config](https://void.cloud/reference/config), [nodejs-bun-deno](https://void.cloud/integrations/nodejs-bun-deno), [deployment](https://void.cloud/guide/deployment), [ssg](https://void.cloud/guide/ssg))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. Hand-write the worker, serve it from `public/`, and register it from client code. ([static-assets](https://void.cloud/guide/edge/static-assets))
 - **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a page or layout file is built with that page's chunk, and the server HTML links the stylesheets of the matched page and its layout chain. Pages rendered as islands share one stylesheet. The docs do not describe the split; seen in the port's build manifest. ([ssr](https://void.cloud/guide/ssr), [pages adapters](https://void.cloud/reference/api/pages))
+- **Per-route metadata** — ✅ 1st-party: Adapter-agnostic `export const head = defineHead((c, props) => ({ title, meta: [...] }))` in the page's .server.ts runs server-side after the loader and receives loader props; `link` entries cover canonical, `meta` covers description/og:*, with config `head.titleTemplate` and middleware `headDefaults` as layered defaults. Markdown frontmatter also sets title/description. ([head](https://void.cloud/guide/pages-routing/head))
+- **Sitemap** — 🔧 Manual: No sitemap generation, convention or official integration in the Void docs index or the void 1.12.2 package (no 'sitemap' string in its docs or dist); the `void init` starter ships no sitemap. Hand-write a routes/ handler or a public/ file. ([llms.txt](https://void.cloud/llms.txt), [quickstart](https://void.cloud/guide/quickstart))
+- **robots.txt** — 🔧 Manual: The `void init` starter writes only public/icons.svg, stack.svg and void.svg (per void 1.12.2 dist/init), no robots.txt; Void docs mention robots.txt only as a path Zero Trust protects. Add public/robots.txt yourself. ([quickstart](https://void.cloud/guide/quickstart), [zero-trust](https://void.cloud/guide/platform/administration/zero-trust))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown-output feature for the app; void.cloud/llms.txt is Void's own docs. The docs only note that `Accept: text/markdown` requests bypass the ISR cache so middleware you write can answer them; pages/*.md files render to HTML only. ([revalidation](https://void.cloud/guide/edge/revalidation), [markdown](https://void.cloud/guide/pages-routing/markdown), [llms.txt](https://void.cloud/llms.txt))
+- **No-JS form actions** — 🔧 Manual: Page actions (`export const action` in .server.ts) with `useForm`/`Form` are documented, but the docs never claim no-JS submission and the adapter source is JS-only: `Form.svelte` renders `<form onsubmit={...}>` that calls `form[method]()` (fetch); no action/method attributes are rendered. ([actions-and-forms](https://void.cloud/guide/pages-routing/actions-and-forms), [Form.svelte](https://unpkg.com/@void/svelte@1.12.2/src/runtime/Form.svelte))
+- **Coding-agent support** — ✅ 1st-party: `void init` writes AGENTS.md (from AGENTS_TEMPLATE.md) pointing at version-pinned docs in node_modules/void/docs, and links two bundled agent skills (`void`, `migrate-vite-cloudflare-to-void`) into .claude/skills or .agents/skills. ([agents](https://void.cloud/integrations/agents), [AGENTS_TEMPLATE](https://unpkg.com/void@1.12.2/AGENTS_TEMPLATE.md))
 
 Unscored extras:
 
@@ -2315,6 +2724,12 @@ Unscored extras:
 - **Portable multi-host deployment** — 🔧 Manual: `target` is `"cloudflare"` (default, deployed with `void deploy`), `"node"`, `"bun"` or `"deno"`. Non-Cloudflare targets build a Hono server in `dist/ssr` for you to host, and they drop D1, KV, R2, auth, ISR and edge prerendering. `output: "static"` builds files any static host can serve (the docs name GitHub Pages). No Vercel or Netlify adapter is documented, so this is scored like Remix 3 (Node, Bun, Deno, Cloudflare). ([config](https://void.cloud/reference/config), [nodejs-bun-deno](https://void.cloud/integrations/nodejs-bun-deno), [deployment](https://void.cloud/guide/deployment), [ssg](https://void.cloud/guide/ssg))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. Hand-write the worker, serve it from `public/`, and register it from client code. ([static-assets](https://void.cloud/guide/edge/static-assets))
 - **CSS code splitting** — ✅ 1st-party: Nothing to enable. CSS imported from a page or layout file is built with that page's chunk, and the server HTML links the stylesheets of the matched page and its layout chain. Pages rendered as islands share one stylesheet. The docs do not describe the split; seen in the port's build manifest. ([ssr](https://void.cloud/guide/ssr), [pages adapters](https://void.cloud/reference/api/pages))
+- **Per-route metadata** — ✅ 1st-party: Adapter-agnostic `export const head = defineHead((c, props) => ({ title, meta: [...] }))` in the page's .server.ts runs server-side after the loader and receives loader props; `link` entries cover canonical, `meta` covers description/og:*, with config `head.titleTemplate` and middleware `headDefaults` as layered defaults. Markdown frontmatter also sets title/description. ([head](https://void.cloud/guide/pages-routing/head))
+- **Sitemap** — 🔧 Manual: No sitemap generation, convention or official integration in the Void docs index or the void 1.12.2 package (no 'sitemap' string in its docs or dist); the `void init` starter ships no sitemap. Hand-write a routes/ handler or a public/ file. ([llms.txt](https://void.cloud/llms.txt), [quickstart](https://void.cloud/guide/quickstart))
+- **robots.txt** — 🔧 Manual: The `void init` starter writes only public/icons.svg, stack.svg and void.svg (per void 1.12.2 dist/init), no robots.txt; Void docs mention robots.txt only as a path Zero Trust protects. Add public/robots.txt yourself. ([quickstart](https://void.cloud/guide/quickstart), [zero-trust](https://void.cloud/guide/platform/administration/zero-trust))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown-output feature for the app; void.cloud/llms.txt is Void's own docs. The docs only note that `Accept: text/markdown` requests bypass the ISR cache so middleware you write can answer them; pages/*.md files render to HTML only. ([revalidation](https://void.cloud/guide/edge/revalidation), [markdown](https://void.cloud/guide/pages-routing/markdown), [llms.txt](https://void.cloud/llms.txt))
+- **No-JS form actions** — 🔧 Manual: Page actions (`export const action` in .server.ts) with `useForm`/`Form` are documented, but the docs never claim no-JS submission and the adapter source is JS-only: `Form` renders `<form onSubmit={...}>` that awaits `form[method]()` (fetch); no action/method attributes are rendered. ([actions-and-forms](https://void.cloud/guide/pages-routing/actions-and-forms), [index.mjs](https://unpkg.com/@void/solid@1.12.2/dist/runtime/index.mjs))
+- **Coding-agent support** — ✅ 1st-party: `void init` writes AGENTS.md (from AGENTS_TEMPLATE.md) pointing at version-pinned docs in node_modules/void/docs, and links two bundled agent skills (`void`, `migrate-vite-cloudflare-to-void`) into .claude/skills or .agents/skills. ([agents](https://void.cloud/integrations/agents), [AGENTS_TEMPLATE](https://unpkg.com/void@1.12.2/AGENTS_TEMPLATE.md))
 
 Unscored extras:
 
@@ -2341,6 +2756,12 @@ Unscored extras:
 - **Portable multi-host deployment** — 🧪 Third-party: Cloudflare Workers is native (`vinext init --platform=cloudflare`, `vinext-cloudflare deploy`). Vercel, Netlify, AWS, Deno Deploy and others build through the Nitro Vite plugin, which is not a vinext package; `vinext start` runs a Node server. ([other platforms](https://vinext.dev/docs/deploying/other-platforms), [cloudflare](https://vinext.dev/docs/deploying/cloudflare))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented, and Next's Serwist integration (`@serwist/next`) hooks the Next.js build, which vinext replaces. Hand-write the worker in `public/` and register it from a client component. ([differences](https://vinext.dev/docs/reference/differences))
 - **CSS code splitting** — ✅ 1st-party: Vite splits CSS per client chunk and the App Router links each route's stylesheets; nothing to enable. ([server features](https://github.com/cloudflare/vinext#server-features))
+- **Per-route metadata** — ✅ 1st-party: README compatibility table: Metadata API ✅ (`metadata`, `generateMetadata`, `viewport`, `generateViewport`, title templates), so Next-style per-route title/description/alternates.canonical/openGraph render into the SSR `<head>`. ([cloudflare/vinext](https://github.com/cloudflare/vinext#readme), [compatibility](https://vinext.dev/compatibility))
+- **Sitemap** — ✅ 1st-party: README: 'Metadata file routes ✅ sitemap.xml, robots.txt, manifest, favicon, OG images (static + dynamic)', i.e. Next's app/sitemap.ts convention; Next's sitemap-group e2e suite passes on the compatibility page. ([cloudflare/vinext](https://github.com/cloudflare/vinext#readme), [compatibility](https://vinext.dev/compatibility))
+- **robots.txt** — ✅ 1st-party: Same 'Metadata file routes' README row: robots.txt (static file or app/robots.ts) is implemented by vinext. ([cloudflare/vinext](https://github.com/cloudflare/vinext#readme))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown-output feature in vinext's README/docs or 1.4.7 dist (the only llms.txt in the repo is a Link header in a test fixture's next.config). Hand-write a route handler or public file. ([cloudflare/vinext](https://github.com/cloudflare/vinext#readme), [main](https://github.com/cloudflare/vinext/tree/main/docs))
+- **No-JS form actions** — ✅ 1st-party: Server Actions ✅ and `next/form` ✅ in README; dist/server/app-server-action-execution.js handles 'progressive (no-JS form POST)' multipart requests via decodeAction/decodeFormState, and Next's app-action-progressive-enhancement e2e suite passes (4/4) on the compatibility page. ([cloudflare/vinext](https://github.com/cloudflare/vinext#readme), [compatibility](https://vinext.dev/compatibility), [app-server-action-execution.js](https://unpkg.com/vinext@1.4.7/dist/server/app-server-action-execution.js))
+- **Coding-agent support** — ✅ 1st-party: Official Agent Skill `migrate-to-vinext`, installed with `npx skills add cloudflare/vinext` (Claude Code, Cursor, Codex, etc.), handles compatibility checks, dependency install, config generation and dev-server startup. ([cloudflare/vinext](https://github.com/cloudflare/vinext#readme), [migrate-to-vinext](https://github.com/cloudflare/vinext/tree/main/.agents/skills/migrate-to-vinext))
 
 Unscored extras:
 
@@ -2368,6 +2789,12 @@ Unscored extras:
 - **Portable multi-host deployment** — ✅ 1st-party: The generated server entry runs a Node server by default; `@octanejs/adapter-cloudflare` builds a Workers module with Static Assets (`adapter: cloudflare()`), and `@octanejs/adapter-vercel` emits Vercel's Build Output API (`.vercel/output`). Both adapters are published from the Octane repository. No Netlify adapter exists. octanejs.dev documents only the Cloudflare adapter; the Vercel adapter is in its package list and is described in the repository's SSR guide. ([build-tools](https://octanejs.dev/docs/build-tools), [ssr guide](https://github.com/octanejs/octane/blob/main/docs/ssr.md), [adapter-vercel](https://www.npmjs.com/package/@octanejs/adapter-vercel))
 - **Service worker / offline support** — 🔧 Manual: No service worker support documented. `octane/data` persistence keeps data and queued writes in IndexedDB, but it does not cache pages or assets. ([persistence](https://octanejs.dev/docs/data#persistence))
 - **CSS code splitting** — ✅ 1st-party: Scoped styles travel with each component's module, so a request sends only the sheets it rendered, and the production handler links each route's (and layout's) CSS files from the client manifest. Nothing to enable. ([styling](https://octanejs.dev/docs/styling), [build-tools](https://octanejs.dev/docs/build-tools))
+- **Per-route metadata** — ✅ 1st-party: Core APIs: 'Render `<title>` directly and Octane hoists it to the document head'; the SSR template's `<!--ssr-head-->` marker receives head output. ([core-apis](https://octanejs.dev/docs/core-apis), [build-tools](https://octanejs.dev/docs/build-tools))
+- **Sitemap** — 🔧 Manual: No sitemap API or package documented; the `create` templates (spa/fullstack/data) ship none. Hand-write a `ServerRoute`. ([cli](https://octanejs.dev/docs/cli), [templates.js](https://github.com/octanejs/octane/blob/main/packages/cli/src/commands/init/templates.js))
+- **robots.txt** — 🔧 Manual: `npm create octane` templates (spa, fullstack, data) write no robots.txt, and no generator is documented. ([cli](https://octanejs.dev/docs/cli), [templates.js](https://github.com/octanejs/octane/blob/main/packages/cli/src/commands/init/templates.js))
+- **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No app-level llms.txt/markdown output; octanejs.dev/llms.txt is the framework's own docs. ([llms.txt](https://octanejs.dev/llms.txt))
+- **No-JS form actions** — ✅ 1st-party: `octane/data`: a write with `form: {...}` accepts native POSTs, `useForm(write)` returns `<form>` attrs, and `await handler.forms(request)` runs it on the server. The docs section 'Forms that work before JavaScript': 'Before hydration, or with JavaScript turned off, the browser sends a native POST and the server runs the write.'. ([data](https://octanejs.dev/docs/data))
+- **Coding-agent support** — ✅ 1st-party: `octane mcp add` registers the Octane MCP server (skills, bindings catalog, React-to-Octane bridging tools) with Claude Code, Codex, Cursor or VS Code; octanejs.dev also serves llms.txt. ([cli](https://octanejs.dev/docs/cli), [llms.txt](https://octanejs.dev/llms.txt))
 
 Unscored extras:
 
@@ -2386,6 +2813,8 @@ Completeness % = (critical-path levers + other features) / 32, rounded to a whol
 1. Score each cell: ✅ = 2, 🧪 = 1, 🔧 = 0.
 2. Sum each table's column to get the score row (max 14 for the critical-path levers, max 18 for the other features).
 3. Add the two scores for the total (max 32), then divide by 32 for the completeness percentage. For example, Pracht: 14 + 14 = 28, and 28 / 32 rounds to 88%.
+
+The [agentic and SEO](#agentic-and-seo-features) score (max 12) is reported on its own and is not added here.
 
 | Rank | Framework | Critical-path levers (max 14) | Other features (max 18) | Total (max 32) | Completeness |
 | --- | --- | --- | --- | --- | --- |
@@ -2518,3 +2947,10 @@ Versions below come from each port's `package.json` in the port repositories lin
 - Void is post-1.0 (1.12.2) and the docs mark none of the cited features experimental. The npm name `void` dates from 2014 with older unrelated 0.x releases; the 1.x line is VoidZero's (`repository` github.com/voidzero-dev/void, homepage void.cloud).
 - Void labels come from void.cloud docs and the 1.12.2 package sources. Four Books apps (one per adapter: React, Vue, Svelte, Solid; `main` deployed to Cloudflare Workers only) then ran feature tests on a production build for 13 rows, and all passed with the approach the labels describe. Two results differ by adapter: React reactivity passed with `@preact/signals-react`, not React Compiler, which was not tried; and Svelte inlined CSS with the compiler's `<svelte:options css="injected" />`, which is a Svelte compiler option, not a Void one; it is scored ✅ in the Void (Svelte) column, as Remix 3's `css()` mixin is, and stays 🔧 for the other adapters. The local apps did not test ISR or edge prerendering, which need the Cloudflare platform; caching passed with `routing.headers` `Cache-Control` on Node.
 - Void React streaming (1.12.2): in the local React app, the production HTML for a `defer()` page held a React error for the aborted `VOID_DEFERRED_SHELL` boundary, with a stack trace that included absolute server file paths, and the deferred value arrived after `</html>`. The page still worked.
+- Agentic and SEO rows (added 2026-11-30) are scored from vendor docs, official starters and npm, checked on that date; the ports were not changed for them. Judgment calls:
+  - Third-party credit rests on community packages: Nuxt sitemap (`@nuxtjs/sitemap`, in the nuxt-modules org but community-maintained) and LLM-readable content (`nuxt-llms`); SvelteKit LLM-readable content (`vite-plugin-llms`); React Router sitemap and `robots.txt` (`@forge42/seo-tools`); Fresh `robots.txt` (`@elsoul/fresh-sitemap`); Ember per-route metadata (`ember-cli-head`).
+  - Qwik City `robots.txt` (✅): the default starter ships `public/robots.txt`, but the file is empty.
+  - Marko per-route metadata (🔧): Marko Run's `+meta` files need the layout to render the tags. Marko no-JS forms (✅) rest on `Run.POST` handlers taking a native form post.
+  - TanStack Start no-JS forms (✅) rest on one sentence in the server-functions guide; TanStack Start (Solid) agent skills were not checked against 2.0.0-rc.12.
+  - Analog no-JS forms (🔧): `FormAction` posts with `fetch`. RedwoodSDK no-JS forms (🔧): a fix for native form posts is merged (commit afb41bdc) but not released. Remix 3 per-route metadata (✅) rests on the `Document` props example.
+  - Coding-agent support: Qwik City's `@qwik.dev/mcp` is for the v2 release candidate only (🧪); Fresh's credit is Deno's agent skills, which cover Fresh (✅); Vinext's only skill is for migrating from Next (✅, but narrow); RedwoodSDK's rules install through the third-party `vibe-rules` CLI (🧪).
