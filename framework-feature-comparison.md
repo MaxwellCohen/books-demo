@@ -1339,7 +1339,7 @@ Fine-grained reactivity limits how much work a state change causes, so only the 
 
 #### ✅ Next — 1st-party
 
-The first-party [React Compiler](https://react.dev/learn/react-compiler), switched on with [`reactCompiler: true`](https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler) (stable since v16.0.0; enabled in this port). Next runs it through the Babel plugin, applied only to files with JSX or hooks; Next 16.4 also has an experimental native Rust build of the compiler, `experimental.turbopackRustReactCompiler: true`, used alongside `reactCompiler: true`.
+The first-party [React Compiler](https://react.dev/learn/react-compiler), switched on with [`reactCompiler: true`](https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler) (stable since v16.0.0; enabled in this port). Next runs it through the Babel plugin, applied only to files with JSX or hooks; Next 16.5 also has an experimental native Rust build of the compiler, `experimental.turbopackRustReactCompiler: true`, used alongside `reactCompiler: true`.
 
 ```ts
 const nextConfig: NextConfig = {
@@ -1428,7 +1428,7 @@ A bundle analyzer shows which modules make up each JavaScript bundle so you can 
 
 #### ✅ Next — 1st-party
 
-The Turbopack bundle analyzer ([guide](https://nextjs.org/docs/app/guides/package-bundling)) shipped in v16.1 as `next experimental-analyze` and is `next analyze` as of v16.4.0 (the old name remains an alias). It opens the Turbopack module graph with per-route client/server filtering; `--output` saves a static report and `next analyze export` (v16.4.0+) streams the saved data. This port runs 16.4.6 and uses `next analyze`. The same guide covers the `@next/bundle-analyzer` plugin for webpack builds.
+The Turbopack bundle analyzer ([guide](https://nextjs.org/docs/app/guides/package-bundling)) shipped in v16.1 as `next experimental-analyze` and is `next analyze` as of v16.4.0 (the old name remains an alias). It opens the Turbopack module graph with per-route client/server filtering; `--output` saves a static report and `next analyze export` (v16.4.0+) streams the saved data. This port runs 16.5.0 and uses `next analyze`. The same guide covers the `@next/bundle-analyzer` plugin for webpack builds.
 
 ```bash
 npx next analyze
@@ -2886,7 +2886,7 @@ Versions below come from each port's `package.json` in the port repositories lin
 
 | Framework | Version checked | Notes |
 | --- | --- | --- |
-| Next | `next` 16.4.6 (npm latest) | `optimized` branch (`main` is the baseline with these off); Cache Components, `inlineCss`, `reactCompiler`, `partialPrefetching`, `ensureStatic = 'shell'` |
+| Next | `next` 16.5.0 (npm latest; Cloudflare deploys stay on 16.4.6 until OpenNext supports 16.5) | `optimized` branch (`main` is the baseline with these off); Cache Components, `inlineCss`, `reactCompiler`, `partialPrefetching`, `ensureStatic = 'shell'` |
 | Nuxt | `nuxt` ^4.7.0 on `optimized`, compatibilityVersion 5 | `optimized` branch (`main` is `nuxt` ^4.5.2); `features.inlineStyles`; Nitro cache on Vercel runtime cache, Netlify Blobs and Cloudflare KV; `routeRules`; `@nuxt/fonts` |
 | SvelteKit | `@sveltejs/kit` ^3.4.1, Vite ^8.1.5 | `optimized` branch; Vercel ISR adapter; Unpic + IPX; Fontsource with a `resolve` font preload |
 | TanStack Start (React) | `@tanstack/react-start` 1.169.7 (pinned), Vite ^8.0.0 | `?inline` CSS; Unpic; own catalog cache; route `headers()`; Fontsource + `head()` preload |
