@@ -31,6 +31,7 @@ Six more frameworks (Astro, React Router, Qwik City, Angular, Marko, Fresh) are 
 
 - ✅ **1st-party / built-in** — the framework covers it with a default, a stable flag, or an official module/package from the framework team. Whether it is on by default or added as a module does not matter: `@nuxt/image`, `@sveltejs/enhanced-img`, and `next/image` all count the same.
 - 🧪 **Experimental / third-party** — the only path is a first-party API marked experimental or unstable, or a community package maintained outside the framework team.
+- 🧪 **Skill** — nothing in the framework covers it, but a first-party agent skill from the framework team has the coding agent add it (write the file, config or route). The skill must be current and its steps must produce the feature, not just point to docs. Applies to every row; each such entry names the skill.
 - 🔧 **Manual** — nothing covers it; the app (or this repo) wires it by hand, or goes without.
 
 🧪 third-party applies when a community package or host service usable with that framework provides the feature itself (not just a building block the app still assembles by hand), whether or not the vendor docs mention it; each such entry names it. Partytown is credited only where the framework's own docs point to it.
@@ -1911,12 +1912,12 @@ The tables above score speed. This one scores what a framework gives you so that
 | Item | Next | Nuxt | SvelteKit | SolidStart | TanStack Start (React) | TanStack Start (Solid) | Pracht | Waku | Ember |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Per-route metadata | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🧪 Third-party |
-| Sitemap | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual |
-| robots.txt | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party |
+| Sitemap | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | 🧪 Skill | 🔧 Manual | 🔧 Manual |
+| robots.txt | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🧪 Skill | ✅ 1st-party | ✅ 1st-party |
 | LLM-readable content (llms.txt / markdown) | 🧪 Third-party | ✅ 1st-party | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual |
 | No-JS form actions | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual |
 | Coding-agent support | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🧪 Experimental | 🧪 Third-party |
-| **Score (max 12)** | **11** | **10** | **10** | **6** | **8** | **8** | **8** | **7** | **4** |
+| **Score (max 12)** | **11** | **10** | **10** | **6** | **8** | **8** | **10** | **7** | **4** |
 
 WebMCP (a page registering tools for an in-browser agent through `navigator.modelContext`) is not scored: only Nuxt and Angular (both experimental) and Pracht have helpers of their own. It is listed under each framework's unscored extras.
 
@@ -2002,9 +2003,9 @@ Built-in sitemap generation: `tanstackStart({ prerender: { crawlLinks: true }, s
 
 Built-in sitemap generation: `tanstackStart({ prerender: { crawlLinks: true }, sitemap: { enabled: true, host } })` writes sitemap.xml at build time (not marked experimental); option present in @tanstack/start-plugin-core. ([seo](https://tanstack.com/start/latest/docs/framework/solid/guide/seo#sitemaps))
 
-#### 🔧 Pracht — Manual
+#### 🧪 Pracht — Skill
 
-No sitemap option in the docs (searched with `pracht docs --search sitemap`); the docs example site generates one with its own hand-written `examples/docs/vite-plugin-sitemap.ts`. ([examples](https://pracht.resynapse.dev/docs/examples), [vite-plugin-sitemap.ts](https://github.com/JoviDeCroock/pracht/blob/main/examples/docs/vite-plugin-sitemap.ts))
+No sitemap option in the docs (searched with `pracht docs --search sitemap`); the docs example site generates one with its own hand-written `examples/docs/vite-plugin-sitemap.ts`. The first-party `audit-seo` agent skill (`pracht skills add audit-seo`) generates `sitemap.xml` from the route manifest, as a build-time `public/sitemap.xml` or a `src/api/sitemap.ts` route, and offers it as a draft before writing. ([audit-seo](https://pracht.resynapse.dev/skills/audit-seo/SKILL.md)) ([examples](https://pracht.resynapse.dev/docs/examples), [vite-plugin-sitemap.ts](https://github.com/JoviDeCroock/pracht/blob/main/examples/docs/vite-plugin-sitemap.ts))
 
 #### 🔧 Waku — Manual
 
@@ -2052,9 +2053,9 @@ SEO guide says to put a static `public/robots.txt` or hand-write a `src/routes/r
 
 SEO guide says to put a static `public/robots.txt` or hand-write a `src/routes/robots[.]txt.ts` server route; the CLI base template (TanStack/cli project/base) and the start-basic example ship no robots.txt (public/ has only favicons and site.webmanifest). ([seo](https://tanstack.com/start/latest/docs/framework/solid/guide/seo#robotstxt), [public](https://github.com/TanStack/router/tree/main/examples/solid/start-basic/public), [base](https://github.com/TanStack/cli/tree/main/packages/create/src/frameworks/solid/project/base))
 
-#### 🔧 Pracht — Manual
+#### 🧪 Pracht — Skill
 
-create-pracht (packages/start/src/index.js) writes no public/robots.txt (only a noindex meta in one generated file), and the docs never mention robots.txt; only repo examples (examples/basic, cloudflare, docs) have one. ([index.js](https://github.com/JoviDeCroock/pracht/blob/main/packages/start/src/index.js), [getting-started](https://pracht.resynapse.dev/docs/getting-started))
+create-pracht (packages/start/src/index.js) writes no public/robots.txt (only a noindex meta in one generated file), and the docs never mention robots.txt; only repo examples (examples/basic, cloudflare, docs) have one. The first-party `audit-seo` agent skill checks for `public/robots.txt` and, when it is missing, drafts one with a `Sitemap:` line. ([audit-seo](https://pracht.resynapse.dev/skills/audit-seo/SKILL.md)) ([index.js](https://github.com/JoviDeCroock/pracht/blob/main/packages/start/src/index.js), [getting-started](https://pracht.resynapse.dev/docs/getting-started))
 
 #### ✅ Waku — 1st-party
 
@@ -2984,6 +2985,7 @@ Versions below come from each port's `package.json` in the port repositories lin
 - Agentic and SEO rows (added 2026-11-30) are scored from vendor docs, official starters and npm, checked on that date; the ports were not changed for them. Judgment calls:
   - Third-party credit rests on community packages: Nuxt sitemap (`@nuxtjs/sitemap`, in the nuxt-modules org but community-maintained) and LLM-readable content (`nuxt-llms`); SvelteKit LLM-readable content (`vite-plugin-llms`); React Router sitemap and `robots.txt` (`@forge42/seo-tools`); Fresh `robots.txt` (`@elsoul/fresh-sitemap`); Ember per-route metadata (`ember-cli-head`).
   - Qwik City `robots.txt` (✅): the default starter ships `public/robots.txt`, but the file is empty.
+  - 🧪 Skill (added 2026-12-02): every 🔧 cell was checked against the framework team's published agent skills. Only Pracht's `audit-seo` qualified (sitemap, `robots.txt`); its robots step says "recommend creating" and gives the file, which is counted. The other skills (Svelte, Solid, TanStack, React Router, Remix, Angular, Analog, Marko, Deno/Fresh, Vike, Void, Vinext, Octane) are coding guides or docs pointers and add none of the 🔧 features. Astro and Qwik publish no app-facing skills.
   - Marko per-route metadata (🔧): Marko Run's `+meta` files need the layout to render the tags. Marko no-JS forms (✅) rest on `Run.POST` handlers taking a native form post.
   - TanStack Start no-JS forms (✅) rest on one sentence in the server-functions guide; TanStack Start (Solid) agent skills were not checked against 2.0.0-rc.12.
   - Analog no-JS forms (🔧): `FormAction` posts with `fetch`. RedwoodSDK no-JS forms (🔧): a fix for native form posts is merged (commit afb41bdc) but not released. Remix 3 per-route metadata (✅) rests on the `Document` props example.
