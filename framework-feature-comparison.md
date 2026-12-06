@@ -6,13 +6,13 @@
 
 This guide compares what nine framework columns provide (eight frameworks; TanStack Start is split into its React and Solid ports), from vendor docs, and then shows how to switch each feature on. Measured Lighthouse results live in [fcp-groupings.md](./fcp-groupings.md) and are not used here.
 
-**What is compared.** The first table covers seven "critical-path levers": production CSS inlining, font optimization, the image pipeline, data/HTML caching, route prefetching, streaming SSR, and Early Hints / preload headers. They remove serialized requests or server wait from the critical path, so in principle they matter for first paint (not measured here). The [second table](#other-performance-features) covers nine other features: islands/lazy slices, per-route render modes, art-directed images, fine-grained reactivity, bundle analysis, third-party script strategies, multi-host deployment, service worker / offline support, and CSS code splitting. A [third table](#agentic-and-seo-features) scores six agentic and SEO features: per-route metadata, sitemap, `robots.txt`, LLM-readable content, no-JS form actions, and coding-agent support. It has its own score and is not part of the completeness ranking.
+**What is compared.** The first table covers seven "critical-path levers": production CSS inlining, font optimization, the image pipeline, data/HTML caching, route prefetching, streaming SSR, and Early Hints / preload headers. They remove serialized requests or server wait from the critical path, so in principle they matter for first paint (not measured here). The [second table](#other-performance-features) covers nine other features: islands/lazy slices, per-route render modes, art-directed images, fine-grained reactivity, bundle analysis, third-party script strategies, multi-host deployment, service worker / offline support, and CSS code splitting. A [third table](#agentic-and-seo-features) scores eight agentic and SEO features: per-route metadata, sitemap, `robots.txt`, LLM-readable content, no-JS form actions, coding-agent support, social images, and JSON-LD structured data. It has its own score and is not part of the completeness ranking.
 
 **Columns.** The TanStack Start column is split into the React and Solid ports. The Solid port runs `@tanstack/solid-start` 2.0.0-rc.12 on Solid 2, while the linked TanStack guides are the `latest` (v1, Solid 1) docs; see [Lower-confidence claims](#lower-confidence-claims). The SolidStart column is not `@solidjs/start`: the port is a Solid 2 app, deliberately pinned to a release candidate (2.0.0-rc.6; Solid 2.0 has since shipped stable on 2026-11-17, npm `latest` 2.0.3), running in `@solidjs/vite-plugin` start mode with Nitro 3 (beta), which the Solid docs say is not SolidStart. Solid 2 and start mode are documented at docs.solidjs.com (`building-apps/*`, `routing/solid-router/*`, `guides/choose-a-rendering-mode`); the SolidStart v1/v2 and Solid Router v1 docs are archived at v1.solidjs.com. Released SolidStart v2 is stable on Solid 1, so the two sets of docs differ in places (for example link preloading and prerendering), and neither may describe this port exactly.
 
 Six more frameworks (Astro, React Router, Qwik City, Angular, Marko, Fresh) are scored from vendor docs in [Additional frameworks](#additional-frameworks); the [completeness ranking](#completeness-score-and-ranking) covers all 27 columns. Analog, Vike, RedwoodSDK, Remix 3, Void, Vinext, Octane, Mastro and Lastro are scored the same way; Void gets one column per UI adapter (React, Vue, Svelte, Solid). Vike, Analog, RedwoodSDK, Remix 3, Vinext, Octane and Mastro now have Books ports; the Books comparison is not applicable to Lastro, which does not support hosting providers. Ports of the first six now exist, each with a `main` baseline and an `optimized` branch (repos and deploys are listed in the [README](./README.md)), but their labels still come from vendor docs, not from the ports.
 
-**How the sections work.** Sections 1 to 22 each follow the same shape: *what it is and why it matters*, then *how to enable it* per framework (with a short code block where one could be sourced), then *gotchas*. Every snippet carries a caption saying whether it comes from this repo's ports or from the linked vendor doc. `<port>-books/<path>` in a caption means that path in the port's own repository (linked in the [README](./README.md)), on the branch the caption names; the ports are separate repos, not tracked here. Where no snippet could be sourced, the entry is prose plus the doc link, and the item is listed under [Lower-confidence claims](#lower-confidence-claims).
+**How the sections work.** Sections 1 to 24 each follow the same shape: *what it is and why it matters*, then *how to enable it* per framework (with a short code block where one could be sourced), then *gotchas*. Every snippet carries a caption saying whether it comes from this repo's ports or from the linked vendor doc. `<port>-books/<path>` in a caption means that path in the port's own repository (linked in the [README](./README.md)), on the branch the caption names; the ports are separate repos, not tracked here. Where no snippet could be sourced, the entry is prose plus the doc link, and the item is listed under [Lower-confidence claims](#lower-confidence-claims).
 
 ## Comparison table
 
@@ -1905,9 +1905,9 @@ No CSS splitting is documented. The app has one stylesheet, `app/styles/app.css`
 
 ## Agentic and SEO features
 
-The tables above score speed. This one scores what a framework gives you so that crawlers and AI agents can find, read and use a site, and so that coding agents can build with the framework: per-route metadata, a sitemap, `robots.txt`, LLM-readable content, forms that work without JavaScript, and coding-agent tooling. Same legend and points (✅ 2, 🧪 1, 🔧 0). For `robots.txt`, `sitemap.xml` and `llms.txt`, a file the official default starter ships counts as ✅, even a static one.
+The tables above score speed. This one scores what a framework gives you so that crawlers and AI agents can find, read and use a site, and so that coding agents can build with the framework: per-route metadata, a sitemap, `robots.txt`, LLM-readable content, forms that work without JavaScript, coding-agent tooling, generated share images, and JSON-LD structured data. Same legend and points (✅ 2, 🧪 1, 🔧 0). For `robots.txt`, `sitemap.xml` and `llms.txt`, a file the official default starter ships counts as ✅, even a static one.
 
-> **Scoring note:** This is a separate score (max 12). It is not part of the [completeness ranking](#completeness-score-and-ranking), which counts speed features only.
+> **Scoring note:** This is a separate score (max 16). It is not part of the [completeness ranking](#completeness-score-and-ranking), which counts speed features only.
 
 | Item | Next | Nuxt | SvelteKit | SolidStart | TanStack Start (React) | TanStack Start (Solid) | Pracht | Waku | Ember |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1917,7 +1917,9 @@ The tables above score speed. This one scores what a framework gives you so that
 | LLM-readable content (llms.txt / markdown) | 🧪 Third-party | ✅ 1st-party | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual |
 | No-JS form actions | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual |
 | Coding-agent support | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🧪 Experimental | 🧪 Third-party |
-| **Score (max 12)** | **11** | **10** | **10** | **6** | **8** | **8** | **10** | **7** | **4** |
+| Social images | ✅ 1st-party | 🧪 Third-party | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🧪 Third-party | 🔧 Manual |
+| JSON-LD structured data | 🧪 Third-party | 🧪 Third-party | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
+| **Score (max 16)** | **14** | **12** | **12** | **6** | **8** | **8** | **10** | **8** | **4** |
 
 WebMCP (a page registering tools for an in-browser agent through `navigator.modelContext`) is not scored: only Nuxt and Angular (both experimental) and Pracht have helpers of their own. It is listed under each framework's unscored extras.
 
@@ -2175,7 +2177,7 @@ Ember actions are client-side event handlers ({{on 'submit'}}). There is no serv
 
 ### What it is and why it matters
 
-Tooling from the framework team that helps AI coding agents build apps with the framework: an MCP server (for the docs or for the running dev server) or installable agent skills. Models trained before a release guess at APIs; version-matched docs and tools correct that. The row is ✅ for a first-party MCP server or agent skills; 🧪 when the only help is a generated `AGENTS.md` or agent rules, an `llms.txt` of the docs, a community package, or a pre-release version. This row says nothing about the site the framework builds; rows 17 to 21 cover that.
+Tooling from the framework team that helps AI coding agents build apps with the framework: an MCP server (for the docs or for the running dev server) or installable agent skills. Models trained before a release guess at APIs; version-matched docs and tools correct that. The row is ✅ for a first-party MCP server or agent skills; 🧪 when the only help is a generated `AGENTS.md` or agent rules, an `llms.txt` of the docs, a community package, or a pre-release version. This row says nothing about the site the framework builds; rows 17 to 21, 23 and 24 cover that.
 
 ### How to enable it
 
@@ -2220,6 +2222,108 @@ Community only: ember-mcp (docs MCP server, npm 0.1.0) and agent-skills in the e
 - Skills and rules copied into a project go stale after an upgrade; versions that ship inside the framework package stay matched.
 - A docs MCP server needs network access; a dev-server MCP needs the dev server running.
 - Almost every framework here now ships some agent tooling, so this row separates little.
+
+## 23. Social images
+
+### What it is and why it matters
+
+A link shared in a chat app or on a social site shows the page's `og:image`. A site with many pages (posts, products, docs) needs one image per page, drawn from that page's title and data, which means rendering markup or text to a PNG (usually 1200x630) at build time or on request. The row is ✅ when the framework team ships a stable API, file convention or official package that produces the image for a route from its data. It is 🧪 when a community package made for the framework does it, or when the framework's own docs give a recipe that names a third-party renderer. It is 🔧 when the app picks a generic renderer (Satori and resvg, `@vercel/og`, Takumi) and writes the endpoint with no help from the docs. Setting the `og:image` tag itself is row 17.
+
+### How to enable it
+
+#### ✅ Next — 1st-party
+
+`opengraph-image.tsx` and `twitter-image.tsx` file conventions: the default export receives the route `params` and returns `ImageResponse` from `next/og` (JSX rendered with Satori and resvg, 1200x630 PNG by default), and the `alt`, `size` and `contentType` exports become the `og:image:*` tags. Images are generated at build time and cached unless they use request-time APIs or uncached data. Relative image URLs resolve against `metadataBase`. ([opengraph-image](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image), [image-response](https://nextjs.org/docs/app/api-reference/functions/image-response), [generate-metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata))
+
+#### 🧪 Nuxt — Third-party
+
+No share-image generation in Nuxt core or an `@nuxt/` module; the SEO guide only sets `ogImage` as a URL string. `nuxt-og-image` 7.3.1 (Nuxt SEO, Harlan Wilton, nuxt-modules org) renders a Vue component per page with `defineOgImage()` / `defineOgImageComponent()`, using Takumi, Satori or a headless browser, at prerender or at runtime (72h default TTL for runtime images). ([og-image](https://nuxt.com/modules/og-image), [introduction](https://nuxtseo.com/docs/og-image/getting-started/introduction), [seo-meta](https://nuxt.com/docs/4.x/getting-started/seo-meta))
+
+#### 🧪 SvelteKit — Third-party
+
+The SvelteKit SEO docs do not cover share images. Community `@ethercorps/sveltekit-og` 4.4.0 (etherCorps) returns an `ImageResponse` from a `+server` endpoint, rendering HTML/CSS or a Svelte component to PNG with Satori and resvg. ([sveltekit-og](https://sveltekit-og.dev), [seo](https://svelte.dev/docs/kit/seo))
+
+#### 🔧 SolidStart — Manual
+
+No first-party share-image generation documented; the head-and-metadata page only shows a static `<Meta property="og:image">`. The one Solid package, `@solid-mediakit/og` 0.4.1 (last published 2025-05), peer-depends on Solid 1 and `@solidjs/start` 1, so it is not counted for this Solid 2 port. The app wires Satori and resvg (or Takumi) into an API route. ([head-and-metadata](https://docs.solidjs.com/building-apps/head-and-metadata), [@solid-mediakit/og](https://www.npmjs.com/package/@solid-mediakit/og))
+
+#### 🔧 TanStack Start (React) — Manual
+
+No first-party share-image generation documented; the SEO guide only sets `og:image` from loader data. The app wires a renderer (Satori and resvg, `@vercel/og`, Takumi) into a server route. ([seo](https://tanstack.com/start/latest/docs/framework/react/guide/seo))
+
+#### 🔧 TanStack Start (Solid) — Manual
+
+No first-party share-image generation documented; the SEO guide only sets `og:image` from loader data. The app wires a renderer (Satori and resvg, `@vercel/og`, Takumi) into a server route. ([seo](https://tanstack.com/start/latest/docs/framework/solid/guide/seo))
+
+#### 🔧 Pracht — Manual
+
+No first-party share-image generation documented (`pracht docs --search "og image"` finds nothing; the Images docs cover `<Image>` and the optimizer endpoint only). No catalog skill adds it: `audit-seo` only checks that `og:image` is an absolute URL of at least 1200x630. The app sets `og:image` through `head({ data })` and writes its own renderer endpoint. ([head](https://pracht.resynapse.dev/docs/head), [images](https://pracht.resynapse.dev/docs/images), [audit-seo](https://pracht.resynapse.dev/skills/audit-seo/SKILL.md))
+
+#### 🧪 Waku — Third-party
+
+No Waku API for it. The official Migrating from Next.js guide maps `opengraph-image.tsx` to an API route using `satori` and `@resvg/resvg-js` (both generic, not Waku packages), and the waku-examples `nextjs-commerce` example implements that route. A repeated or relative `og:image` is emitted as written. ([migrating-from-nextjs](https://waku.gg/guides/migrating-from-nextjs), [opengraph-image.ts](https://github.com/wakujs/waku-examples/blob/main/fs-router/nextjs-commerce/src/pages/_api/opengraph-image.ts), [metadata](https://waku.gg/guides/metadata))
+
+#### 🔧 Ember — Manual
+
+No first-party share-image generation documented, and no Ember addon for it was found on npm. vite-ember-ssr renders HTML routes only; `ember-cli-head` can emit the `og:image` tag, and the image itself comes from a separate script or server. ([evoactivity/vite-ember-ssr](https://github.com/evoactivity/vite-ember-ssr), [ember-fastboot/ember-cli-head](https://github.com/ember-fastboot/ember-cli-head))
+
+### Gotchas
+
+- Crawlers want an absolute `og:image` URL. Some frameworks resolve a relative one against the request or a configured base, and a prerendered page usually has no request origin to resolve against.
+- Social apps cache the image by URL for days. Purging your own cache does not clear theirs, so change the URL (a version or hash in the path) to update a cover.
+- Satori-based renderers support a flexbox-only CSS subset and need fonts passed in as bytes. Browser-based renderers support full CSS but need a headless browser at build time or a paid binding at runtime.
+- An image rendered on request is slow and costs compute on every miss; set a long `Cache-Control` or generate at build time.
+
+## 24. JSON-LD structured data
+
+### What it is and why it matters
+
+JSON-LD is a `<script type="application/ld+json">` block of schema.org data (Article, Product, BreadcrumbList, FAQPage). Search engines use it for rich results, and AI crawlers read it as a clean statement of what the page is. It has to be in the server HTML, built from the route's data, and escaped: an unescaped `<` in a product name or user review can close the script tag. The bar for this row is strict. It is ✅ only when the framework team ships a dedicated structured-data API: a field, helper or component that takes an object and serializes and escapes it, or typed schema.org builders. It is 🧪 when a community package made for the framework does that. It is 🔧 when the app writes the script tag and calls `JSON.stringify` itself, even where the vendor docs show that as a recipe or a generic head `script` entry carries the string. Most columns are 🔧.
+
+### How to enable it
+
+#### 🧪 Next — Third-party
+
+No JSON-LD field in the Metadata API. The official guide is a hand-written `<script type="application/ld+json" dangerouslySetInnerHTML>` with `JSON.stringify(jsonLd).replace(/</g, '\\u003c')`, since `JSON.stringify` alone does not guard against XSS. Community `next-seo` 7.3.0 (garmeeh; peer `next >=13.4.0`) ships typed JSON-LD components (`ArticleJsonLd`, `ProductJsonLd` and others) that render the script. ([json-ld](https://nextjs.org/docs/app/guides/json-ld), [garmeeh/next-seo](https://github.com/garmeeh/next-seo))
+
+#### 🧪 Nuxt — Third-party
+
+No structured-data API documented on nuxt.com. `nuxt-schema-org` 7.1.3 (Nuxt SEO, Harlan Wilton; built on `@unhead/schema-org`) gives `useSchemaOrg([defineWebPage({...})])` with typed `define*` node builders, rendered during SSR. Unhead, which Nuxt bundles, also serializes an object passed as a script's `textContent` and escapes `<`, but the nuxt.com `useHead` page does not document that. ([schema-org](https://nuxt.com/modules/schema-org), [use-schema-org](https://nuxtseo.com/docs/schema-org/api/use-schema-org), [use-head](https://nuxt.com/docs/4.x/api/composables/use-head))
+
+#### 🧪 SvelteKit — Third-party
+
+The SvelteKit SEO docs have no structured-data section. Community `svelte-meta-tags` 5.0.3 (oekazuma) ships a `JsonLd` component with typed schema props that stringifies the object, escapes `<` and renders the script tag. ([svelte-meta-tags](https://oekazuma.github.io/svelte-meta-tags/), [seo](https://svelte.dev/docs/kit/seo))
+
+#### 🔧 SolidStart — Manual
+
+No structured-data API documented. `@solidjs/meta` 2.0.0 has a `<Script>` component whose README names JSON-LD as a use case, but it takes a string body, so the app calls `JSON.stringify` itself; nothing serializes an object or builds schema.org nodes. ([head-and-metadata](https://docs.solidjs.com/building-apps/head-and-metadata), [@solidjs/meta](https://www.npmjs.com/package/@solidjs/meta))
+
+#### 🔧 TanStack Start (React) — Manual
+
+The SEO guide's recipe is a route `head()` returning `scripts: [{ type: 'application/ld+json', children: JSON.stringify({...}) }]`: the app stringifies, and the guide does not mention escaping. ([seo](https://tanstack.com/start/latest/docs/framework/react/guide/seo))
+
+#### 🔧 TanStack Start (Solid) — Manual
+
+The SEO guide's recipe is a route `head()` returning `scripts: [{ type: 'application/ld+json', children: JSON.stringify({...}) }]`: the app stringifies, and the guide does not mention escaping. ([seo](https://tanstack.com/start/latest/docs/framework/solid/guide/seo))
+
+#### 🔧 Pracht — Manual
+
+The head docs show a "Structured data (JSON-LD)" recipe: route `head()` returns a `script` entry whose `children` is a string, so the app calls `JSON.stringify` itself. Pracht does escape the body of `application/*json` scripts (`<`, `>`, `&`, U+2028, U+2029). The `audit-seo` skill can scaffold the same snippet, which is the recipe again and not a builder, so it is not scored as 🧪 Skill. ([head](https://pracht.resynapse.dev/docs/head), [audit-seo](https://pracht.resynapse.dev/skills/audit-seo/SKILL.md))
+
+#### 🔧 Waku — Manual
+
+No structured-data API or recipe in the docs. Waku has no head API beyond React 19 hoisting of `<title>`, `<meta>` and `<link>`; the app renders `<script type="application/ld+json" dangerouslySetInnerHTML>` in JSX and does its own stringify and escaping. ([metadata](https://waku.gg/guides/metadata))
+
+#### 🔧 Ember — Manual
+
+No structured-data API in Ember, and no Ember JSON-LD addon was found on npm. `ember-cli-head` renders an app-written `head.hbs` into `<head>`, and its README only shows `<meta>` tags, so the app hand-writes the script tag there. ([ember-fastboot/ember-cli-head](https://github.com/ember-fastboot/ember-cli-head))
+
+### Gotchas
+
+- `JSON.stringify` does not escape `<`. Replace it with `\u003c` (or use a helper that does), or data containing `</script>` breaks out of the tag.
+- With nested layouts, two components can each emit the same schema type. Search engines read both, so pick one owner per type or use a helper that de-duplicates by `@type` and `@id`.
+- The types-only `schema-dts` package checks the object's shape at compile time; it does not render or escape anything.
+- Structured data that does not match the visible page content can be ignored or penalized. Build it from the same loader data the page renders.
 
 ## Other performance features not scored
 
@@ -2280,7 +2384,9 @@ Vike, Analog, RedwoodSDK and Remix 3 have ports too (`vike-books`, `analog-books
 | LLM-readable content (llms.txt / markdown) | 🧪 Third-party | 🔧 Manual | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual |
 | No-JS form actions | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual |
 | Coding-agent support | ✅ 1st-party | ✅ 1st-party | 🧪 Experimental | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🧪 Third-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🧪 Third-party | 🔧 Manual |
-| **Score (max 12)** | **10** | **8** | **10** | **5** | **4** | **8** | **8** | **6** | **3** | **6** | **4** | **4** | **4** | **4** | **10** | **6** | **5** | **0** |
+| Social images | 🧪 Third-party | 🔧 Manual | 🧪 Third-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🧪 Third-party | 🔧 Manual | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | ✅ 1st-party | 🔧 Manual | ✅ 1st-party | 🔧 Manual |
+| JSON-LD structured data | 🧪 Third-party | ✅ 1st-party | 🔧 Manual | 🧪 Third-party | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | 🔧 Manual | ✅ 1st-party | 🔧 Manual | 🔧 Manual |
+| **Score (max 16)** | **12** | **10** | **11** | **6** | **4** | **8** | **12** | **6** | **4** | **6** | **6** | **6** | **6** | **6** | **12** | **8** | **7** | **0** |
 
 ## Astro
 
@@ -2308,6 +2414,8 @@ Vike, Analog, RedwoodSDK and Remix 3 have ports too (`vike-books`, `analog-books
 - **LLM-readable content (llms.txt / markdown)** — 🧪 Third-party: No first-party llms.txt for the site. Community integrations: `astro-llms-generate` (llms.txt / llms-full.txt) and `@nuasite/llm-enhancements` (.md per page + /llms.txt). ([nermalcat69/astro-llms-generate](https://github.com/nermalcat69/astro-llms-generate), [llm-enhancements](https://www.pkgstats.com/pkg:@nuasite/llm-enhancements))
 - **No-JS form actions** — ✅ 1st-party: Astro Actions (`defineAction({ accept: 'form' })`) set as a `<form method="POST" action={actions.x}>` give 'zero-JS form submissions'; not experimental (added astro@4.15). ([actions](https://docs.astro.build/en/guides/actions/))
 - **Coding-agent support** — ✅ 1st-party: Astro Docs MCP server at https://mcp.docs.astro.build/mcp (Build with AI guide), and create-astro writes a default AGENTS.md into new projects (`writeAgentsMd`). ([build-with-ai](https://docs.astro.build/en/guides/build-with-ai/), [template.ts](https://github.com/withastro/astro/blob/main/packages/create-astro/src/actions/template.ts))
+- **Social images** — 🧪 Third-party: No first-party share-image module documented (`@astrojs/og` 0.0.4 on npm is an abandoned 2022 experiment). Community `astro-og-canvas` 0.13.3 (delucis; peer `astro ^5 || ^6 || ^7`) provides `OGImageRoute`, which builds `getStaticPaths` and `GET` for a `[...route].ts` endpoint, so images are written at build time. It draws title, description and logo on a canvas, not arbitrary markup. ([astro-og-canvas](https://github.com/delucis/astro-og-canvas), [endpoints](https://docs.astro.build/en/guides/endpoints/))
+- **JSON-LD structured data** — 🧪 Third-party: The Astro docs show the hand-written route: `set:html={JSON.stringify(schema)}` on a `<script type="application/ld+json">`, with escaping left to the author. Community `astro-seo-schema` 7.0.2 (Codiume; peer `astro ^7`) ships a `<Schema>` component, typed with `schema-dts`, that escapes and renders the JSON. ([directives-reference](https://docs.astro.build/en/reference/directives-reference/), [astro-seo-schema](https://www.npmjs.com/package/astro-seo-schema))
 
 Unscored extras:
 
@@ -2342,6 +2450,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No first-party llms.txt or markdown page output for apps, and no React Router-specific community plugin was found. Hand-write a resource route. ([resource-routes](https://reactrouter.com/how-to/resource-routes))
 - **No-JS form actions** — ✅ 1st-party: `<Form>` plus a route `action` export. The progressive-enhancement explanation says apps built this way work without JavaScript, and JS then layers on client-side submission. ([progressive-enhancement](https://reactrouter.com/explanation/progressive-enhancement), [route-module](https://reactrouter.com/start/framework/route-module), [Form](https://reactrouter.com/api/components/Form))
 - **Coding-agent support** — ✅ 1st-party: create-react-router 8.5.3 asks 'Include the React Router agent skill?' (--agent-skills / --no-agent-skills) and copies dist/agent-skills/react-router/SKILL.md into the new app. The skill lives in remix-run/react-router/.agents/skills/react-router and replaces the archived remix-run/agent-skills repo. ([react-router](https://github.com/remix-run/react-router/tree/main/.agents/skills/react-router), [remix-run/agent-skills](https://github.com/remix-run/agent-skills))
+- **Social images** — 🔧 Manual: No first-party share-image generation documented. The resource routes guide says a route can serve images but shows no OG recipe and names no renderer; the app wires Satori and resvg or `@vercel/og` into a resource route. `remix-og-image` 0.6.12 has Remix v2 and Vite 5 peers and is not counted. ([resource-routes](https://reactrouter.com/how-to/resource-routes), [route-module](https://reactrouter.com/start/framework/route-module))
+- **JSON-LD structured data** — ✅ 1st-party: The route `meta` export accepts a `{ "script:ld+json": object }` descriptor, documented as rendering a `<script type="application/ld+json">` from "a serializable object that is stringified and injected". The 8.5.3 source runs `JSON.stringify` and then `escapeHtml` on it. ([meta](https://reactrouter.com/how-to/meta))
 
 Unscored extras:
 
@@ -2375,6 +2485,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🧪 Third-party: No first-party llms.txt. The community Vite plugin qwik-llms-txt (0.2.0, 2026-04) generates llms.txt and llms-full.txt from Qwik City SSG pages. ([qwik-llms-txt](https://registry.npmjs.org/qwik-llms-txt), [pkg:qwik-llms-txt](https://www.pkgstats.com/pkg:qwik-llms-txt))
 - **No-JS form actions** — ✅ 1st-party: routeAction$ with `<Form>`. The docs state '`<Form/>` component uses a native HTML `<form>` element, so it will work without JavaScript'. ([action](https://qwik.dev/docs/action/))
 - **Coding-agent support** — 🧪 Experimental: First-party @qwik.dev/mcp (qwikMcp() Vite plugin plus a qwik-mcp CLI that connects agents to the running dev server) exists only for Qwik v2, at 2.0.0-rc.5. qwik.dev has no llms.txt (404) and v1 starters generate no agent rules. ([mcp](https://github.com/QwikDev/qwik/tree/main/packages/mcp), [mcp](https://registry.npmjs.org/@qwik.dev/mcp))
+- **Social images** — 🧪 Third-party: The Qwik docs have an OG Image integration page that names `og-img` (fabian-hiller, 0.2.1, last published 2024-04; Satori and resvg, framework-agnostic): an `onGet` handler returns its `ImageResponse`, and the route's `head` export points `og:image` at the endpoint with an absolute URL. ([og-img](https://qwik.dev/docs/integrations/og-img/))
+- **JSON-LD structured data** — 🔧 Manual: The Pages docs show a recipe: the `head` export's `scripts` entry takes `script: JSON.stringify({...})` (a string, not an object), and the app edits its `RouterHead` component to render `head.scripts` with `dangerouslySetInnerHTML`. The API reference marks `DocumentScript` as an alpha preview. ([pages](https://qwik.dev/docs/pages/), [qwik-city](https://qwik.dev/api/qwik-city/))
 
 Unscored extras:
 
@@ -2407,6 +2519,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No first-party or Angular-specific community llms.txt or markdown output for apps found. angular.dev/llms.txt covers Angular's own docs only. ([ssr](https://angular.dev/guide/ssr))
 - **No-JS form actions** — 🔧 Manual: Angular forms (reactive, template-driven, signal forms) submit through client-side handlers. @angular/ssr has no server action/POST primitive, so a no-JS POST needs a hand-wired route in server.ts. ([forms](https://angular.dev/guide/forms), [ssr](https://angular.dev/guide/ssr))
 - **Coding-agent support** — ✅ 1st-party: `ng new --ai-config` (claude-code, cursor, gemini-cli, open-ai-codex, vscode) generates AGENTS.md/CLAUDE.md/GEMINI.md-style rules. The Angular CLI MCP server (`npx @angular/cli mcp`: get_best_practices, search_documentation, devserver tools) and Agent Skills are listed on angular.dev/ai. ([schema.json](https://github.com/angular/angular-cli/blob/main/packages/schematics/angular/ng-new/schema.json), [mcp](https://angular.dev/ai/mcp), [develop-with-ai](https://angular.dev/ai/develop-with-ai))
+- **Social images** — 🔧 Manual: No first-party share-image generation documented; the `Meta` service only adds and updates `<meta>` tags, and no Angular package for generating the image was found on npm. The app builds an endpoint or build script with a generic renderer. ([ssr](https://angular.dev/guide/ssr), [Meta](https://angular.dev/api/platform-browser/Meta))
+- **JSON-LD structured data** — 🧪 Third-party: No structured-data API in Angular; the `Meta` service handles `<meta>` tags only. Community `@davidlj95/ngx-meta` 22.0.0 (davidlj95; peers `@angular/core ^20 || ^21 || ^22`) sets Open Graph, Twitter Card and JSON-LD structured data with SSR support. `ngx-json-ld` and `@ngx-lite/json-ld` are stale. ([ngx-meta](https://github.com/davidlj95/ngx-meta), [Meta](https://angular.dev/api/platform-browser/Meta))
 
 Unscored extras:
 
@@ -2440,6 +2554,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No first-party or Marko-specific community llms.txt/markdown output for apps. markojs.com/llms.txt covers Marko's own docs. ([file-based-routing](https://markojs.com/docs/marko-run/file-based-routing))
 - **No-JS form actions** — ✅ 1st-party: Marko Run 'Forms': a route with a +page.marko and a Run.POST handler (form validator) answers a plain `<form method="post">` with HTML. next({issues}) re-renders the page with errors, or ctx.redirect does Post/Redirect/Get, all without client JS. ([data-loading](https://markojs.com/docs/marko-run/data-loading), [validation](https://markojs.com/docs/marko-run/validation))
 - **Coding-agent support** — ✅ 1st-party: The Marko team publishes agent skills in marko-js/marko/skills (marko-best-practices, marko-5-to-6-migration), installed with `npx skills add marko-js/marko`. markojs.com also serves a docs llms.txt aimed at AI assistants. ([skills](https://github.com/marko-js/marko/tree/main/skills), [llms.txt](https://markojs.com/llms.txt))
+- **Social images** — 🔧 Manual: No first-party share-image generation documented, and no Marko package for it was found on npm. A Marko Run handler file can return a non-HTML response, so the app wires a generic renderer (Satori, `@vercel/og`) into one. ([file-based-routing](https://markojs.com/docs/marko-run/file-based-routing))
+- **JSON-LD structured data** — 🔧 Manual: No structured-data API and no head API. The app writes `<html-script type="application/ld+json">${JSON.stringify(obj)}</html-script>` itself; Marko escapes `</script`, `<script` and `<!--` in the body, and the runtime changelog names `application/ld+json` among the covered types. ([native-tag](https://markojs.com/docs/reference/native-tag), [CHANGELOG](https://github.com/marko-js/marko/blob/main/packages/runtime-tags/CHANGELOG.md))
 
 Unscored extras:
 
@@ -2471,6 +2587,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No first-party or Fresh-specific llms.txt/markdown output found; starter ships none. Hand-write a static file or route. ([init.ts](https://github.com/freshframework/fresh/blob/main/packages/init/src/init.ts), [docs](https://usefresh.dev/docs))
 - **No-JS form actions** — ✅ 1st-party: Forms guide: Fresh 'relies on native browser support' for `<form method="post">`; a `define.handlers` POST reads `ctx.req.formData()` and returns 303, no client JS. ([forms](https://usefresh.dev/docs/advanced/forms))
 - **Coding-agent support** — ✅ 1st-party: Deno's official agent skills (`denoland/skills`, installable Claude plugin) include `deno-frontend` with a Fresh 2.x reference (`references/FRESH.md`). usefresh.dev has no llms.txt (404). ([SKILL](https://github.com/denoland/skills/blob/main/skills/deno-frontend/SKILL.md), [agents](https://deno.com/agents.md))
+- **Social images** — 🔧 Manual: No first-party share-image generation documented in the Fresh docs, the `@fresh/*` packages or `denoland/skills`; Fresh's own site only sets `og:image` from `ctx.state`. The app wires a generic renderer into a route handler. ([head](https://usefresh.dev/docs/advanced/head), [routing](https://usefresh.dev/docs/concepts/routing), [_app.tsx](https://github.com/denoland/fresh/blob/main/www/routes/_app.tsx))
+- **JSON-LD structured data** — 🔧 Manual: No structured-data API or recipe in the docs; `<Head>` takes JSX children only. The app writes `<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />` and escapes `<` itself. ([head](https://usefresh.dev/docs/advanced/head), [rendering-raw-html](https://usefresh.dev/docs/examples/rendering-raw-html))
 
 Unscored extras:
 
@@ -2505,6 +2623,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — ✅ 1st-party: Prerender option `outputSourceFile` emits the source Markdown alongside each prerendered route (`/blog/my-post.md`) 'to make prerendered pages more accessible to LLMs'. No llms.txt generator for apps (analogjs.org's own llms.txt is site-specific). ([static-site-generation](https://analogjs.org/docs/features/server/static-site-generation))
 - **No-JS form actions** — 🔧 Manual: `FormAction` directive + `.server.ts` `action` is described as 'progressive-enhancement-style', but the directive calls `preventDefault()` and fetches `/api/_analog/pages/<path>`; page actions are only registered under that API path, so a no-JS native POST to the page URL never reaches the action (and actions return `json()`). No-JS needs a hand-wired server route. ([forms](https://analogjs.org/docs/guides/forms), [form-action.directive.ts](https://github.com/analogjs/analog/blob/beta/packages/router/src/lib/form-action.directive.ts), [get-page-handlers.ts](https://github.com/analogjs/analog/blob/beta/packages/vite-plugin-nitro/src/lib/utils/get-page-handlers.ts))
 - **Coding-agent support** — ✅ 1st-party: create-analog templates (latest, minimal, blog) ship AGENTS.md and CLAUDE.md pointing at `node_modules/@analogjs/platform/AGENTS.md`; the platform package also ships an Agent Plugins manifest with an `analogjs` SKILL.md. ([ai](https://analogjs.org/docs/integrations/ai), [template-latest](https://github.com/analogjs/analog/tree/v3.0.1/packages/create-analog/template-latest))
+- **Social images** — ✅ 1st-party: `ImageResponse` from `@analogjs/content/og` (`@analogjs/content` 3.0.1) renders HTML or Tailwind `tw` markup to a 1200x630 PNG with Satori, satori-html and sharp, from an API route the app writes (for example `src/server/routes/api/v1/og-images.ts`); route meta points `og:image` and `twitter:image` at it. Not marked experimental. A module plus an app-written endpoint, not a per-route file convention. ([og-image-generation](https://analogjs.org/docs/features/api/og-image-generation), [metadata](https://analogjs.org/docs/features/routing/metadata))
+- **JSON-LD structured data** — ✅ 1st-party: `RouteMeta.jsonLd` takes an object, an array of objects, or a resolver function; Analog serializes it into `<script type="application/ld+json">`, "included in SSR and prerendered HTML", and updates it on route changes. The `@analogjs/router` 3.0.1 serializer escapes `<`, `>`, `&`, U+2028 and U+2029. The docs example types the object with `schema-dts`. ([metadata](https://analogjs.org/docs/features/routing/metadata))
 
 Unscored extras:
 
@@ -2537,6 +2657,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No Vike or community package emits llms.txt/markdown for the app; vike.dev/llms.txt is the framework's docs, not the app. ([ai](https://vike.dev/ai), [llms.txt](https://vike.dev/llms.txt))
 - **No-JS form actions** — 🔧 Manual: No form/action primitive; docs send mutations to RPC (Telefunc, a JS call) or `+server.js` endpoints, with no no-JS form docs. ([data-fetching](https://vike.dev/data-fetching), [api-routes](https://vike.dev/api-routes))
 - **Coding-agent support** — ✅ 1st-party: The `vike` package ships `skills/vike/SKILL.md` (`npx skills add vikejs/vike`, auto-linked with skills-npm, `ai.skill` config), and the Bati scaffolder writes `.agents/skills` plus a `.claude/skills` mirror into every app. ([ai](https://vike.dev/ai), [after.ts](https://github.com/vikejs/bati/blob/main/boilerplates/shared-agents/hooks/after.ts))
+- **Social images** — 🔧 Manual: No first-party share-image generation documented. The `+image` setting only sets `og:image` and `twitter:card` from a static value or a `pageContext` function; no recipe names a renderer, and no Vike OG package was found on npm. ([image](https://vike.dev/image), [head-tags](https://vike.dev/head-tags))
+- **JSON-LD structured data** — 🔧 Manual: No dedicated setting. The Head docs show an app-written `<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({...}) }} />` through `vike-react`'s `<Head>` (a `useConfig()` vnode in Vue); the head API takes a component or raw HTML and does not serialize or escape an object. ([Head](https://vike.dev/Head), [head-tags](https://vike.dev/head-tags))
 
 Unscored extras:
 
@@ -2569,6 +2691,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No app-level llms.txt/markdown output; docs' llms.txt covers RedwoodSDK's own docs. ([build-with-ai](https://docs.rwsdk.com/guides/build-with-ai))
 - **No-JS form actions** — 🔧 Manual: Docs show `<form action={serverFn}>` only in a `"use client"` component and do not document pre-hydration/no-JS submits. Native form-post handling (`decodeAction`) was fixed on main on 2026-10-29, after 1.7.5. ([react-server-components](https://docs.rwsdk.com/core/react-server-components), [afb41bdc](https://github.com/redwoodjs/sdk/commit/afb41bdc))
 - **Coding-agent support** — 🧪 Third-party: Agent rules only: `rwsdk/llms` exports 4 rules that the third-party `vibe-rules` CLI installs; docs publish llms.txt / llms-full.txt. No first-party MCP server or installable skills. ([index.ts](https://github.com/redwoodjs/sdk/blob/main/sdk/src/llms/index.ts), [build-with-ai](https://docs.rwsdk.com/guides/build-with-ai))
+- **Social images** — 🧪 Third-party: The Open Graph Images guide installs `workers-og` (kvnang, 0.0.27, last published 2025-06; Satori-based, generic to Workers) and returns its `ImageResponse` from a hand-written `route("/og", ...)` in `worker.tsx`; the page then sets `<meta property="og:image" content="/og">`. `rwsdk` itself has no OG module. ([og-images](https://docs.rwsdk.com/guides/frontend/og-images), [kvnang/workers-og](https://github.com/kvnang/workers-og))
+- **JSON-LD structured data** — 🔧 Manual: No structured-data API or recipe in the docs (the metadata and documents guides and `llms-full.txt` do not mention JSON-LD). Metadata is React 19 `<title>` and `<meta>` JSX, and the app writes and escapes the `<script type="application/ld+json">` itself. ([metadata](https://docs.rwsdk.com/guides/frontend/metadata), [documents](https://docs.rwsdk.com/guides/frontend/documents))
 
 Unscored extras:
 
@@ -2602,6 +2726,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No app-level llms.txt/markdown; the `.md` page variants are a docs-site feature (docs.remix.run), not a framework API. ([docs.remix.run](https://docs.remix.run/), [template](https://github.com/remix-run/remix/tree/main/template))
 - **No-JS form actions** — ✅ 1st-party: Native `<form method="post">` to a route action with `formData()` middleware from `remix/middleware/form-data`; 'With JavaScript disabled, the browser still sends those fields to the action and displays its response.' `run()` upgrades it to frame navigation. ([forms-and-mutations](https://docs.remix.run/forms-and-mutations.md))
 - **Coding-agent support** — ✅ 1st-party: The `remix new` template ships `AGENTS.md` pointing to `.agents/skills/remix/SKILL.md`, and the `remix` package ships `INDEX.md` plus guides in node_modules for agents. ([AGENTS](https://github.com/remix-run/remix/blob/main/template/AGENTS.md), [docs.remix.run](https://docs.remix.run/))
+- **Social images** — 🔧 Manual: No first-party share-image generation documented; `remix` 3.4.0 has no image-generation export, and no guide gives an OG recipe or names a renderer. ([rendering-ui](https://docs.remix.run/rendering-ui/), [packages](https://github.com/remix-run/remix/tree/main/packages))
+- **JSON-LD structured data** — 🔧 Manual: No structured-data API or recipe. The template `Document` renders a `head` node as given, so the app passes a `<script type="application/ld+json">` element and calls `JSON.stringify` itself; in `remix` 3.4.0 the renderer escapes only the `</script` sequence in the body. ([rendering-ui](https://docs.remix.run/rendering-ui/), [document.tsx](https://github.com/remix-run/remix/blob/main/template/app/actions/document.tsx))
 
 Unscored extras:
 
@@ -2635,6 +2761,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown-output feature for the app; void.cloud/llms.txt is Void's own docs. The docs only note that `Accept: text/markdown` requests bypass the ISR cache so middleware you write can answer them; pages/*.md files render to HTML only. ([revalidation](https://void.cloud/guide/edge/revalidation), [markdown](https://void.cloud/guide/pages-routing/markdown), [llms.txt](https://void.cloud/llms.txt))
 - **No-JS form actions** — 🔧 Manual: Page actions (`export const action` in .server.ts) with `useForm`/`Form` are documented, but the docs never claim no-JS submission and the adapter source is JS-only: `Form` renders `<form action={form.post}>` with a client function as the action (a React 19 client action, not a server function), so the SSR form has no usable action/method without JS. ([actions-and-forms](https://void.cloud/guide/pages-routing/actions-and-forms), [index.mjs](https://unpkg.com/@void/react@1.12.2/dist/index.mjs))
 - **Coding-agent support** — ✅ 1st-party: `void init` writes AGENTS.md (from AGENTS_TEMPLATE.md) pointing at version-pinned docs in node_modules/void/docs, and links two bundled agent skills (`void`, `migrate-vite-cloudflare-to-void`) into .claude/skills or .agents/skills. ([agents](https://void.cloud/integrations/agents), [AGENTS_TEMPLATE](https://unpkg.com/void@1.12.2/AGENTS_TEMPLATE.md))
+- **Social images** — ✅ 1st-party: `OgImageResponse` from `void/image` renders an `html` template or Hono JSX to a 1200x630 PNG from a server route such as `routes/og/[slug].ts`, and the page's `defineHead` points `og:image` at it; `renderOgImage()` returns the bytes instead. Added in `void` 1.13.0 (2026-12-03, after the 1.12.2 the other labels were checked at) and not marked experimental. It renders with Chromium: a local one in dev and prerender, a Cloudflare Browser Run binding when deployed. Production responses default to `Cache-Control: public, max-age=86400`. A relative `og:image` is made absolute from the request; prerendered pages need a full URL. The route is adapter-independent. ([og-images](https://void.cloud/guide/og-images), [image-generation](https://void.cloud/guide/image-generation), [head](https://void.cloud/guide/pages-routing/head))
+- **JSON-LD structured data** — 🔧 Manual: No first-party JSON-LD or structured-data API documented. `defineHead` takes `script` entries of string attributes plus `innerHTML`, so the app sets `type: 'application/ld+json'` and passes `JSON.stringify(...)` itself; the head serializer in `void` 1.13.1 writes `innerHTML` without escaping. `script` entries are SSR-only. Same for all four adapters. ([head](https://void.cloud/guide/pages-routing/head))
 
 Unscored extras:
 
@@ -2667,6 +2795,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown-output feature for the app; void.cloud/llms.txt is Void's own docs. The docs only note that `Accept: text/markdown` requests bypass the ISR cache so middleware you write can answer them; pages/*.md files render to HTML only. ([revalidation](https://void.cloud/guide/edge/revalidation), [markdown](https://void.cloud/guide/pages-routing/markdown), [llms.txt](https://void.cloud/llms.txt))
 - **No-JS form actions** — 🔧 Manual: Page actions (`export const action` in .server.ts) with `useForm`/`Form` are documented, but the docs never claim no-JS submission and the adapter source is JS-only: `Form` renders `h('form')` with an async submit handler that calls `form[method]()` (fetch); no action/method attributes are rendered. ([actions-and-forms](https://void.cloud/guide/pages-routing/actions-and-forms), [index.mjs](https://unpkg.com/@void/vue@1.12.2/dist/index.mjs))
 - **Coding-agent support** — ✅ 1st-party: `void init` writes AGENTS.md (from AGENTS_TEMPLATE.md) pointing at version-pinned docs in node_modules/void/docs, and links two bundled agent skills (`void`, `migrate-vite-cloudflare-to-void`) into .claude/skills or .agents/skills. ([agents](https://void.cloud/integrations/agents), [AGENTS_TEMPLATE](https://unpkg.com/void@1.12.2/AGENTS_TEMPLATE.md))
+- **Social images** — ✅ 1st-party: `OgImageResponse` from `void/image` renders an `html` template or Hono JSX to a 1200x630 PNG from a server route such as `routes/og/[slug].ts`, and the page's `defineHead` points `og:image` at it; `renderOgImage()` returns the bytes instead. Added in `void` 1.13.0 (2026-12-03, after the 1.12.2 the other labels were checked at) and not marked experimental. It renders with Chromium: a local one in dev and prerender, a Cloudflare Browser Run binding when deployed. Production responses default to `Cache-Control: public, max-age=86400`. A relative `og:image` is made absolute from the request; prerendered pages need a full URL. The route is adapter-independent. ([og-images](https://void.cloud/guide/og-images), [image-generation](https://void.cloud/guide/image-generation), [head](https://void.cloud/guide/pages-routing/head))
+- **JSON-LD structured data** — 🔧 Manual: No first-party JSON-LD or structured-data API documented. `defineHead` takes `script` entries of string attributes plus `innerHTML`, so the app sets `type: 'application/ld+json'` and passes `JSON.stringify(...)` itself; the head serializer in `void` 1.13.1 writes `innerHTML` without escaping. `script` entries are SSR-only. Same for all four adapters. ([head](https://void.cloud/guide/pages-routing/head))
 
 Unscored extras:
 
@@ -2699,6 +2829,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown-output feature for the app; void.cloud/llms.txt is Void's own docs. The docs only note that `Accept: text/markdown` requests bypass the ISR cache so middleware you write can answer them; pages/*.md files render to HTML only. ([revalidation](https://void.cloud/guide/edge/revalidation), [markdown](https://void.cloud/guide/pages-routing/markdown), [llms.txt](https://void.cloud/llms.txt))
 - **No-JS form actions** — 🔧 Manual: Page actions (`export const action` in .server.ts) with `useForm`/`Form` are documented, but the docs never claim no-JS submission and the adapter source is JS-only: `Form.svelte` renders `<form onsubmit={...}>` that calls `form[method]()` (fetch); no action/method attributes are rendered. ([actions-and-forms](https://void.cloud/guide/pages-routing/actions-and-forms), [Form.svelte](https://unpkg.com/@void/svelte@1.12.2/src/runtime/Form.svelte))
 - **Coding-agent support** — ✅ 1st-party: `void init` writes AGENTS.md (from AGENTS_TEMPLATE.md) pointing at version-pinned docs in node_modules/void/docs, and links two bundled agent skills (`void`, `migrate-vite-cloudflare-to-void`) into .claude/skills or .agents/skills. ([agents](https://void.cloud/integrations/agents), [AGENTS_TEMPLATE](https://unpkg.com/void@1.12.2/AGENTS_TEMPLATE.md))
+- **Social images** — ✅ 1st-party: `OgImageResponse` from `void/image` renders an `html` template or Hono JSX to a 1200x630 PNG from a server route such as `routes/og/[slug].ts`, and the page's `defineHead` points `og:image` at it; `renderOgImage()` returns the bytes instead. Added in `void` 1.13.0 (2026-12-03, after the 1.12.2 the other labels were checked at) and not marked experimental. It renders with Chromium: a local one in dev and prerender, a Cloudflare Browser Run binding when deployed. Production responses default to `Cache-Control: public, max-age=86400`. A relative `og:image` is made absolute from the request; prerendered pages need a full URL. The route is adapter-independent. ([og-images](https://void.cloud/guide/og-images), [image-generation](https://void.cloud/guide/image-generation), [head](https://void.cloud/guide/pages-routing/head))
+- **JSON-LD structured data** — 🔧 Manual: No first-party JSON-LD or structured-data API documented. `defineHead` takes `script` entries of string attributes plus `innerHTML`, so the app sets `type: 'application/ld+json'` and passes `JSON.stringify(...)` itself; the head serializer in `void` 1.13.1 writes `innerHTML` without escaping. `script` entries are SSR-only. Same for all four adapters. ([head](https://void.cloud/guide/pages-routing/head))
 
 Unscored extras:
 
@@ -2731,6 +2863,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown-output feature for the app; void.cloud/llms.txt is Void's own docs. The docs only note that `Accept: text/markdown` requests bypass the ISR cache so middleware you write can answer them; pages/*.md files render to HTML only. ([revalidation](https://void.cloud/guide/edge/revalidation), [markdown](https://void.cloud/guide/pages-routing/markdown), [llms.txt](https://void.cloud/llms.txt))
 - **No-JS form actions** — 🔧 Manual: Page actions (`export const action` in .server.ts) with `useForm`/`Form` are documented, but the docs never claim no-JS submission and the adapter source is JS-only: `Form` renders `<form onSubmit={...}>` that awaits `form[method]()` (fetch); no action/method attributes are rendered. ([actions-and-forms](https://void.cloud/guide/pages-routing/actions-and-forms), [index.mjs](https://unpkg.com/@void/solid@1.12.2/dist/runtime/index.mjs))
 - **Coding-agent support** — ✅ 1st-party: `void init` writes AGENTS.md (from AGENTS_TEMPLATE.md) pointing at version-pinned docs in node_modules/void/docs, and links two bundled agent skills (`void`, `migrate-vite-cloudflare-to-void`) into .claude/skills or .agents/skills. ([agents](https://void.cloud/integrations/agents), [AGENTS_TEMPLATE](https://unpkg.com/void@1.12.2/AGENTS_TEMPLATE.md))
+- **Social images** — ✅ 1st-party: `OgImageResponse` from `void/image` renders an `html` template or Hono JSX to a 1200x630 PNG from a server route such as `routes/og/[slug].ts`, and the page's `defineHead` points `og:image` at it; `renderOgImage()` returns the bytes instead. Added in `void` 1.13.0 (2026-12-03, after the 1.12.2 the other labels were checked at) and not marked experimental. It renders with Chromium: a local one in dev and prerender, a Cloudflare Browser Run binding when deployed. Production responses default to `Cache-Control: public, max-age=86400`. A relative `og:image` is made absolute from the request; prerendered pages need a full URL. The route is adapter-independent. ([og-images](https://void.cloud/guide/og-images), [image-generation](https://void.cloud/guide/image-generation), [head](https://void.cloud/guide/pages-routing/head))
+- **JSON-LD structured data** — 🔧 Manual: No first-party JSON-LD or structured-data API documented. `defineHead` takes `script` entries of string attributes plus `innerHTML`, so the app sets `type: 'application/ld+json'` and passes `JSON.stringify(...)` itself; the head serializer in `void` 1.13.1 writes `innerHTML` without escaping. `script` entries are SSR-only. Same for all four adapters. ([head](https://void.cloud/guide/pages-routing/head))
 
 Unscored extras:
 
@@ -2763,6 +2897,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown-output feature in vinext's README/docs or 1.4.7 dist (the only llms.txt in the repo is a Link header in a test fixture's next.config). Hand-write a route handler or public file. ([cloudflare/vinext](https://github.com/cloudflare/vinext#readme), [main](https://github.com/cloudflare/vinext/tree/main/docs))
 - **No-JS form actions** — ✅ 1st-party: Server Actions ✅ and `next/form` ✅ in README; dist/server/app-server-action-execution.js handles 'progressive (no-JS form POST)' multipart requests via decodeAction/decodeFormState, and Next's app-action-progressive-enhancement e2e suite passes (4/4) on the compatibility page. ([cloudflare/vinext](https://github.com/cloudflare/vinext#readme), [compatibility](https://vinext.dev/compatibility), [app-server-action-execution.js](https://unpkg.com/vinext@1.4.7/dist/server/app-server-action-execution.js))
 - **Coding-agent support** — ✅ 1st-party: Official Agent Skill `migrate-to-vinext`, installed with `npx skills add cloudflare/vinext` (Claude Code, Cursor, Codex, etc.), handles compatibility checks, dependency install, config generation and dev-server startup. ([cloudflare/vinext](https://github.com/cloudflare/vinext#readme), [migrate-to-vinext](https://github.com/cloudflare/vinext/tree/main/.agents/skills/migrate-to-vinext))
+- **Social images** — ✅ 1st-party: The vinext README lists `next/og` as supported ("OG image generation via `@vercel/og` (Satori + resvg)") and metadata file routes including static and dynamic OG images, so the Next `opengraph-image.tsx` convention carries over. The compatibility page lists the `og-api`, `metadata-image-files` and `metadata-dynamic-routes` Next.js e2e suites. Not checked in the `vinext-books` builds. ([README](https://github.com/cloudflare/vinext), [compatibility](https://vinext.dev/compatibility))
+- **JSON-LD structured data** — 🔧 Manual: No JSON-LD helper in the vinext README, compatibility page or package. Apps follow the Next.js guide: a hand-written `<script type="application/ld+json">` with `JSON.stringify` and a `<` replace. `next-seo` was not checked against vinext. ([README](https://github.com/cloudflare/vinext), [json-ld](https://nextjs.org/docs/app/guides/json-ld))
 
 Unscored extras:
 
@@ -2796,6 +2932,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No app-level llms.txt/markdown output; octanejs.dev/llms.txt is the framework's own docs. ([llms.txt](https://octanejs.dev/llms.txt))
 - **No-JS form actions** — ✅ 1st-party: `octane/data`: a write with `form: {...}` accepts native POSTs, `useForm(write)` returns `<form>` attrs, and `await handler.forms(request)` runs it on the server. The docs section 'Forms that work before JavaScript': 'Before hydration, or with JavaScript turned off, the browser sends a native POST and the server runs the write.'. ([data](https://octanejs.dev/docs/data))
 - **Coding-agent support** — ✅ 1st-party: `octane mcp add` registers the Octane MCP server (skills, bindings catalog, React-to-Octane bridging tools) with Claude Code, Codex, Cursor or VS Code; octanejs.dev also serves llms.txt. ([cli](https://octanejs.dev/docs/cli), [llms.txt](https://octanejs.dev/llms.txt))
+- **Social images** — 🔧 Manual: No first-party image renderer documented. `@octanejs/seo` handles the tags only: `<Seo openGraph={{ images: [...] }} />` emits `og:image` and `twitter:image` and makes them absolute against the app's `site`. The app supplies the image or writes its own endpoint. ([seo README](https://github.com/octanejs/octane/blob/main/packages/seo/README.md), [llms.txt](https://octanejs.dev/llms.txt))
+- **JSON-LD structured data** — ✅ 1st-party: `@octanejs/seo` 0.0.69 (in the Octane monorepo, `packages/seo`) ships `<JsonLd data={obj} />`, `<Script type="application/ld+json" json={obj} />` and `<Seo jsonLd={obj} />`. It stringifies the object and keys entries by `@type` and `@id`, so a page's Article replaces the layout's but sits beside a BreadcrumbList; the server runtime escapes `<script` and `</script` in the body. The script renders where the outlet sits, not in `<head>`. Documented in the repo README, not on octanejs.dev. ([seo README](https://github.com/octanejs/octane/blob/main/packages/seo/README.md), [components.tsrx](https://github.com/octanejs/octane/blob/main/packages/seo/src/components.tsrx))
 
 Unscored extras:
 
@@ -2829,6 +2967,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No llms.txt or markdown output. `@mastrojs/markdown` turns markdown into HTML, which is the opposite direction. ([markdown](https://github.com/mastrojs/mastro/tree/main/libs/markdown))
 - **No-JS form actions** — ✅ 1st-party: A route exports a `POST` handler that reads `await req.formData()` and returns HTML or a redirect. A plain `<form method="post">` submits to it with no client JavaScript. ([forms](https://mastrojs.github.io/guide/forms-and-rest-apis/))
 - **Coding-agent support** — 🧪 Third-party: `pnpm create @mastrojs/mastro` offers to write an `AGENTS.md`. The blog has an article on using agents with Mastro. There is no MCP server, no agent skills, and no llms.txt for the docs. ([templates.ts](https://github.com/mastrojs/mastro/blob/main/libs/create-mastro/src/templates.ts), [agents article](https://mastrojs.github.io/blog/2026-04-16-no-build-step-typescript-full-stack-web-framework-for-agents-humans/))
+- **Social images** — ✅ 1st-party: `@mastrojs/og-image` (npm 0.1.0, in the Mastro monorepo under `libs/og-image`) exports `renderImage(text, { fontFile, background, fontColor, fontSize, ... })`, which returns a `Response` with a 1200x630 PNG drawn with `canvaskit-wasm`. The README's blog recipe serves the page and `<slug>/og.png` from one `[...slug].server.ts` route and lists both in `getStaticPaths`, so it works for static output. It renders text over a canvas background, not HTML markup, and sets no cache headers. ([og-image README](https://github.com/mastrojs/mastro/blob/main/libs/og-image/README.md), [ogImage.ts](https://github.com/mastrojs/mastro/blob/main/libs/og-image/src/ogImage.ts))
+- **JSON-LD structured data** — 🔧 Manual: No structured-data helper in the Mastro libs or docs, and no head API: `<head>` is plain template text. The `html` template entity-escapes interpolated strings, so the app writes `<script type="application/ld+json">${unsafeInnerHtml(JSON.stringify(obj))}</script>` and escapes `<` itself. ([html-components](https://mastrojs.github.io/docs/html-components/), [html.ts](https://github.com/mastrojs/mastro/blob/main/libs/mastro/src/core/html.ts))
 
 Unscored extras:
 
@@ -2862,6 +3002,8 @@ Unscored extras:
 - **LLM-readable content (llms.txt / markdown)** — 🔧 Manual: No `llms.txt` or markdown output; the framework assumes readers are patient. ([docs](https://lastro.invalid/docs/llms))
 - **No-JS form actions** — 🔧 Manual: Forms work only once the JavaScript has loaded, however long that takes. Post to your own endpoint to avoid it. ([docs](https://lastro.invalid/docs/forms))
 - **Coding-agent support** — 🔧 Manual: No `AGENTS.md`, skill or plugin. The scaffold does ship a `TODO.md` that says "later". ([docs](https://lastro.invalid/docs/agents))
+- **Social images** — 🔧 Manual: No share-image generation. Every link unfurls with the same grey rectangle, which Lastro considers fair. Render your own images and set `og:image` by hand. ([docs](https://lastro.invalid/docs/social-images))
+- **JSON-LD structured data** — 🔧 Manual: No structured-data helper, so search engines infer what a page is, slowly. Write the `<script type="application/ld+json">` block yourself. ([docs](https://lastro.invalid/docs/json-ld))
 
 Unscored extras:
 
@@ -2879,7 +3021,7 @@ Completeness % = (critical-path levers + other features) / 32, rounded to a whol
 2. Sum each table's column to get the score row (max 14 for the critical-path levers, max 18 for the other features).
 3. Add the two scores for the total (max 32), then divide by 32 for the completeness percentage. For example, Pracht: 14 + 14 = 28, and 28 / 32 rounds to 88%.
 
-The [agentic and SEO](#agentic-and-seo-features) score (max 12) is reported on its own and is not added here.
+The [agentic and SEO](#agentic-and-seo-features) score (max 16) is reported on its own and is not added here.
 
 | Rank | Framework | Critical-path levers (max 14) | Other features (max 18) | Total (max 32) | Completeness |
 | --- | --- | --- | --- | --- | --- |
@@ -2931,6 +3073,14 @@ Versions below come from each port's `package.json` in the port repositories lin
 
 ## Lower-confidence claims
 
+- Social images, generic renderers: `satori`, `@vercel/og` and Takumi work in any framework that can return a `Response`, so by the general 🧪 third-party rule nearly every 🔧 column could be read as 🧪. This row counts a generic renderer only where the framework's own docs name it in a recipe (Waku, Qwik City, RedwoodSDK); read the other way, each 🔧 column in the row gains 1 point.
+- TanStack Start social images 🔧: the community `@vahlcode/og` 0.1.6 (Satori, `createOgRoute`, React only, first released 2026-02) targets TanStack Start but is too new and little-used to credit; counted, the React column would gain 1 point.
+- TanStack Start JSON-LD 🔧: `@tanstack/react-router` and `@tanstack/solid-router` ship a typed `meta` entry `{ 'script:ld+json': object }` that serializes and escapes the object, but it appears only in the package source, not in the TanStack docs, which show the `JSON.stringify` recipe. Counted as documented, both columns would be ✅ (+2).
+- Void social images ✅: `void/image` first shipped in `void` 1.13.0 on 2026-12-03, after the 1.12.2 the Void columns were otherwise checked at. The docs carry no experimental flag; read as too new to be stable, the four cells would be 🧪 (-1 each).
+- Astro and Mastro social images: `astro-og-canvas` and `@mastrojs/og-image` draw text on a canvas and do not render arbitrary markup. They are credited because they produce a per-route image from route data.
+- Vinext social images ✅ rests on the README and the listed e2e suites; prerendered output and `metadataBase` handling were not checked.
+- Nuxt JSON-LD 🧪: bundled Unhead serializes and escapes an object passed as a script's `textContent`, which would arguably meet the ✅ bar, but nuxt.com does not document it; the cell credits `nuxt-schema-org` instead.
+- Octane JSON-LD ✅: `@octanejs/seo` is 0.0.69 and documented only in the repo README; nothing flags it experimental beyond Octane's own beta status.
 - TanStack Start (Solid)'s `<Hydrate>` guide has prose copied from the React variant, and its runtime behavior was not confirmed by building the Solid port.
 - TanStack Start (Solid) has no ISR guide; its caching label leans on the React ISR guide and the static-prerendering docs.
 - The 🧪 third-party labels for the TanStack ports' fonts, images, and analysis, and the 🔧 label for scripts, mean the docs make no first-party mention — not that these cannot be added by hand. The TanStack production checklist only tells readers to inspect fonts, images, and third-party scripts, not to use a primitive.
