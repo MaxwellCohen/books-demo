@@ -695,7 +695,7 @@ Set [`data-sveltekit-preload-data="hover"`](https://svelte.dev/docs/kit/link-opt
 
 #### ✅ SolidStart — 1st-party
 
-Solid Router v1 and the `2.0.0-next.21` prerelease this port pins [preload](https://v1.solidjs.com/solid-router/advanced-concepts/preloading) on hover (~20ms) and focus by default. In Solid Router 2.0 stable (npm `latest` 2.0.1) link preloading is [opt-in](https://docs.solidjs.com/routing/solid-router/data#preloading-from-links): `createRouter({ routes, preloadLinks: intentPreload() })`, with `tapPreload`, `viewportPreload` and `eagerPreload` as other strategies. [`usePreloadRoute`](https://docs.solidjs.com/reference/solid-router/navigation#usepreloadroute) is the manual API. This port's `FastLink` calls it on hover and focus (and eagerly when its `prefetch` prop is set) and starts the navigation on mouse-down.
+Solid Router v1 and the `2.0.0-next.21` prerelease this port pinned before 2.0.1 [preload](https://v1.solidjs.com/solid-router/advanced-concepts/preloading) on hover (~20ms) and focus by default. In Solid Router 2.0 stable (npm `latest` 2.0.1) link preloading is [opt-in](https://docs.solidjs.com/routing/solid-router/data#preloading-from-links): `createRouter({ routes, preloadLinks: intentPreload() })`, with `tapPreload`, `viewportPreload` and `eagerPreload` as other strategies. [`usePreloadRoute`](https://docs.solidjs.com/reference/solid-router/navigation#usepreloadroute) is the manual API. This port's `FastLink` calls it on hover and focus (and eagerly when its `prefetch` prop is set) and starts the navigation on mouse-down.
 
 ```tsx
 import { useNavigate, usePreloadRoute } from "@solidjs/router";
@@ -2390,7 +2390,7 @@ Vike, Analog, RedwoodSDK and Remix 3 have ports too (`vike-books`, `analog-books
 
 ## Astro
 
-**Version:** Astro 7.4.13 (npm `latest` on 2026-11-20; labels were drafted against 7.4.10, and the `astro-books` port now locks 7.4.13).
+**Version:** Astro 7.4.13 (npm `latest` on 2026-11-20, 7.4.14 on 2026-12-09; labels were drafted against 7.4.10, and the `astro-books` port now locks 7.4.13).
 
 - **Production CSS inlining** — ✅ 1st-party: `build.inlineStylesheets: 'always' | 'auto' | 'never'` (stable, astro@2.6.0+). Default `auto` inlines styles under 4kB and links larger ones; `'always'` inlines all. ([configuration-reference](https://docs.astro.build/en/reference/configuration-reference/), [styling](https://docs.astro.build/en/guides/styling/))
 - **Font optimization** — ✅ 1st-party: The Fonts API is a top-level `fonts` config (astro@6.0.0+) plus `<Font cssVariable preload />` from `astro:assets`, and neither is behind an experimental flag. Providers include Google, Bunny, Fontsource, Fontshare, Adobe, local; fonts are downloaded, cached, served from `_astro/fonts`, with a `subsets` option (default `latin`) and optimized fallbacks. `preload` defaults to false. ([fonts](https://docs.astro.build/en/guides/fonts/), [astro-assets](https://docs.astro.build/en/reference/modules/astro-assets/))
@@ -2426,7 +2426,7 @@ Unscored extras:
 
 ## React Router
 
-**Version:** `react-router` / `@react-router/dev` 8.5.1 (the port's locked version when labeled; the port and npm `latest` are both 8.5.3 on 2026-12-09). Framework mode is the Remix successor, formerly "React Router v7"; reactrouter.com docs now default to v8 (7.18.x still maintained).
+**Version:** `react-router` / `@react-router/dev` 8.5.1, the version labeled (the port and npm `latest` are both 8.5.3 on 2026-12-09). Framework mode is the Remix successor, formerly "React Router v7"; reactrouter.com docs now default to v8 (7.18.x still maintained).
 
 - **Production CSS inlining** — 🔧 Manual: No first-party CSS inlining documented; CSS handling is left to Vite (side-effect imports, `links` export with `?url`, React 19 `<link precedence>`). Inline by hand, e.g. `?inline`. ([styling](https://reactrouter.com/explanation/styling))
 - **Font optimization** — 🧪 Third-party: No first-party font primitive documented; the styling page does not cover fonts (use Fontsource or a CDN by hand). ([styling](https://reactrouter.com/explanation/styling))
@@ -2737,7 +2737,7 @@ Unscored extras:
 
 ## Void (React)
 
-**Version:** `void` 1.12.2 with `@void/react` 1.12.2 (npm `latest` on 2026-11-28; the Social images label was checked against 1.13.0), by VoidZero. Void is a Vite 8 framework and deploy CLI that targets Cloudflare Workers by default. These labels are for Pages Routing with the React adapter (`voidReact()` from `@void/react/plugin`); the other adapters have their own pages. Books port: [`void-react-books`](https://github.com/MaxwellCohen/void-react-books), `main` only, deployed to Cloudflare Workers with `void deploy`.
+**Version:** `void` 1.12.2 with `@void/react` 1.12.2 (npm `latest` on 2026-11-28, 1.13.1 on 2026-12-09; the Social images label was checked against 1.13.0), by VoidZero. Void is a Vite 8 framework and deploy CLI that targets Cloudflare Workers by default. These labels are for Pages Routing with the React adapter (`voidReact()` from `@void/react/plugin`); the other adapters have their own pages. Books port: [`void-react-books`](https://github.com/MaxwellCohen/void-react-books), `main` only, deployed to Cloudflare Workers with `void deploy`.
 
 - **Production CSS inlining** — 🔧 Manual: No first-party CSS inlining documented. The render API's `assetTags.css` is "Stylesheet links for `<head>`", and Pages mode inserts the same links. Inline by hand, for example with a Vite `?inline` import. ([ssr](https://void.cloud/guide/ssr), [handlers](https://void.cloud/reference/api/handlers))
 - **Font optimization** — 🧪 Third-party: No first-party font handling documented; the docs mention fonts only as CSS variables for the Markdown theme. The third-party route is [Fontsource](https://fontsource.org) packages imported from a stylesheet. ([markdown](https://void.cloud/guide/pages-routing/markdown), [static-assets](https://void.cloud/guide/edge/static-assets))
@@ -2771,7 +2771,7 @@ Unscored extras:
 
 ## Void (Vue)
 
-**Version:** `void` 1.12.2 with `@void/vue` 1.12.2 (npm `latest` on 2026-11-28; the Social images label was checked against 1.13.0), by VoidZero. Void is a Vite 8 framework and deploy CLI that targets Cloudflare Workers by default. These labels are for Pages Routing with the Vue adapter (`voidVue()` from `@void/vue/plugin`); the other adapters have their own pages. Books port: [`void-vue-books`](https://github.com/MaxwellCohen/void-vue-books), `main` only, deployed to Cloudflare Workers with `void deploy`.
+**Version:** `void` 1.12.2 with `@void/vue` 1.12.2 (npm `latest` on 2026-11-28, 1.13.1 on 2026-12-09; the Social images label was checked against 1.13.0), by VoidZero. Void is a Vite 8 framework and deploy CLI that targets Cloudflare Workers by default. These labels are for Pages Routing with the Vue adapter (`voidVue()` from `@void/vue/plugin`); the other adapters have their own pages. Books port: [`void-vue-books`](https://github.com/MaxwellCohen/void-vue-books), `main` only, deployed to Cloudflare Workers with `void deploy`.
 
 - **Production CSS inlining** — 🔧 Manual: No first-party CSS inlining documented. The render API's `assetTags.css` is "Stylesheet links for `<head>`", and Pages mode inserts the same links. Inline by hand, for example with a Vite `?inline` import. ([ssr](https://void.cloud/guide/ssr), [handlers](https://void.cloud/reference/api/handlers))
 - **Font optimization** — 🧪 Third-party: No first-party font handling documented; the docs mention fonts only as CSS variables for the Markdown theme. The third-party route is [Fontsource](https://fontsource.org) packages imported from a stylesheet. ([markdown](https://void.cloud/guide/pages-routing/markdown), [static-assets](https://void.cloud/guide/edge/static-assets))
@@ -2805,7 +2805,7 @@ Unscored extras:
 
 ## Void (Svelte)
 
-**Version:** `void` 1.12.2 with `@void/svelte` 1.12.2 (npm `latest` on 2026-11-28; the Social images label was checked against 1.13.0), by VoidZero. Void is a Vite 8 framework and deploy CLI that targets Cloudflare Workers by default. These labels are for Pages Routing with the Svelte adapter (`voidSvelte()` from `@void/svelte/plugin`); the other adapters have their own pages. Books port: [`void-svelte-books`](https://github.com/MaxwellCohen/void-svelte-books), `main` only, deployed to Cloudflare Workers with `void deploy`.
+**Version:** `void` 1.12.2 with `@void/svelte` 1.12.2 (npm `latest` on 2026-11-28, 1.13.1 on 2026-12-09; the Social images label was checked against 1.13.0), by VoidZero. Void is a Vite 8 framework and deploy CLI that targets Cloudflare Workers by default. These labels are for Pages Routing with the Svelte adapter (`voidSvelte()` from `@void/svelte/plugin`); the other adapters have their own pages. Books port: [`void-svelte-books`](https://github.com/MaxwellCohen/void-svelte-books), `main` only, deployed to Cloudflare Workers with `void deploy`.
 
 - **Production CSS inlining** — ✅ 1st-party: Void itself has no CSS inlining (`assetTags.css` is "Stylesheet links for `<head>`"), but the Svelte compiler's `<svelte:options css="injected" />` (or `compilerOptions.css: 'injected'` through `voidSvelte({ svelte: { ... } })`) puts each component's styles in an inline `<style>` in the server-rendered HTML. Global stylesheets imported from a layout stay linked files. Scored like Remix 3's `css()` mixin. ([svelte-options](https://svelte.dev/docs/svelte/svelte-options), [ssr](https://void.cloud/guide/ssr), [pages adapters](https://void.cloud/reference/api/pages))
 - **Font optimization** — 🧪 Third-party: No first-party font handling documented; the docs mention fonts only as CSS variables for the Markdown theme. The third-party route is [Fontsource](https://fontsource.org) packages imported from a stylesheet. ([markdown](https://void.cloud/guide/pages-routing/markdown), [static-assets](https://void.cloud/guide/edge/static-assets))
@@ -2839,7 +2839,7 @@ Unscored extras:
 
 ## Void (Solid)
 
-**Version:** `void` 1.12.2 with `@void/solid` 1.12.2 (npm `latest` on 2026-11-28; the Social images label was checked against 1.13.0), by VoidZero. Void is a Vite 8 framework and deploy CLI that targets Cloudflare Workers by default. These labels are for Pages Routing with the Solid adapter (`voidSolid()` from `@void/solid/plugin`); the other adapters have their own pages. Books port: [`void-solid-books`](https://github.com/MaxwellCohen/void-solid-books), `main` only, deployed to Cloudflare Workers with `void deploy`.
+**Version:** `void` 1.12.2 with `@void/solid` 1.12.2 (npm `latest` on 2026-11-28, 1.13.1 on 2026-12-09; the Social images label was checked against 1.13.0), by VoidZero. Void is a Vite 8 framework and deploy CLI that targets Cloudflare Workers by default. These labels are for Pages Routing with the Solid adapter (`voidSolid()` from `@void/solid/plugin`); the other adapters have their own pages. Books port: [`void-solid-books`](https://github.com/MaxwellCohen/void-solid-books), `main` only, deployed to Cloudflare Workers with `void deploy`.
 
 - **Production CSS inlining** — 🔧 Manual: No first-party CSS inlining documented. The render API's `assetTags.css` is "Stylesheet links for `<head>`", and Pages mode inserts the same links. Inline by hand, for example with a Vite `?inline` import. ([ssr](https://void.cloud/guide/ssr), [handlers](https://void.cloud/reference/api/handlers))
 - **Font optimization** — 🧪 Third-party: No first-party font handling documented; the docs mention fonts only as CSS variables for the Markdown theme. The third-party route is [Fontsource](https://fontsource.org) packages imported from a stylesheet. ([markdown](https://void.cloud/guide/pages-routing/markdown), [static-assets](https://void.cloud/guide/edge/static-assets))
