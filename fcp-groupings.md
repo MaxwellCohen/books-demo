@@ -169,7 +169,7 @@ Work through these in order. Each one removes about one request from the chain.
 
 ### 1. Remove the cross-origin font request
 
-This change saved the most, about 1–1.5 seconds in these runs.
+This change saved the most, about 1–1.5 seconds in the September 2026 runs.
 
 - Replace the Google Fonts `<link>` with a self-hosted font: `@fontsource-variable/geist`, `next/font` or a woff2 file in the project.
 - Preload the font so the browser requests it alongside the HTML:
@@ -214,7 +214,7 @@ A Worker that renders on every request adds a step even when the data is cached.
 - Cloudflare's Cache API (`caches.default`) or KV for the rendered page;
 - Nitro's persistent cache driver for the host.
 
-In the Cloudflare results, a cached HTML page is the difference between the 1.7–2.0s and 1.1–1.5s bands.
+In the September 2026 Cloudflare results, a cached HTML page was the difference between the 1.7–2.0s and 1.1–1.5s bands.
 
 ### 5. Render the page shell on the server
 
