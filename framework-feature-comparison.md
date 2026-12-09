@@ -1623,7 +1623,7 @@ sveltekit({ adapter: adapter() })
 
 #### 🧪 SolidStart — Third-party
 
-Use Nitro v3 presets, or the host-maintained `@cloudflare/vite-plugin` / `@netlify/vite-plugin`; all three are documented in the Solid deployment guides ([SolidStart v2 deployment plugins](https://v1.solidjs.com/solid-start/v2/guides/deployment-plugins); [Solid 2 start mode](https://docs.solidjs.com/building-apps/deployment), which also emits its own Node server via `start.nodeServer`). None of them is maintained by the Solid team, so the cell is scored Experimental, as for React Router's host-maintained integrations.
+Use Nitro v3 presets, or the host-maintained `@cloudflare/vite-plugin` / `@netlify/vite-plugin`; all three are documented in the Solid deployment guides ([SolidStart v2 deployment plugins](https://v1.solidjs.com/solid-start/v2/guides/deployment-plugins); [Solid 2 start mode](https://docs.solidjs.com/building-apps/deployment), which also emits its own Node server via `start.nodeServer`). None of them is maintained by the Solid team, so the cell is scored Third-party, as for React Router's host-maintained integrations.
 
 ```ts
 nitro({
@@ -1637,7 +1637,7 @@ nitro({
 
 #### 🧪 TanStack Start (React) — Third-party
 
-Nitro presets (a separate project, `nitrojs/nitro`) plus the host-maintained Cloudflare (`@cloudflare/vite-plugin`) and Netlify (`@netlify/vite-plugin-tanstack-start`) Vite plugins, which the TanStack [hosting](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) guide documents as its official setups; none of the three is published by TanStack. This port implements all three branches; it scores Experimental by the same rule as React Router and Next.
+Nitro presets (a separate project, `nitrojs/nitro`) plus the host-maintained Cloudflare (`@cloudflare/vite-plugin`) and Netlify (`@netlify/vite-plugin-tanstack-start`) Vite plugins, which the TanStack [hosting](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) guide documents as its official setups; none of the three is published by TanStack. This port implements all three branches; it scores Third-party by the same rule as React Router and Next.
 
 ```ts
 if (isCloudflare) {
@@ -1655,7 +1655,7 @@ if (isCloudflare) {
 
 #### 🧪 TanStack Start (Solid) — Third-party
 
-The same options, Nitro plus host-maintained plugins ([hosting](https://tanstack.com/start/latest/docs/framework/solid/guide/hosting)), scored Experimental as for the React variant; this port implements all three branches with the same Cloudflare / Netlify / Nitro structure in `tanstack-solid-books/vite.config.ts` (`optimized` branch).
+The same options, Nitro plus host-maintained plugins ([hosting](https://tanstack.com/start/latest/docs/framework/solid/guide/hosting)), scored Third-party as for the React variant; this port implements all three branches with the same Cloudflare / Netlify / Nitro structure in `tanstack-solid-books/vite.config.ts` (`optimized` branch).
 
 #### ✅ Pracht — 1st-party
 
@@ -1977,7 +1977,7 @@ The default app blueprint ships ember-page-title ({{pageTitle}}), which renders 
 
 ### What it is and why it matters
 
-`sitemap.xml` lists the URLs a site wants crawled, optionally with last-modified dates. It matters most for dynamic routes (a page per book, per product) that a crawler may not reach through links. The row is 1st-party when the framework or an official package generates the sitemap (including a documented route convention such as a typed `sitemap` file) or the official starter ships one; Experimental when only a community plugin does.
+`sitemap.xml` lists the URLs a site wants crawled, optionally with last-modified dates. It matters most for dynamic routes (a page per book, per product) that a crawler may not reach through links. The row is 1st-party when the framework or an official package generates the sitemap (including a documented route convention such as a typed `sitemap` file) or the official starter ships one; Third-party when only a community plugin does.
 
 ### How to enable it
 
@@ -2027,7 +2027,7 @@ No first-party sitemap in the Ember guides, the app blueprint or vite-ember-ssr 
 
 ### What it is and why it matters
 
-`robots.txt` tells crawlers which paths they may fetch and where the sitemap is. It is also where a site allows or blocks AI crawlers by user agent (for example `GPTBot`, `ClaudeBot`). The row is 1st-party when the framework's official default starter ships a `robots.txt`, even as a static file in `public/`, or when the framework generates one (a typed route convention or an official module); Experimental when only a community plugin covers it; Manual when you add the file yourself.
+`robots.txt` tells crawlers which paths they may fetch and where the sitemap is. It is also where a site allows or blocks AI crawlers by user agent (for example `GPTBot`, `ClaudeBot`). The row is 1st-party when the framework's official default starter ships a `robots.txt`, even as a static file in `public/`, or when the framework generates one (a typed route convention or an official module); Third-party when only a community plugin covers it; Manual when you add the file yourself.
 
 ### How to enable it
 
@@ -2077,7 +2077,7 @@ The official `ember new` blueprint (@ember/app-blueprint, which ember-cli depend
 
 ### What it is and why it matters
 
-[`/llms.txt`](https://llmstxt.org) is a proposed convention: a markdown file at the site root that tells language models what the site holds and links markdown versions of its pages. Serving `.md` copies of pages, or answering `Accept: text/markdown`, does the same per page. An agent that fetches the page then gets clean text instead of HTML with scripts and navigation. The row is about the site the framework builds: 1st-party when the framework or an official package emits `llms.txt` or markdown versions of the app's own pages, Experimental when a community plugin does. A framework publishing an `llms.txt` of its own docs is not counted here; that is the coding-agent row.
+[`/llms.txt`](https://llmstxt.org) is a proposed convention: a markdown file at the site root that tells language models what the site holds and links markdown versions of its pages. Serving `.md` copies of pages, or answering `Accept: text/markdown`, does the same per page. An agent that fetches the page then gets clean text instead of HTML with scripts and navigation. The row is about the site the framework builds: 1st-party when the framework or an official package emits `llms.txt` or markdown versions of the app's own pages, Third-party when a community plugin does. A framework publishing an `llms.txt` of its own docs is not counted here; that is the coding-agent row.
 
 ### How to enable it
 
@@ -2177,7 +2177,7 @@ Ember actions are client-side event handlers ({{on 'submit'}}). There is no serv
 
 ### What it is and why it matters
 
-Coding-agent support is tooling from the framework team that helps AI coding agents build apps with the framework: an MCP server (for the docs or for the running dev server) or installable agent skills. Models trained before a release guess at APIs; version-matched docs and tools correct that. The row is 1st-party for a first-party MCP server or agent skills; Experimental when the only help is a generated `AGENTS.md` or agent rules, an `llms.txt` of the docs, a community package, or a pre-release version. This row says nothing about the site the framework builds; rows 17 to 21, 23 and 24 cover that.
+Coding-agent support is tooling from the framework team that helps AI coding agents build apps with the framework: an MCP server (for the docs or for the running dev server) or installable agent skills. Models trained before a release guess at APIs; version-matched docs and tools correct that. The row is 1st-party for a first-party MCP server or agent skills; Third-party when a community package provides it; Experimental when the only help is a generated `AGENTS.md` or agent rules, an `llms.txt` of the docs, or a pre-release version. This row says nothing about the site the framework builds; the other agentic and SEO rows cover that.
 
 ### How to enable it
 
@@ -2227,7 +2227,7 @@ Community only: ember-mcp (docs MCP server, npm 0.1.0) and agent-skills in the e
 
 ### What it is and why it matters
 
-A link shared in a chat app or on a social site shows the page's `og:image`. A site with many pages (posts, products, docs) needs one image per page, drawn from that page's title and data, which means rendering markup or text to a PNG (usually 1200x630) at build time or on request. The row is 1st-party when the framework team ships a stable API, file convention or official package that produces the image for a route from its data. It is Experimental when a community package made for the framework does it, or when the framework's own docs give a recipe that names a third-party renderer. It is Manual when the app picks a generic renderer (Satori and resvg, `@vercel/og`, Takumi) and writes the endpoint with no help from the docs. Setting the `og:image` tag itself is row 17.
+A link shared in a chat app or on a social site shows the page's `og:image`. A site with many pages (posts, products, docs) needs one image per page, drawn from that page's title and data, which means rendering markup or text to a PNG (usually 1200x630) at build time or on request. The row is 1st-party when the framework team ships a stable API, file convention or official package that produces the image for a route from its data. It is Third-party when a community package made for the framework does it, or when the framework's own docs give a recipe that names a third-party renderer. It is Manual when the app picks a generic renderer (Satori and resvg, `@vercel/og`, Takumi) and writes the endpoint with no help from the docs. Setting the `og:image` tag itself is the per-route metadata row.
 
 ### How to enable it
 
@@ -2278,7 +2278,7 @@ No first-party share-image generation documented, and no Ember addon for it was 
 
 ### What it is and why it matters
 
-JSON-LD is a `<script type="application/ld+json">` block of schema.org data (Article, Product, BreadcrumbList, FAQPage). Search engines use it for rich results, and AI crawlers read it as a clean statement of what the page is. It has to be in the server HTML, built from the route's data, and escaped: an unescaped `<` in a product name or user review can close the script tag. The row is 1st-party only when the framework team ships a dedicated structured-data API: a field, helper or component that takes an object and serializes and escapes it, or typed schema.org builders. It is Experimental when a community package made for the framework does that. It is Manual when the app writes the script tag and calls `JSON.stringify` itself, even where the vendor docs show that as a recipe or a generic head `script` entry carries the string. Most columns are Manual.
+JSON-LD is a `<script type="application/ld+json">` block of schema.org data (Article, Product, BreadcrumbList, FAQPage). Search engines use it for rich results, and AI crawlers read it as a clean statement of what the page is. It has to be in the server HTML, built from the route's data, and escaped: an unescaped `<` in a product name or user review can close the script tag. The row is 1st-party only when the framework team ships a dedicated structured-data API: a field, helper or component that takes an object and serializes and escapes it, or typed schema.org builders. It is Third-party when a community package made for the framework does that. It is Manual when the app writes the script tag and calls `JSON.stringify` itself, even where the vendor docs show that as a recipe or a generic head `script` entry carries the string. Most columns are Manual.
 
 ### How to enable it
 
