@@ -757,7 +757,7 @@ No first-party prefetch is documented, so there is nothing to enable. The [linki
 
 ### What it is and why it matters
 
-Streaming SSR sends the HTML in pieces. The server flushes the page shell (`<head>`, layout, loading placeholders) as soon as it is rendered, and sends each slow part when its data resolves. A buffered server waits for the slowest query before it sends the first byte, so one slow query delays the stylesheet, the fonts, and first paint. The row is ✅ when the framework's own server renderer can flush the shell before all data is ready, with a documented way to mark the deferred parts. In-order streaming counts the same as out-of-order streaming.
+Streaming SSR sends the HTML in pieces. The server flushes the page shell (`<head>`, layout, loading placeholders) as soon as it is rendered, and sends each slow part when its data resolves. A buffered server waits for the slowest query before it sends the first byte, so one slow query delays the stylesheet, the fonts, and first paint. The row is 1st-party when the framework's own server renderer can flush the shell before all data is ready, with a documented way to mark the deferred parts. In-order streaming counts the same as out-of-order streaming.
 
 ### How to enable it
 
@@ -885,7 +885,7 @@ No streaming render is documented. The [FastBoot user guide](https://ember-fastb
 
 ### What it is and why it matters
 
-A `Link: </assets/app.css>; rel=preload; as=style` response header names a critical asset before the browser has parsed any HTML. A `103 Early Hints` response sends those `Link` headers while the server is still rendering, so the stylesheet, font, and script requests start during the server's think time. The row is ✅ when the framework adds preload `Link` headers for its own built assets, or sends the 103 itself, without the app listing assets by hand. Setting a `Link` header through a generic headers API is 🔧. A CDN such as Cloudflare can turn a cached `Link` header into a 103 ([Cloudflare Early Hints](https://developers.cloudflare.com/cache/advanced-configuration/early-hints/)), which is why preload headers count here even when the framework never writes a 103.
+A `Link: </assets/app.css>; rel=preload; as=style` response header names a critical asset before the browser has parsed any HTML. A `103 Early Hints` response sends those `Link` headers while the server is still rendering, so the stylesheet, font, and script requests start during the server's think time. The row is 1st-party when the framework adds preload `Link` headers for its own built assets, or sends the 103 itself, without the app listing assets by hand. Setting a `Link` header through a generic headers API is Manual. A CDN such as Cloudflare can turn a cached `Link` header into a 103 ([Cloudflare Early Hints](https://developers.cloudflare.com/cache/advanced-configuration/early-hints/)), which is why preload headers count here even when the framework never writes a 103.
 
 ### How to enable it
 
@@ -1697,7 +1697,7 @@ Embroider/Vite ([guide](https://guides.emberjs.com/release/build-tools/vite)) pl
 
 ### What it is and why it matters
 
-A service worker is a script the browser keeps between visits. It can answer requests from a cache it filled earlier, so on repeat visits it can serve the built JS and CSS without a network round trip and keep pages working offline. It does nothing for a first visit, because it installs after the page has loaded. The row is ✅ when the framework builds and registers a service worker and gives it the list of built assets to precache.
+A service worker is a script the browser keeps between visits. It can answer requests from a cache it filled earlier, so on repeat visits it can serve the built JS and CSS without a network round trip and keep pages working offline. It does nothing for a first visit, because it installs after the page has loaded. The row is 1st-party when the framework builds and registers a service worker and gives it the list of built assets to precache.
 
 ### How to enable it
 
@@ -1783,7 +1783,7 @@ No first-party service worker is documented in the [Ember guides](https://guides
 
 ### What it is and why it matters
 
-CSS code splitting means a page loads the styles for the routes and components it renders, not one stylesheet for the whole app. A stylesheet in `<head>` blocks rendering, so rules for other pages add download and parse time before first paint. The row is ✅ when the framework splits CSS by route or by component and the server HTML links or inlines only the styles the matched page uses. Styles that ship with a lazily loaded component count as well. It is 🔧 when the build produces one stylesheet for every page. The label says what the framework does with CSS you import from a route or component. An app that keeps all its CSS in one global file, as most Tailwind apps do, loads one stylesheet under any label.
+CSS code splitting means a page loads the styles for the routes and components it renders, not one stylesheet for the whole app. A stylesheet in `<head>` blocks rendering, so rules for other pages add download and parse time before first paint. The row is 1st-party when the framework splits CSS by route or by component and the server HTML links or inlines only the styles the matched page uses. Styles that ship with a lazily loaded component count as well. It is Manual when the build produces one stylesheet for every page. The label says what the framework does with CSS you import from a route or component. An app that keeps all its CSS in one global file, as most Tailwind apps do, loads one stylesheet under any label.
 
 ### How to enable it
 
@@ -1927,7 +1927,7 @@ WebMCP (a page registering tools for an in-browser agent through `navigator.mode
 
 ### What it is and why it matters
 
-Each page needs its own `<title>`, description, canonical URL and Open Graph tags in the HTML the server sends. Search engines, link unfurlers (chat apps, social sites) and AI crawlers read that first response, and most of them do not run JavaScript, so tags set after hydration are often missed. The row is ✅ when the framework, or the UI library it renders with, documents a way for a route to set these tags from its own data into the server-rendered `<head>`. A page that writes its own `<head>` (Astro) or a UI-library primitive that hoists `<title>` and `<meta>` into the head (React 19, `<svelte:head>`) counts.
+Each page needs its own `<title>`, description, canonical URL and Open Graph tags in the HTML the server sends. Search engines, link unfurlers (chat apps, social sites) and AI crawlers read that first response, and most of them do not run JavaScript, so tags set after hydration are often missed. The row is 1st-party when the framework, or the UI library it renders with, documents a way for a route to set these tags from its own data into the server-rendered `<head>`. A page that writes its own `<head>` (Astro) or a UI-library primitive that hoists `<title>` and `<meta>` into the head (React 19, `<svelte:head>`) counts.
 
 ### How to enable it
 
@@ -1977,7 +1977,7 @@ The default app blueprint ships ember-page-title ({{pageTitle}}), which renders 
 
 ### What it is and why it matters
 
-`sitemap.xml` lists the URLs a site wants crawled, optionally with last-modified dates. It matters most for dynamic routes (a page per book, per product) that a crawler may not reach through links. The row is ✅ when the framework or an official package generates the sitemap (including a documented route convention such as a typed `sitemap` file) or the official starter ships one; 🧪 when only a community plugin does.
+`sitemap.xml` lists the URLs a site wants crawled, optionally with last-modified dates. It matters most for dynamic routes (a page per book, per product) that a crawler may not reach through links. The row is 1st-party when the framework or an official package generates the sitemap (including a documented route convention such as a typed `sitemap` file) or the official starter ships one; Experimental when only a community plugin does.
 
 ### How to enable it
 
@@ -2027,7 +2027,7 @@ No first-party sitemap in the Ember guides, the app blueprint or vite-ember-ssr 
 
 ### What it is and why it matters
 
-`robots.txt` tells crawlers which paths they may fetch and where the sitemap is. It is also where a site allows or blocks AI crawlers by user agent (for example `GPTBot`, `ClaudeBot`). The row is ✅ when the framework's official default starter ships a `robots.txt`, even as a static file in `public/`, or when the framework generates one (a typed route convention or an official module); 🧪 when only a community plugin covers it; 🔧 when you add the file yourself.
+`robots.txt` tells crawlers which paths they may fetch and where the sitemap is. It is also where a site allows or blocks AI crawlers by user agent (for example `GPTBot`, `ClaudeBot`). The row is 1st-party when the framework's official default starter ships a `robots.txt`, even as a static file in `public/`, or when the framework generates one (a typed route convention or an official module); Experimental when only a community plugin covers it; Manual when you add the file yourself.
 
 ### How to enable it
 
@@ -2077,7 +2077,7 @@ The official `ember new` blueprint (@ember/app-blueprint, which ember-cli depend
 
 ### What it is and why it matters
 
-[`/llms.txt`](https://llmstxt.org) is a proposed convention: a markdown file at the site root that tells language models what the site holds and links markdown versions of its pages. Serving `.md` copies of pages, or answering `Accept: text/markdown`, does the same per page. An agent that fetches the page then gets clean text instead of HTML with scripts and navigation. The row is about the site the framework builds: ✅ when the framework or an official package emits `llms.txt` or markdown versions of the app's own pages, 🧪 when a community plugin does. A framework publishing an `llms.txt` of its own docs is not counted here; that is the coding-agent row.
+[`/llms.txt`](https://llmstxt.org) is a proposed convention: a markdown file at the site root that tells language models what the site holds and links markdown versions of its pages. Serving `.md` copies of pages, or answering `Accept: text/markdown`, does the same per page. An agent that fetches the page then gets clean text instead of HTML with scripts and navigation. The row is about the site the framework builds: 1st-party when the framework or an official package emits `llms.txt` or markdown versions of the app's own pages, Experimental when a community plugin does. A framework publishing an `llms.txt` of its own docs is not counted here; that is the coding-agent row.
 
 ### How to enable it
 
@@ -2127,7 +2127,7 @@ No llms.txt or markdown output in the blueprint, the guides or vite-ember-ssr, a
 
 ### What it is and why it matters
 
-A no-JS form action is a form that posts to the server and works before the client JavaScript has loaded, or without it (progressive enhancement). Users on slow networks can submit before hydration finishes, and agents that fetch over HTTP or drive a browser can submit through plain form semantics. The row is ✅ when a first-party form or action primitive is documented to work without client JavaScript; 🔧 when forms need a client submit handler or a hand-wired POST endpoint.
+A no-JS form action is a form that posts to the server and works before the client JavaScript has loaded, or without it (progressive enhancement). Users on slow networks can submit before hydration finishes, and agents that fetch over HTTP or drive a browser can submit through plain form semantics. The row is 1st-party when a first-party form or action primitive is documented to work without client JavaScript; Manual when forms need a client submit handler or a hand-wired POST endpoint.
 
 ### How to enable it
 
@@ -2177,7 +2177,7 @@ Ember actions are client-side event handlers ({{on 'submit'}}). There is no serv
 
 ### What it is and why it matters
 
-Coding-agent support is tooling from the framework team that helps AI coding agents build apps with the framework: an MCP server (for the docs or for the running dev server) or installable agent skills. Models trained before a release guess at APIs; version-matched docs and tools correct that. The row is ✅ for a first-party MCP server or agent skills; 🧪 when the only help is a generated `AGENTS.md` or agent rules, an `llms.txt` of the docs, a community package, or a pre-release version. This row says nothing about the site the framework builds; rows 17 to 21, 23 and 24 cover that.
+Coding-agent support is tooling from the framework team that helps AI coding agents build apps with the framework: an MCP server (for the docs or for the running dev server) or installable agent skills. Models trained before a release guess at APIs; version-matched docs and tools correct that. The row is 1st-party for a first-party MCP server or agent skills; Experimental when the only help is a generated `AGENTS.md` or agent rules, an `llms.txt` of the docs, a community package, or a pre-release version. This row says nothing about the site the framework builds; rows 17 to 21, 23 and 24 cover that.
 
 ### How to enable it
 
@@ -2227,7 +2227,7 @@ Community only: ember-mcp (docs MCP server, npm 0.1.0) and agent-skills in the e
 
 ### What it is and why it matters
 
-A link shared in a chat app or on a social site shows the page's `og:image`. A site with many pages (posts, products, docs) needs one image per page, drawn from that page's title and data, which means rendering markup or text to a PNG (usually 1200x630) at build time or on request. The row is ✅ when the framework team ships a stable API, file convention or official package that produces the image for a route from its data. It is 🧪 when a community package made for the framework does it, or when the framework's own docs give a recipe that names a third-party renderer. It is 🔧 when the app picks a generic renderer (Satori and resvg, `@vercel/og`, Takumi) and writes the endpoint with no help from the docs. Setting the `og:image` tag itself is row 17.
+A link shared in a chat app or on a social site shows the page's `og:image`. A site with many pages (posts, products, docs) needs one image per page, drawn from that page's title and data, which means rendering markup or text to a PNG (usually 1200x630) at build time or on request. The row is 1st-party when the framework team ships a stable API, file convention or official package that produces the image for a route from its data. It is Experimental when a community package made for the framework does it, or when the framework's own docs give a recipe that names a third-party renderer. It is Manual when the app picks a generic renderer (Satori and resvg, `@vercel/og`, Takumi) and writes the endpoint with no help from the docs. Setting the `og:image` tag itself is row 17.
 
 ### How to enable it
 
@@ -2278,7 +2278,7 @@ No first-party share-image generation documented, and no Ember addon for it was 
 
 ### What it is and why it matters
 
-JSON-LD is a `<script type="application/ld+json">` block of schema.org data (Article, Product, BreadcrumbList, FAQPage). Search engines use it for rich results, and AI crawlers read it as a clean statement of what the page is. It has to be in the server HTML, built from the route's data, and escaped: an unescaped `<` in a product name or user review can close the script tag. The row is ✅ only when the framework team ships a dedicated structured-data API: a field, helper or component that takes an object and serializes and escapes it, or typed schema.org builders. It is 🧪 when a community package made for the framework does that. It is 🔧 when the app writes the script tag and calls `JSON.stringify` itself, even where the vendor docs show that as a recipe or a generic head `script` entry carries the string. Most columns are 🔧.
+JSON-LD is a `<script type="application/ld+json">` block of schema.org data (Article, Product, BreadcrumbList, FAQPage). Search engines use it for rich results, and AI crawlers read it as a clean statement of what the page is. It has to be in the server HTML, built from the route's data, and escaped: an unescaped `<` in a product name or user review can close the script tag. The row is 1st-party only when the framework team ships a dedicated structured-data API: a field, helper or component that takes an object and serializes and escapes it, or typed schema.org builders. It is Experimental when a community package made for the framework does that. It is Manual when the app writes the script tag and calls `JSON.stringify` itself, even where the vendor docs show that as a recipe or a generic head `script` entry carries the string. Most columns are Manual.
 
 ### How to enable it
 
@@ -3117,7 +3117,7 @@ The versions below come from npm and from each port's `package.json` in the port
 - Service worker for Qwik City (🧪 experimental): `@qwikdev/pwa` is published by the QwikDev org but is 0.0.4, was last published on 2024-02-26, and is not in the qwik.dev docs. If it is not accepted the cell is 🔧 and Qwik City's total 24 (75%).
 - Service worker for Ember (🔧): `ember-service-worker` 9.0.1 (2020) targets the classic Ember CLI pipeline. Counted as a community package the cell would be 🧪 and Ember's total 6 (19%). Service worker for React Router (🔧): `@vite-pwa/remix` targets Remix and was not confirmed against React Router v8.
 - Links for the three rows added on 2026-11-25 (streaming SSR, Early Hints / preload headers, service worker / offline support) were checked on that date. The ports were not changed for these rows, so none of the new snippets comes from a port. The Analog, Vike, RedwoodSDK and Remix 3 cells for these rows were read from the vendor docs on 2026-11-26.
-- CSS code splitting (added 2026-11-30) scores what the framework does with CSS imported from a route or component. The Books ports keep their CSS in one Tailwind stylesheet, so no port shows a split and no snippet in section 16 comes from a port. Links were checked on 2026-11-30.
+- CSS code splitting (added 2026-11-30) scores what the framework does with CSS imported from a route or component. The Books ports keep their CSS in one Tailwind stylesheet, so no port shows a split and no CSS code splitting snippet comes from a port. Links were checked on 2026-11-30.
 - CSS code splitting ✅ cells whose docs do not describe the split: SolidStart, Waku, React Router, Marko, Fresh, Vike, Analog and the four Void columns. Each was checked in a scratch copy of the port with one stylesheet imported per route (for Void, in the port's existing build manifest): the build emitted a stylesheet per route and the server HTML linked only the matched route's. Nuxt's docs describe component styles but not the per-page selection, which was also seen in a scratch build. These builds are not in any repo.
 - CSS code splitting ✅ for Qwik City, Angular, Analog, Remix 3 and Nuxt follows the project owner's rule that lazy per-component styles count as first-party splitting. Qwik City splits only through `useStyles$()` / `useStylesScoped$()` (its Vite plugin turns `build.cssCodeSplit` off, so plain imports merge into one stylesheet), and Remix 3 only through the `css()` mixin. If the row required splitting of plain stylesheet imports, both cells would be 🔧 and the totals 23 (72%) for Qwik City and 10 (31%) for Remix 3.
 - CSS code splitting for Next (✅): the `cssChunking` option is under `experimental`, but splitting is the default behavior and the option only tunes how chunks merge. Scored on the flag's status the cell would be 🧪 and Next's total 26 (81%).
@@ -3125,7 +3125,7 @@ The versions below come from npm and from each port's `package.json` in the port
 - Next `worker` strategy and Bun adapter status are taken from the linked docs as of this edit; Cloudflare/Netlify verified adapters are described there as in progress.
 - The linked Pracht docs are unversioned, so they describe the current release (1.0.1, which the port runs). Several ports pin pre-release builds: Waku (1.0.0-rc.5; rc.6 is the newest release on 2026-12-09), TanStack Start Solid (2.0.0-rc.12), and the SolidStart pieces (Nitro 3 beta). `@tanstack/react-start` itself is on stable 1.170.x on 2026-12-09 (the React port pins 1.169.7), but both TanStack ports use a Nitro 3 beta. Vendor docs can change week to week.
 - SolidStart is not `@solidjs/start` here: Solid 2 (the port uses `solid-js` ^2.0.4; 2.0.5 is npm `latest` on 2026-12-09) in `@solidjs/vite-plugin` start mode plus Nitro 3 beta. SolidStart v2 itself is stable on Solid 1 and its docs are at v1.solidjs.com. The doc links in this file are references and do not describe this port's build. Links to v1.solidjs.com describe released SolidStart v2 / Solid Router v1; links to docs.solidjs.com describe Solid 2 start mode.
-- These have no inline example (unsourced) because no repo file or linked doc page supplied one: CSS inlining for Waku and Ember; images for Waku and Ember; prefetching for Ember; islands for SolidStart and Ember; Next islands (prose only; the flag snippet is in section 4); Next and Ember per-route render modes; `<picture>` for SolidStart, TanStack Start (React and Solid), Pracht, Waku, and Ember; TanStack Start (React) and Pracht reactivity; CSS code splitting for SolidStart, Waku, and Ember; bundle analysis for SvelteKit, SolidStart, TanStack Start, Waku, and Ember; third-party scripts for SvelteKit, SolidStart, Waku, and Ember; multi-host deployment for Ember; streaming SSR for Waku and Ember; Early Hints / preload headers for Waku and Ember; service workers for SolidStart, TanStack Start (React and Solid), Pracht, Waku, and Ember. The TanStack Start (Solid) streaming and Early Hints entries, and its caching, prefetching, scripts, and deployment entries reuse the React snippet instead of repeating it, and its reactivity entry reuses the SolidStart one.
+- These have no inline example (unsourced) because no repo file or linked doc page supplied one: CSS inlining for Waku and Ember; images for Waku and Ember; prefetching for Ember; islands for SolidStart and Ember; Next islands (prose only; the flag snippet is under islands); Next and Ember per-route render modes; `<picture>` for SolidStart, TanStack Start (React and Solid), Pracht, Waku, and Ember; TanStack Start (React) and Pracht reactivity; CSS code splitting for SolidStart, Waku, and Ember; bundle analysis for SvelteKit, SolidStart, TanStack Start, Waku, and Ember; third-party scripts for SvelteKit, SolidStart, Waku, and Ember; multi-host deployment for Ember; streaming SSR for Waku and Ember; Early Hints / preload headers for Waku and Ember; service workers for SolidStart, TanStack Start (React and Solid), Pracht, Waku, and Ember. The TanStack Start (Solid) streaming and Early Hints entries, and its caching, prefetching, scripts, and deployment entries reuse the React snippet instead of repeating it, and its reactivity entry reuses the SolidStart one.
 - None of the Analog, Vike, RedwoodSDK or Remix 3 labels was tried in a build: the Vike, Analog, RedwoodSDK and Remix 3 ports were built after their labels were set. Every label is read from the vendor docs at the version on the framework's **Version** line.
 - Analog image pipeline, route prefetching, islands and reactivity (✅) rest on Angular-team packages (`NgOptimizedImage`, router preloading, incremental hydration, signals), following the rule that credits React Compiler to the React meta-frameworks. The Analog docs mention incremental hydration and signals but not `NgOptimizedImage` or `withPreloading`. If only Analog-team packages counted, the image and prefetching cells would be 🧪 and Analog's total 17 (53%).
 - Analog CSS inlining (🔧): the Analog docs list no critical-CSS option, and Angular CLI's `inlineCritical` belongs to the `angular.json` build that Analog replaces with Vite. Whether an Analog build can run that step was not confirmed.
