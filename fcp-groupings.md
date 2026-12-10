@@ -15,10 +15,10 @@ First Contentful Paint (FCP) is when the browser first draws text or an image. A
 
 Each band matches how many requests have to finish one after another before the page can paint. Under mobile Lighthouse (simulated Slow 4G and a 4× CPU slowdown), each of those requests adds about 0.4–0.6 seconds. Take one out of the chain and the app drops a whole band.
 
-The band follows the loading setup, and two results show it:
+Two results show that the band follows the loading setup:
 
 - `next-books` measured **0.9s on Vercel and Netlify and 1.0s on Cloudflare** on 16 September, and **0.9s on all three** on 22 September. Its first paint needs one request, so the host makes almost no difference.
-- On 17 September, **one Waku build** measured **0.9s on Vercel, 1.7s on Netlify and 2.6s on Cloudflare**.
+- On 17 September, one Waku build measured **0.9s on Vercel, 1.7s on Netlify and 2.6s on Cloudflare**.
 
 The Waku code was identical on all three hosts, so the 1.7-second spread came from cache state and the number of requests in the chain.
 
@@ -65,7 +65,7 @@ With caching added and nothing else changed, results landed in all four bands: 0
 
 Baseline builds all measured 2.4–2.8s. Optimized builds split into two groups, 0.9–1.5s and 1.6–1.8s, and most of the slower group ran on Cloudflare Workers.
 
-Ember has a second screenshot, `ember-books-lighthouse.png` from 19 September, showing 1.5 / 2.6 / 1.8. The table uses the 22 September baseline (2.8 / 2.6 / 2.6) because it was captured in the same run as the optimized build. The gap between the two is a reminder that single runs vary.
+Ember has a second screenshot, `ember-books-lighthouse.png` from 19 September, showing 1.5 / 2.6 / 1.8. The table uses the 22 September baseline (2.8 / 2.6 / 2.6) because it was captured in the same run as the optimized build. The gap between the two shows how much single runs vary.
 
 On 22 September, every optimized Netlify deployment was a `max-` build (`max-next-books`, `*-max-optimized`), while the Vercel and Cloudflare columns are the plain `optimized` builds. That explains why some Netlify numbers are the fastest in their row. The 27 September run below labels the max build separately.
 
@@ -90,13 +90,13 @@ The browser can't paint text until several things arrive, often in sequence:
 
 Each item can depend on the one before it. This sequence is called the **critical request chain**. If the HTML links a stylesheet, the browser fetches the stylesheet before painting. If that stylesheet loads a font, the font request starts only after the stylesheet arrives. Every link in the chain costs a full round trip.
 
-Three things turn that chain into steps:
+Three properties of the test turn that chain into steps:
 
-1. **Each round trip costs about the same.** Lighthouse's mobile profile adds high latency and low bandwidth, so a request that takes 20ms on a desktop connection takes hundreds of milliseconds. Making a request smaller barely changes FCP. Removing it saves a full step.
-2. **A cache is either warm or cold.** A warm edge cache returns the HTML right away. A cold one runs the server, queries the database and renders the page, which adds one or two round trips.
-3. **Google Fonts costs two round trips.** The page fetches CSS from `fonts.googleapis.com`, then the font file from `fonts.gstatic.com`. Both are new origins, so each needs DNS and TLS setup too. All baseline builds load fonts this way, which is why they measured so close together, at 2.4–2.8s.
+1. Each round trip costs about the same. Lighthouse's mobile profile adds high latency and low bandwidth, so a request that takes 20ms on a desktop connection takes hundreds of milliseconds. Shrinking a request barely changes FCP, while removing it saves a full step.
+2. A cache is either warm or cold. A warm edge cache returns the HTML right away. A cold one runs the server, queries the database and renders the page, which adds one or two round trips.
+3. Google Fonts costs two round trips. The page fetches CSS from `fonts.googleapis.com`, then the font file from `fonts.gstatic.com`. Both are new origins, so each needs DNS and TLS setup too. All baseline builds load fonts this way, which is why they measured so close together, at 2.4–2.8s.
 
-Partial fixes don't move an app part of the way. Dropping Google Fonts but keeping a render-blocking stylesheet leaves one extra round trip; inlining the CSS but keeping Google Fonts leaves two. An app changes band only when a whole link leaves the chain.
+FCP therefore moves in whole round trips. Drop Google Fonts but keep a render-blocking stylesheet and one extra round trip is left; inline the CSS but keep Google Fonts and two are left. An app sits in the band that matches the links still in its chain.
 
 ## Band-by-band anatomy
 
@@ -131,12 +131,12 @@ These apps use different frameworks and land in the same band because each has t
 
 ### 1.7–2.0s: two links remain, or the cache is cold
 
-On 22 September this band held mostly **Cloudflare Workers** builds: Solid at 1.7, Nuxt at 1.7 and Ember at 1.8. On 17 September it also held otherwise fast apps measured with a cold cache: Svelte on Vercel, Solid on Netlify and Waku on Netlify, all at 1.7.
+On 22 September this band held mostly Cloudflare Workers builds: Solid at 1.7, Nuxt at 1.7 and Ember at 1.8. On 17 September it also held otherwise fast apps measured with a cold cache: Svelte on Vercel, Solid on Netlify and Waku on Netlify, all at 1.7.
 
 Two things put an app here:
 
-1. **The HTML isn't cached.** Vercel and Netlify can serve a cached page right away. A Cloudflare Worker often starts up, renders and checks its cache on each request, which adds a step even when the data is cached.
-2. **The cache was cold during the test.** If Lighthouse loads the page before it or its assets are cached, the app pays for the render and the asset downloads. The same code can measure 1.2s a few minutes later.
+1. The HTML isn't cached. Vercel and Netlify can serve a cached page right away. A Cloudflare Worker often starts up, renders and checks its cache on each request, which adds a step even when the data is cached.
+2. The cache was cold during the test. If Lighthouse loads the page before it or its assets are cached, the app pays for the render and the asset downloads. The same code can measure 1.2s a few minutes later.
 
 The fix for this band is usually in caching and deployment: make the cache persistent and keep the HTML cached at the edge. The components can stay as they are.
 
@@ -159,7 +159,7 @@ All six baseline ports measured 2.4–2.8s because each one copied the same four
 
 On 17 September, one Waku build measured anywhere from 0.9s to 2.6s depending on the host.
 
-A partly cached app behaves this way. When the HTML, JS, CSS, font and data are all cached, the page paints after one request. Each cold item adds a round trip, and a cold server or Worker adds another. The build was the same on every host; only the cache state differed.
+A partly cached app behaves this way. When the HTML, JS, CSS, font and data are all cached, the page paints after one request. Each cold item adds a round trip, and a cold server or Worker adds another. The build was the same on every host, so the difference is cache state.
 
 One Lighthouse run is a single sample. To compare builds, run each one several times, compare the medians and check the critical request chain alongside the score.
 
@@ -169,7 +169,7 @@ Work through these in order. Each one removes about one request from the chain.
 
 ### 1. Remove the cross-origin font request
 
-This change saved the most, about 1–1.5 seconds in these runs.
+This change saved the most, about 1–1.5 seconds in the September 2026 runs.
 
 - Replace the Google Fonts `<link>` with a self-hosted font: `@fontsource-variable/geist`, `next/font` or a woff2 file in the project.
 - Preload the font so the browser requests it alongside the HTML:
@@ -214,7 +214,7 @@ A Worker that renders on every request adds a step even when the data is cached.
 - Cloudflare's Cache API (`caches.default`) or KV for the rendered page;
 - Nitro's persistent cache driver for the host.
 
-In the Cloudflare results, a cached HTML page is the difference between the 1.7–2.0s and 1.1–1.5s bands.
+In the September 2026 Cloudflare results, a cached HTML page was the difference between the 1.7–2.0s and 1.1–1.5s bands.
 
 ### 5. Render the page shell on the server
 
@@ -238,12 +238,12 @@ Things to check along the way:
 
 ## Caveats
 
-- **Lab data only.** These are mobile Lighthouse lab results on a cold, throttled first load. Real users with warm caches, faster connections or repeat visits will see different numbers.
-- **First load only.** Prefetching, navigating on pointer-down and keeping the catalog in memory all make an app feel faster after the first page, and FCP doesn't capture any of them.
-- **Single runs vary a lot.** The 17 September run and the Nuxt max build (0.9s, then 1.5s) both show it. Compare medians of several runs.
-- **Inlined CSS isn't cached separately.** It downloads again with every HTML response, which suits small stylesheets and hurts large ones.
-- **Hosts still differ, by less.** The optimized builds on 22 September spread about 0.5s across hosts, mostly from caching and cold starts. The gap between baseline and optimized builds was about 1.5s.
+- These are mobile Lighthouse lab results on a cold, throttled first load. Real users with warm caches, faster connections or repeat visits will see different numbers.
+- FCP covers the first load only. Prefetching, navigating on pointer-down and keeping the catalog in memory all make an app feel faster after the first page, and none of that shows up here.
+- Single runs vary a lot, as the 17 September run and the Nuxt max build (0.9s, then 1.5s) both show. Compare medians of several runs.
+- Inlined CSS isn't cached separately. It downloads again with every HTML response, which suits small stylesheets and hurts large ones.
+- Hosts still differ once an app is optimized. The optimized builds on 22 September spread about 0.5s across hosts, mostly from caching and cold starts, against a gap of about 1.5s between baseline and optimized builds.
 
 ## The one-sentence version
 
-FCP goes up in steps, one for each request that has to finish in sequence: self-host and preload the font, inline the CSS, cache the data and the HTML, and render the shell on the server, and each change moves the app down a band.
+FCP goes up one step for each request that has to finish in sequence before the page paints, so self-hosting and preloading the font, inlining the CSS, caching the data and the HTML, and rendering the shell on the server each move an app down a band.
